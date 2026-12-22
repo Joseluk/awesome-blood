@@ -1,0 +1,14 @@
+## What are you adding?
+
+<!-- Link, and why it belongs on the list. Say if it is your own project. -->
+
+Blood version tried:
+
+## Checklist
+
+- [ ] I have read [CONTRIBUTING.md](../CONTRIBUTING.md)
+- [ ] One resource, in the right section, in alphabetical order
+- [ ] `python3 scripts/check_list.py` passes
+- [ ] I opened the link and checked the description against it
+
+Prepared with a coding agent (which one, and what was not checked):

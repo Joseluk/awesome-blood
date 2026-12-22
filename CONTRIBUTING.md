@@ -1,0 +1,41 @@
+# Contributing
+
+Thanks for helping to make this list better.
+
+## What belongs here
+
+- It is about Blood: written in it, or useful to people writing it.
+- It is public, and it has a README that says what it does and how to use it.
+- It works with a recent Blood release. Blood breaks compatibility often, so say which version you tried.
+- You have read or used it. Your own projects are welcome: say that they are yours.
+
+Placeholders, abandoned projects and advertising are not accepted.
+
+## Coding agents
+
+Agents are welcome to help. They follow [AGENTS.md](AGENTS.md), and you stay responsible for what you submit: read it before opening the pull request.
+
+## Format
+
+One entry per line, in the matching section, in alphabetical order:
+
+```markdown
+- [Name](https://example.com) - What it does, in one sentence.
+```
+
+- Start the description with a capital letter and end it with a period.
+- Describe what it does, without marketing words.
+- Do not add a link that is already listed.
+- When you add the first entry to an empty section, remove its "listed yet" sentence.
+- New sections need at least one entry and a line in the table of contents.
+
+## Pull requests
+
+1. Fork the repository and create a branch.
+2. Add one resource per pull request.
+3. Run `python3 scripts/check_list.py`.
+4. Open the pull request with a title such as `Add bfoo`, and say why it belongs here.
+
+To report a dead or outdated link, open an issue.
+
+By contributing, you agree to release your contribution under [CC0 1.0](LICENSE).

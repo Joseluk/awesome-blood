@@ -1,0 +1,23 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_list.py
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # The badge of this workflow does not exist until the first run.
+          args: --no-progress --exclude 'actions/workflows' '*.md'
+          fail: true

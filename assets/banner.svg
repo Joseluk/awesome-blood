@@ -3,6 +3,6 @@
   <rect width="880" height="220" rx="18" fill="url(#bg)"/>
   <path d="M132 42 C108 86 84 112 84 140 a48 48 0 0 0 96 0 C180 112 156 86 132 42 Z" fill="#ff3b4e"/>
   <path d="M106 142 a26 26 0 0 0 24 26" stroke="#ffd0d5" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <text x="220" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="56" font-weight="700" fill="#fff">awesome-blood</text>
-  <text x="222" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" fill="#ffc2c9">libraries, tools and resources for the Blood language</text>
+  <text x="220" y="112" textLength="440" lengthAdjust="spacingAndGlyphs" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="56" font-weight="700" fill="#fff">awesome-blood</text>
+  <text x="222" y="156" textLength="610" lengthAdjust="spacingAndGlyphs" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#ffc2c9">libraries, tools and resources for the Blood language</text>
 </svg>

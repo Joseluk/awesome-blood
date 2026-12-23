@@ -32,6 +32,7 @@ pub fn statuses() -> Vec<Status> {
         Status { url: "https://github.com/jamesward/blood-jwt", state: .Passing },
         Status { url: "https://github.com/bentonow/bento-blood", state: .Passing },
         Status { url: "https://github.com/orkuhh/bloodrdp", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/23") },
+        Status { url: "https://github.com/infinitytmbots/discord.blood", state: .Passing },
         Status { url: "https://github.com/postshiba/postshiba-blood", state: .Passing },
         Status { url: "https://github.com/jmeyers35/temporal-blood", state: .Passing },
         Status { url: "https://github.com/tedin7/blood-mongo", state: .Passing },

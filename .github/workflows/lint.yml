@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      BLOOD_VERSION: 0.0.19 # Keep in step with `toolchain` in package.blood.
+      BLOOD_VERSION: 0.0.20 # Keep in step with `toolchain` in package.blood.
       BLOOD_CPU: generic # Works around https://github.com/anomalyco/blood/issues/82.
     steps:
       - uses: actions/checkout@v4

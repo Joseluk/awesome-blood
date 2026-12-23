@@ -11,6 +11,7 @@ WORKDIR /home/review
 
 ARG BLOOD_VERSION
 # BLOOD_CPU works around https://github.com/anomalyco/blood/issues/82.
-ENV BLOOD_VERSION=$BLOOD_VERSION BLOOD_CPU=generic PATH=/home/review/.blood/bin:$PATH
+# BLOOD_TOOLCHAIN tests every project with this version, whatever version it pins.
+ENV BLOOD_VERSION=$BLOOD_VERSION BLOOD_CPU=generic BLOOD_TOOLCHAIN=local PATH=/home/review/.blood/bin:$PATH
 RUN curl -fsSLo install.sh "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD_VERSION/tools/install/install.sh" \
     && sh install.sh

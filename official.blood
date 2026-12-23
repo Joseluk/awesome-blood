@@ -1,0 +1,162 @@
+/// The official libraries and applications, made by Anomaly. README.md is generated
+/// from this file: after a change, run `blood run -- write` from the root of the repository.
+///
+/// The order does not matter here: the README sorts everything.
+namespace awesome
+
+/// First-party packages, by topic.
+pub fn libraries() -> Vec<Group> {
+    [
+        Group {
+            title: "Databases"
+            items: [
+                Official {
+                    name: "bsqlite"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/bsqlite"
+                    about: "Reads and writes SQLite 3 files."
+                },
+                Official {
+                    name: "kv"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/kv"
+                    about: "Embedded key-value store."
+                },
+                Official {
+                    name: "pg"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/pg"
+                    about: "PostgreSQL client."
+                },
+                Official {
+                    name: "redis"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/redis"
+                    about: "Redis client."
+                },
+                Official {
+                    name: "sql"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/sql"
+                    about: "One interface for SQL databases."
+                },
+            ]
+        },
+        Group {
+            title: "Networking"
+            items: [
+                Official {
+                    name: "grpc"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/grpc"
+                    about: "Clients and servers for gRPC."
+                },
+                Official {
+                    name: "http"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/http"
+                    about: "HTTP clients and servers, routing and WebSockets."
+                },
+                Official {
+                    name: "jsonrpc"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/jsonrpc"
+                    about: "JSON-RPC 2.0 messages, clients and servers."
+                },
+            ]
+        },
+        Group {
+            title: "Data formats"
+            items: [
+                Official {
+                    name: "csv"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/csv"
+                    about: "CSV and TSV reading and writing."
+                },
+                Official {
+                    name: "toml"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/toml"
+                    about: "Parses, edits and formats TOML, keeping comments."
+                },
+                Official {
+                    name: "yaml"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/yaml"
+                    about: "Parses and writes YAML."
+                },
+            ]
+        },
+        Group {
+            title: "Text and search"
+            items: [
+                Official {
+                    name: "diff"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/diff"
+                    about: "Diffs, patches and three-way merges."
+                },
+                Official {
+                    name: "fuzzy"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/fuzzy"
+                    about: "Scored fuzzy matching for pickers."
+                },
+                Official {
+                    name: "regex"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/regex"
+                    about: "Regular expressions."
+                },
+            ]
+        },
+        Group {
+            title: "User interfaces"
+            items: [
+                Official {
+                    name: "tui"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/tui"
+                    about: "Terminal user interfaces."
+                },
+                Official {
+                    name: "ui"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/ui"
+                    about: "Native windows drawn on the GPU."
+                },
+            ]
+        },
+    ]
+}
+
+/// Programs written in Blood.
+pub fn applications() -> Vec<Official> {
+    [
+        Official {
+            name: "bfd"
+            url: "https://github.com/anomalyco/blood/tree/HEAD/apps/bfd"
+            about: "File finder compatible with `fd`."
+        },
+        Official {
+            name: "bgrep"
+            url: "https://github.com/anomalyco/blood/tree/HEAD/apps/bgrep"
+            about: "Line search across directories."
+        },
+        Official {
+            name: "bjq"
+            url: "https://github.com/anomalyco/blood/tree/HEAD/apps/bjq"
+            about: "Runs jq filters over JSON."
+        },
+        Official {
+            name: "bmd"
+            url: "https://github.com/anomalyco/blood/tree/HEAD/apps/bmd"
+            about: "Markdown renderer for the terminal."
+        },
+        Official {
+            name: "Casket"
+            url: "https://github.com/anomalyco/casket"
+            about: "Runs a build in a fresh native workspace, without a daemon or container."
+        },
+        Official {
+            name: "Crypt"
+            url: "https://github.com/anomalyco/crypt"
+            about: "Local-first email client for the desktop and browser."
+        },
+        Official {
+            name: "Thermite"
+            url: "https://github.com/anomalyco/thermite"
+            about: "Infrastructure as code in JavaScript or TypeScript, with a preview of each change."
+        },
+        Official {
+            name: "Thorn"
+            url: "https://github.com/anomalyco/thorn"
+            about: "Package manager and build system for command-line tools, with JavaScript recipes."
+        },
+    ]
+}

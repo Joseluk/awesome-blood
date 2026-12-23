@@ -17,7 +17,7 @@ Agents are welcome to help. They follow [AGENTS.md](AGENTS.md), and you stay res
 
 ## Format
 
-One entry per line, in the matching section, in alphabetical order:
+Projects are listed in Blood files, as described below. The other sections of `README.md`, such as "Learning", are written by hand, with one entry per line in alphabetical order:
 
 ```markdown
 - [Name](https://example.com) - What it does, in one sentence.
@@ -28,6 +28,10 @@ One entry per line, in the matching section, in alphabetical order:
 - Do not add a link that is already listed.
 - When you add the first entry to an empty section, remove its "listed yet" sentence.
 - New sections need at least one entry and a line in the table of contents.
+
+### Official projects
+
+Libraries and applications made by Anomaly are listed in [official.blood](official.blood), and their sections in `README.md` are generated from it. Add an `Official` entry to `applications`, or to the group of `libraries` that fits, then run `blood run -- write` and commit both files.
 
 ### Community projects
 

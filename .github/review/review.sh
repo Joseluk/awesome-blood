@@ -16,18 +16,19 @@ fail() {
 
 fetch() {
   git clone --quiet --depth 1 -- "$URL" "$root"
-  ls "$root" | grep -qi '^readme' || fail "the repository has no README"
+  [ -n "$(find "$root" -maxdepth 1 -iname 'readme*')" ] || fail "the repository has no README"
   cd "$project"
   [ -f package.blood ] || [ -f workspace.blood ] ||
     fail "no package.blood or workspace.blood in '${DIR:-/}': set 'path' in projects.blood"
-  blood pkg fetch
+  # Projects without dependencies often have no lock file.
+  blood pkg fetch || blood pkg lock
   if [ "$KIND" = package ]; then new_app; fi
 }
 
 # Makes an empty app that depends on the package, with every permission it asks for.
 new_app() {
   [ -f package.blood ] || fail "no package.blood in '${DIR:-/}': set 'path' in projects.blood"
-  local name rev source reply status=0
+  local name rev source dep reply status=0
   name=$(sed -nE 's/^.*\bname: *"([^"]+)".*$/\1/p' package.blood | head -n 1)
   rev=$(git rev-parse HEAD)
   source="github:${URL#https://github.com/}"
@@ -35,9 +36,13 @@ new_app() {
   cd "$app"
   reply=$(blood pkg add "${source%/}@$rev" --name="$name" ${DIR:+--path="$DIR"} --json) || status=$?
   if [ "$status" = 3 ]; then
-    jq -r '"Package {\n    name: \"app\"\n    entry: \"app.main\"\n    deps: [",
-      (.required[] | select(.direct) | "        " + .snippet), "    ]\n    grants: [",
-      (.required[] | select(.direct | not) | "        " + .snippet), "    ]\n}"' <<< "$reply" > package.blood
+    # The reply has the lines to add, but not the package itself if only its dependencies need permissions.
+    dep="Dep { name: \"$name\", source: .Git { url: \"${URL%/}\", rev: \"$rev\"${DIR:+, path: \"$DIR\"} } }"
+    jq -r --arg dep "$dep" '
+      ([.required[] | select(.direct) | .snippet] | if . == [] then [$dep] else . end) as $deps
+      | [.required[] | select(.direct | not) | .snippet] as $grants
+      | "Package {\n    name: \"app\"\n    entry: \"app.main\"\n    deps: [", $deps[], "    ]\n    grants: [", $grants[], "    ]\n}"
+    ' <<< "$reply" > package.blood
     cat package.blood
     blood pkg lock
   elif [ "$status" != 0 ]; then

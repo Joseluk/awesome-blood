@@ -98,6 +98,7 @@ No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md)
 ## Community projects
 
 - [blood-repl](https://github.com/MoviaQ/blood-repl) - Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`.
+- [bpe](https://github.com/superintelligenceco/bpe) - Pure-Blood tiktoken-compatible BPE tokenizer supporting cl100k_base, o200k_base, and r50k_base.
 
 Built something in Blood? [Add it](CONTRIBUTING.md).
 

@@ -1,0 +1,213 @@
+/// Checks the format, order, topics and uniqueness of the list entries in README.md.
+///
+/// Run `blood run checker/main.blood` from the root of the repository.
+namespace checker
+
+const COMMUNITY: str = "Community projects"
+const BROWSE: str = "**Browse:** "
+const PACKAGE: str = "📦 "
+const PROGRAM: str = "💻 "
+const GITHUB: str = "https://github.com/"
+const ENTRY_FORMAT: str = "- [Name](https://url) - Description."
+const ROW_FORMAT: str = "| **[name](https://url)** | [@author](https://profile) | 📦 or 💻 Description. |"
+
+/// A Markdown link at the start of a text, and what follows it.
+struct Link {
+    name: str
+    url: str
+    rest: str
+}
+
+/// A list entry. The author is a Markdown link, on community projects only.
+struct Entry {
+    name: str
+    url: str
+    author: Option<str>
+}
+
+/// A heading under "Community projects".
+struct Topic {
+    title: str
+    slug: str
+    line: u64
+}
+
+fn after(s: str, prefix: str) -> Option<str> {
+    if s.starts_with(prefix) { .Some(s[prefix.len()..s.len()].clone()) } else { .None }
+}
+
+fn before(s: str, suffix: str) -> Option<str> {
+    if s.ends_with(suffix) { .Some(s[0..s.len() - suffix.len()].clone()) } else { .None }
+}
+
+fn lower(s: str) -> str {
+    let out = std.bytes.Bytes.new()
+    for b in std.bytes.of_str(s) {
+        out.push_byte(if b >= 'A' && b <= 'Z' { b + 32 } else { b })
+    }
+    out.to_str() ?? ""
+}
+
+/// Reads `[name](https://url)`.
+fn parse_link(s: str) -> Option<Link> {
+    let .Some(inner) = after(s, "[") else { return .None }
+    let .Ok(close) = try inner.find("]") else { return .None }
+    let .Some(target) = after(inner[close..inner.len()], "](") else { return .None }
+    let .Ok(end) = try target.find(")") else { return .None }
+    let url = target[0..end].clone()
+    if close == 0 || !url.starts_with("https://") || url.len() == 8 || url.contains(" ") { return .None }
+    .Some(Link { name: inner[0..close].clone(), url, rest: target[end + 1..target.len()].clone() })
+}
+
+/// A sentence that starts with a capital, a digit or code, and ends with a period.
+fn is_description(s: str) -> bool {
+    if s.len() < 2 || !s.ends_with(".") { return false }
+    let first = s.byte(0)
+    first >= 'A' && first <= 'Z' || first >= '0' && first <= '9' || first == '`'
+}
+
+/// A `|` ends a table cell unless a backslash escapes it.
+fn has_bare_pipe(s: str) -> bool {
+    let previous: u8 = 0
+    for b in std.bytes.of_str(s) {
+        if b == '|' && previous != '\\' { return true }
+        previous = b
+    }
+    false
+}
+
+fn parse_entry(line: str) -> Option<Entry> {
+    let .Some(body) = after(line, "- ") else { return .None }
+    let .Some(link) = parse_link(body) else { return .None }
+    let .Some(description) = after(link.rest, " - ") else { return .None }
+    if !is_description(description) { return .None }
+    .Some(Entry { name: link.name.clone(), url: link.url.clone(), author: .None })
+}
+
+fn parse_row(line: str) -> Option<Entry> {
+    let .Some(body) = after(line, "| **") else { return .None }
+    let .Some(link) = parse_link(body) else { return .None }
+    let .Some(second) = after(link.rest, "** | ") else { return .None }
+    let .Some(author) = parse_link(second) else { return .None }
+    let .Some(third) = after(author.rest, " | ") else { return .None }
+    let .Some(cell) = before(third, " |") else { return .None }
+    let typed = if cell.starts_with(PACKAGE) { after(cell, PACKAGE) } else { after(cell, PROGRAM) }
+    let .Some(description) = typed else { return .None }
+    if !is_description(description) || has_bare_pipe(description) { return .None }
+    .Some(Entry {
+        name: link.name.clone(),
+        url: link.url.clone(),
+        author: .Some("[${author.name}](${author.url})"),
+    })
+}
+
+/// The author link that a GitHub project must have.
+fn expected_author(url: str) -> Option<str> {
+    let .Some(path) = after(url, GITHUB) else { return .None }
+    let .Ok(end) = try path.find("/") else { return .None }
+    let owner = path[0..end].clone()
+    .Some("[@$owner]($GITHUB$owner)")
+}
+
+/// The anchor GitHub gives a heading, numbered when the title repeats.
+fn anchor(title: str, mut seen: Map<str, u64>) -> str {
+    let out = std.bytes.Bytes.new()
+    for b in std.bytes.of_str(lower(title)) {
+        if b == ' ' {
+            out.push_byte('-')
+        } else if b >= 'a' && b <= 'z' || b >= '0' && b <= '9' || b == '-' || b == '_' {
+            out.push_byte(b)
+        }
+    }
+    let slug = out.to_str() ?? ""
+    let count = seen.lookup(slug) ?? 0
+    seen.insert(slug.clone(), count + 1)
+    if count == 0 { slug } else { "$slug-$count" }
+}
+
+fn heading(line: str) -> str {
+    let start: u64 = 0
+    while start < line.len() && (line.byte(start) == '#' || line.byte(start) == ' ') { start += 1 }
+    line[start..line.len()].clone()
+}
+
+fn browse_line(topics: Vec<Topic>) -> str {
+    let links: Vec<str> = []
+    for t in topics { links.push("[${t.title}](#${t.slug})") }
+    "$BROWSE${std.text.join(links, " · ")}"
+}
+
+/// Returns one message per problem, each starting with its line number.
+pub fn check(text: str) -> Vec<str> {
+    let errors: Vec<str> = []
+    let urls: Set<str> = Set.new()
+    let anchors: Map<str, u64> = Map.new()
+    let topics: Vec<Topic> = []
+    let section = ""
+    let previous = ""
+    let browse = ""
+    let browse_at: u64 = 0
+    let community = false
+    let fenced = false
+    let number: u64 = 0
+    for line in text.lines() {
+        number += 1
+        if line.starts_with("```") { fenced = !fenced }
+        if fenced { continue }
+        if line.starts_with("#") {
+            section = heading(line)
+            previous = ""
+            let slug = anchor(section, mut anchors)
+            if line.starts_with("## ") {
+                community = section == COMMUNITY
+            } else if community {
+                if topics.len() > 0 && lower(section) < lower(topics[topics.len() - 1].title) {
+                    errors.push("$number: topic '$section' is out of alphabetical order")
+                }
+                topics.push(Topic { title: section.clone(), slug, line: number })
+            }
+            continue
+        }
+        if community && line.starts_with(BROWSE) {
+            browse = line.clone()
+            browse_at = number
+        }
+        if community && (line == "| Project | Author | What it does |" || line == "|---|---|---|") { continue }
+        let is_row = community && (line.starts_with("|") || line.starts_with("- "))
+        if is_row && topics.is_empty() { errors.push("$number: community projects go under a topic") }
+        if !is_row && !line.starts_with("- ") { continue }
+        if section == "Contents" || section == "Contributing" || section == "License" { continue }
+        let parsed = if is_row { parse_row(line) } else { parse_entry(line) }
+        let .Some(entry) = parsed else {
+            errors.push("$number: expected '${if is_row { ROW_FORMAT } else { ENTRY_FORMAT }}'")
+            continue
+        }
+        if entry.author is .Some(author) && expected_author(entry.url) is .Some(expected) && author != expected {
+            errors.push("$number: expected the author '$expected'")
+        }
+        let url = before(entry.url, "/") ?? entry.url.clone()
+        if !urls.insert(url.clone()) { errors.push("$number: duplicate link $url") }
+        let name = lower(entry.name)
+        if name < previous { errors.push("$number: '${entry.name}' is out of alphabetical order") }
+        previous = name
+    }
+    if topics.len() > 0 {
+        let expected = browse_line(topics)
+        let at = if browse_at > 0 { browse_at } else { topics[0].line }
+        if browse != expected { errors.push("$at: expected '$expected'") }
+    }
+    errors
+}
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let read: Option<str> = try std.sys.Fs.read_text("README.md")
+        let .Some(text) = read else {
+            std.sys.Stdio.eprintln("cannot read README.md: run this from the root of the repository")
+            return 2
+        }
+        let errors = check(text)
+        for e in errors { std.sys.Stdio.write_out("README.md:$e\n")? }
+        if errors.is_empty() { 0 } else { 1 }
+    }
+}

@@ -1,0 +1,6 @@
+/// Checks the entries in the README of awesome-blood.
+Package {
+    name: "checker"
+    entry: "checker.main"
+    toolchain: "0.0.19"
+}

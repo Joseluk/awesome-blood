@@ -13,9 +13,22 @@ permissions:
 jobs:
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BLOOD_VERSION: 0.0.19 # Keep in step with `toolchain` in checker/package.blood.
+      BLOOD_CPU: generic # Works around https://github.com/anomalyco/blood/issues/82.
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/check_list.py
+      - name: Install Blood
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/install.sh" "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD_VERSION/tools/install/install.sh"
+          sh "$RUNNER_TEMP/install.sh"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - name: Test the checker
+        working-directory: checker
+        run: blood check && blood lint && blood test
+      - name: Check the list
+        run: blood run checker/main.blood
       - uses: lycheeverse/lychee-action@v2
         with:
           # The badge of this workflow does not exist until the first run.

@@ -99,7 +99,7 @@ No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md)
 
 Made by the community, not by the Blood team. Built something in Blood? [Add it](CONTRIBUTING.md#community-projects).
 
-**Browse:** [AI and search](#ai-and-search) · [Command line](#command-line) · [Utilities](#utilities)
+**Browse:** [AI and search](#ai-and-search) · [Command line](#command-line) · [Databases](#databases-1) · [Utilities](#utilities)
 
 📦 **Package:** add it to your project, with the command in its README. 💻 **Program:** install it and run it.
 
@@ -116,6 +116,13 @@ Made by the community, not by the Blood team. Built something in Blood? [Add it]
 |---|---|---|
 | **[blood-repl](https://github.com/MoviaQ/blood-repl)** | 💻 Program | Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`. |
 | **[btree](https://github.com/ishaan-jindal/btree)** | 💻 Program | Prints directory trees, a rewrite of GNU tree in pure Blood. |
+
+### Databases
+
+| Project | Type | What it does |
+|---|---|---|
+| **[bson](https://github.com/infinitytmbots/bson.blood)** | 📦 Package | BSON and MongoDB Extended JSON. |
+| **[mongo](https://github.com/infinitytmbots/mongo.blood)** | 📦 Package | A MongoDB client for Blood Lang. |
 
 ### Utilities
 

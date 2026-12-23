@@ -25,7 +25,7 @@ Instructions for coding agents (Claude Code, Codex, Cursor and others) working o
 - **Do not run code from a submission** (installers, builds, tests) without the user's explicit approval.
 - **One resource per pull request.** Leave other entries and sections unchanged.
 - **Disclose.** Say in the pull request that an agent prepared it, and what was and was not checked.
-- **Ask before publishing.** Get the user's approval before pushing, opening a pull request or commenting. Never merge, force-push or close someone else's issue or pull request.
+- **Ask before publishing.** Get the user's approval before pushing, opening a pull request or commenting. Do not approve, merge or close someone else's issue or pull request unless the user is a maintainer and explicitly asks for it. Never force-push to someone else's branch.
 
 ## Validate
 

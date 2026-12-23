@@ -7,7 +7,7 @@ set -euo pipefail
 
 root="$HOME/project"
 project="$root/${DIR:-.}"
-app="$HOME/app"
+app="$HOME/reviewapp"
 
 fail() {
   echo "error: $*" >&2
@@ -15,7 +15,7 @@ fail() {
 }
 
 fetch() {
-  git clone --quiet --depth 1 -- "$URL" "$root"
+  git clone --quiet --depth 1 --recurse-submodules --shallow-submodules -- "$URL" "$root"
   [ -n "$(find "$root" -maxdepth 1 -iname 'readme*')" ] || fail "the repository has no README"
   cd "$project"
   [ -f package.blood ] || [ -f workspace.blood ] ||
@@ -25,36 +25,52 @@ fetch() {
   if [ "$KIND" = package ]; then new_app; fi
 }
 
-# Makes an empty app that depends on the package, with every permission it asks for.
+# Prints the name in the package.blood of a folder.
+package_name() {
+  sed -nE 's/^(.*[ {])?name: *"([^"]+)".*$/\2/p' "$1/package.blood" | head -n 1
+}
+
+# Makes an empty app that depends on the package. The app allows everything, so
+# that the review is about the package and not about its permissions.
 new_app() {
   [ -f package.blood ] || fail "no package.blood in '${DIR:-/}': set 'path' in projects.blood"
-  local name rev source dep reply status=0
-  name=$(sed -nE 's/^.*\bname: *"([^"]+)".*$/\1/p' package.blood | head -n 1)
+  local name rev source reply grants status=0
+  local caps=Clock,Db,Env,Fs,Net,Process,Random,Scheduler,Stdio,Tty
+  name=$(package_name .)
   rev=$(git rev-parse HEAD)
-  source="github:${URL#https://github.com/}"
+  source="${URL#https://github.com/}"
   blood new "$app" > /dev/null
   cd "$app"
-  reply=$(blood pkg add "${source%/}@$rev" --name="$name" ${DIR:+--path="$DIR"} --json) || status=$?
+  reply=$(blood pkg add "github:${source%/}@$rev" --name="$name" ${DIR:+--path="$DIR"} --caps="$caps" --allow-ffi --json) || status=$?
   if [ "$status" = 3 ]; then
-    # The reply has the lines to add, but not the package itself if only its dependencies need permissions.
-    dep="Dep { name: \"$name\", source: .Git { url: \"${URL%/}\", rev: \"$rev\"${DIR:+, path: \"$DIR\"} } }"
-    jq -r --arg dep "$dep" '
-      ([.required[] | select(.direct) | .snippet] | if . == [] then [$dep] else . end) as $deps
-      | [.required[] | select(.direct | not) | .snippet] as $grants
-      | "Package {\n    name: \"app\"\n    entry: \"app.main\"\n    deps: [", $deps[], "    ]\n    grants: [", $grants[], "    ]\n}"
-    ' <<< "$reply" > package.blood
-    cat package.blood
+    # Its dependencies need permissions too: the reply has the lines to add.
+    grants=$(jq -r '.required[] | select(.direct | not) | .snippet' <<< "$reply")
+    cat > package.blood << END
+Package {
+    name: "$(basename "$app")"
+    deps: [Dep { name: "$name", source: .Git { url: "${URL%/}", rev: "$rev"${DIR:+, path: "$DIR"} }, caps: [.${caps//,/, .}], allow_ffi: true }]
+    grants: [
+$grants
+    ]
+}
+END
     blood pkg lock
   elif [ "$status" != 0 ]; then
-    fail "blood pkg add: $reply"
+    fail "blood pkg add: $(jq -r .error <<< "$reply")"
   fi
 }
 
 # `blood test` fails when there are no tests.
 run_tests() {
-  cd "$project"
-  blood check
-  blood test
+  if [ -n "$DIR" ] && [ -f "$root/workspace.blood" ]; then
+    cd "$root"
+    blood check "$DIR"
+    blood test "$DIR"
+  else
+    cd "$project"
+    blood check
+    blood test
+  fi
 }
 
 # `blood check` also checks all the code of the package.
@@ -65,15 +81,17 @@ use() {
 
 # Runs each examples/NAME that is a package. One that is still running after a minute is fine.
 examples() {
-  local failed=0 found=0 manifest dir status
+  local failed=0 found=0 manifest dir status entry
   for manifest in "$root"/examples/*/package.blood; do
     [ -f "$manifest" ] || continue
     found=1
     dir=$(dirname "$manifest")
     echo "== ${dir#"$root"/}"
     cd "$dir"
+    entry=
+    grep -q 'entry:' package.blood || entry="$(package_name .).main"
     status=0
-    timeout --kill-after=5 60 blood run < /dev/null || status=$?
+    timeout --kill-after=5 60 blood run ${entry:+"$entry"} < /dev/null || status=$?
     if [ "$status" != 0 ] && [ "$status" != 124 ]; then
       echo "error: exit code $status"
       failed=1

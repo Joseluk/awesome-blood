@@ -44,6 +44,7 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/postshiba/postshiba-blood"
                     kind: .Package
                     about: "Experimental client for the PostShiba email API, with stubs to test sends offline."
+                    skip: .Some("Its tests need files from another repository.")
                 },
                 Project {
                     name: "temporal-blood"
@@ -168,6 +169,7 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/binoverfl0w/senn-waybar"
                     kind: .Program
                     about: "Unofficial Waybar module for Sennheiser MOMENTUM 5 headphones, with battery level and a control popup."
+                    skip: .Some("Its tests need sennctl.")
                 },
                 Project {
                     name: "vixen"
@@ -229,6 +231,7 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/MarrowMC/marrow"
                     kind: .Program
                     about: "Minecraft mod loader that attaches to the unmodified game and runs sandboxed mods."
+                    skip: .Some("Its tests take more than 15 minutes.")
                 },
             ]
         },

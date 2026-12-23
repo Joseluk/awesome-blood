@@ -65,15 +65,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: docker/setup-buildx-action@v4
-      - uses: docker/build-push-action@v7
-        with:
-          context: .github/review
-          build-args: BLOOD_VERSION=${{ env.BLOOD_VERSION }}
-          tags: review
-          load: true
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+      - name: Build the container
+        run: docker build --quiet --tag review --build-arg BLOOD_VERSION .github/review
       - name: Fetch the project
         env:
           KIND: ${{ matrix.project.kind }}
@@ -90,7 +83,9 @@ jobs:
       - name: Use the package in a new app
         if: ${{ matrix.project.kind == 'package' && !cancelled() && steps.test.outcome != 'skipped' }}
         run: timeout 300 docker exec review review use
+      # Only a warning: many examples need a server, a GPU or arguments.
       - name: Run the examples
+        continue-on-error: true
         if: ${{ !cancelled() && steps.test.outcome != 'skipped' }}
         run: timeout 600 docker exec review review examples
 

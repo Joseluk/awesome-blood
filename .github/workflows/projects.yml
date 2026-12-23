@@ -109,6 +109,8 @@ jobs:
       actions: read
       contents: write
       issues: write
+      pull-requests: write
+      statuses: write
     steps:
       - uses: actions/checkout@v7
         with:

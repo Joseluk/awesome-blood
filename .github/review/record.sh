@@ -1,5 +1,6 @@
 #!/bin/bash
-# Records the results of the weekly run in issues, and in branches that a maintainer merges.
+# Records the results of a full run: issues, a pull request with the statuses that it merges
+# itself, and branches that remove projects, for a maintainer to merge.
 # Runs with a write token, so it never touches the code of the projects.
 set -euo pipefail
 
@@ -46,7 +47,7 @@ removal() {
   echo "remove/$(tr -c 'A-Za-z0-9\n' - <<< "$1")"
 }
 
-# Continues from the last results, even if nobody has merged them yet.
+# Continues from the last results, even if they could not be merged.
 last=$(git ls-remote origin 'refs/heads/status/*' | sed 's|.*refs/heads/||' | sort -t / -k 2 -n | tail -n 1)
 if [ -n "$last" ]; then
   git fetch --quiet --depth 1 origin "$last"
@@ -90,7 +91,7 @@ while IFS=$'\t' read -r name url skip; do
   printf '%s\t%s\t%s\n' "$url" "${result%%:*}" "$link" >> "$work/results.tsv"
 done < "$work/projects.tsv"
 
-blood run -- record "$work/results.tsv" "$BLOOD_VERSION"
+blood run -- record "$work/results.tsv" "$BLOOD_VERSION" "$GITHUB_EVENT_NAME" "$(date -u +%F)"
 blood run -- write
 blood run
 blood run -- overdue > "$work/overdue.tsv"
@@ -99,22 +100,26 @@ git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 base=$(git rev-parse HEAD)
 
-# The workflow cannot open pull requests, and checks would not run on them: a maintainer opens them with a link.
 if ! git diff --quiet; then
   branch="status/$GITHUB_RUN_ID"
   git switch --quiet --create "$branch"
-  git commit --quiet -am "chore: update the status of the community projects"
+  git commit --quiet -m "chore: update the status of the community projects" status.blood README.md
   git push --quiet origin "$branch"
+  # Deleting the last branch also closes its pull request.
   if [ -n "$last" ] && [ "$last" != "$branch" ]; then git push --quiet origin --delete "$last"; fi
-  title="Weekly results to merge"
-  number=$(issue "$title" number)
-  if [ -z "$number" ]; then
-    number=$(gh issue create --repo "$repo" --title "$title" --label project-status --body "The weekly checks changed the status of some projects.")
-    number=${number##*/}
-  fi
-  gh issue comment "$number" --repo "$repo" --body "@$GITHUB_REPOSITORY_OWNER, [open the pull request]($compare/$branch?expand=1&title=chore:+update+the+project+statuses&body=Closes+%23$number) with the results of [this run]($run). It replaces the previous one."
+  gh pr create --repo "$repo" --head "$branch" --title "chore: update the project statuses" --body "Results of [this run]($run)." < /dev/null
+  # Workflows do not run on this pull request. It only holds the results of a `Projects` run, so mark that check as passed.
+  gh api "repos/$repo/statuses/$(git rev-parse HEAD)" -f state=success -f context=Projects -f target_url="$run" --silent
+  # GitHub needs a moment before it can merge a new pull request.
+  for attempt in 1 2 3 4 5; do
+    sleep 5
+    if gh pr merge "$branch" --repo "$repo" --merge --match-head-commit "$(git rev-parse HEAD)" < /dev/null; then break; fi
+    [ "$attempt" != 5 ]
+  done
+  git push --quiet origin --delete "$branch"
 fi
 
+# A maintainer opens and merges these, so that the checks run on them.
 while IFS=$'\t' read -r name url link; do
   branch=$(removal "$name")
   if [ -n "$(git ls-remote origin "refs/heads/$branch")" ]; then continue; fi

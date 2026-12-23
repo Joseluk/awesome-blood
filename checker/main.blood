@@ -3,7 +3,7 @@
 /// Run `blood run` from the root of the repository to check the list, or
 /// `blood run -- write` to update the generated parts of README.md.
 /// `blood run -- list` prints the community projects for CI. The weekly run also uses
-/// `record FILE VERSION`, `overdue` and `remove URL`.
+/// `record FILE VERSION EVENT DATE`, `overdue` and `remove URL`.
 namespace awesome
 
 const ENTRY_FORMAT: str = "- [Name](https://url) - Description."
@@ -177,10 +177,11 @@ pub fn main() -> u8 fails { std.sys.IoError, std.Malformed } {
             std.sys.Stdio.write_out(overdue(topics(), statuses()))?
             return 0
         }
-        if args.len() == 3 && args[0] == "record" {
+        if args.len() == 5 && args[0] == "record" {
             let results = std.sys.Fs.read_text(args[1])?
-            let new = record(results, statuses(), args[2] != checked_with())
-            std.sys.write_text("status.blood", render_statuses(new, args[2]))?
+            let count: Count = if args[2] != checked_with() { .Reset } else if args[3] == "schedule" { .Add } else { .Keep }
+            let new = record(results, statuses(), count)
+            std.sys.write_text("status.blood", render_statuses(new, args[2], args[4]))?
             return 0
         }
         if args.len() == 2 && args[0] == "remove" {

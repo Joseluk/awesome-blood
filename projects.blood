@@ -1144,6 +1144,12 @@ pub fn topics() -> Vec<Topic> {
                     about: "Cuts flat and 3D polygons into triangles, holes included."
                 },
                 Project {
+                    name: "blood-math3d"
+                    url: "https://github.com/yusakman/blood-math3d"
+                    kind: .Package
+                    about: "Column-major matrices, vectors, quaternions and a spherical camera rig for 3D math, with no dependencies."
+                },
+                Project {
                     name: "bloodsheds"
                     url: "https://github.com/raythurman2386/bloodsheds"
                     kind: .Package

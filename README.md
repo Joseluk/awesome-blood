@@ -134,7 +134,12 @@ Made by the community, not by the Blood team. Built something in Blood? [Add it]
 📦 **Package:** add it to your project, with the command in its README.<br>
 💻 **Program:** install it and run it.
 
-**Status**, checked every week: ✅ passes · ⚠️ fails, with the number of failures in a row before it is removed · 🗄️ archived · ➖ not tested. See [how it works](CONTRIBUTING.md#automated-review).
+The status is [checked every week](CONTRIBUTING.md#automated-review):
+
+✅ **Passing:** it builds, and its tests pass.<br>
+⚠️ **Failing:** the number counts the failures in a row. It is removed after five.<br>
+🗄️ **Archived:** its repository is read-only. It will be removed.<br>
+➖ **Not tested:** the checks cannot run it, or have not yet.
 
 ### AI and search
 

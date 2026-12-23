@@ -24,9 +24,9 @@ result() {
       else "unknown" end' "$work/jobs.json"
 }
 
-# Prints a field of the open issue with a title.
+# Prints a field of the open issue of a project. Its title starts with the name.
 issue() {
-  jq -r --arg title "$1" --arg field "$2" '[.[] | select(.title == $title)][0][$field] // empty' "$work/issues.json"
+  jq -r --arg name "$1: " --arg field "$2" '[.[] | select(.title | startswith($name))][0][$field] // empty' "$work/issues.json"
 }
 
 body() { # name, url, problem, what happens next
@@ -63,9 +63,8 @@ while IFS=$'\t' read -r name url skip; do
     result=archived
   fi
 
-  title="$name: the weekly checks fail"
-  number=$(issue "$title" number)
-  link=$(issue "$title" url)
+  number=$(issue "$name" number)
+  link=$(issue "$name" url)
   case "$result" in
     pass)
       if [ -n "$number" ]; then
@@ -83,7 +82,7 @@ while IFS=$'\t' read -r name url skip; do
           body "$name" "$url" "the step \"${result#fail: }\" of its weekly check fails" \
             "See the [log]($log). After five failed weekly checks in a row, the project is removed from the list." > "$work/body.md"
         fi
-        link=$(gh issue create --repo "$repo" --title "$title" --label project-status --body-file "$work/body.md" < /dev/null)
+        link=$(gh issue create --repo "$repo" --title "$name: the weekly checks fail" --label project-status --body-file "$work/body.md" < /dev/null)
       fi
       ;;
   esac
@@ -94,7 +93,12 @@ done < "$work/projects.tsv"
 blood run -- record "$work/results.tsv" "$BLOOD_VERSION" "$GITHUB_EVENT_NAME" "$(date -u +%F)"
 blood run -- write
 blood run
-blood run -- overdue > "$work/overdue.tsv"
+blood run -- failing > "$work/failing.tsv"
+
+# The README shows the title of the issue when the status is hovered.
+while IFS=$'\t' read -r name url link title _; do
+  if [ "$title" != "$(issue "$name" title)" ]; then gh issue edit "$link" --title "$title" < /dev/null; fi
+done < "$work/failing.tsv"
 
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -120,7 +124,8 @@ if ! git diff --quiet; then
 fi
 
 # A maintainer opens and merges these, so that the checks run on them.
-while IFS=$'\t' read -r name url link; do
+while IFS=$'\t' read -r name url link _ next; do
+  if [ "$next" != remove ]; then continue; fi
   branch=$(removal "$name")
   if [ -n "$(git ls-remote origin "refs/heads/$branch")" ]; then continue; fi
   git switch --quiet --create "$branch" "$base"
@@ -129,4 +134,4 @@ while IFS=$'\t' read -r name url link; do
   git commit --quiet -am "chore: remove $name"
   git push --quiet origin "$branch"
   gh issue comment "$link" --body "@$GITHUB_REPOSITORY_OWNER, this project is due for removal: [open the pull request]($compare/$branch?expand=1&body=Closes+%23${link##*/})." < /dev/null
-done < "$work/overdue.tsv"
+done < "$work/failing.tsv"

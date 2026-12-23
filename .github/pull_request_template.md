@@ -10,7 +10,7 @@ Is this your own project? (yes/no):
 
 - [ ] I have read [CONTRIBUTING.md](../CONTRIBUTING.md)
 - [ ] One resource, in the right section, in alphabetical order
-- [ ] `blood run checker/main.blood` passes
+- [ ] `blood run` passes
 - [ ] I opened the link and checked the description against it
 
 Prepared with a coding agent (which one, and what was not checked; write "none" if no agent was used):

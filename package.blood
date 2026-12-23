@@ -1,0 +1,6 @@
+/// Checks awesome-blood, and writes the community projects into its README.
+Package {
+    name: "awesome"
+    entry: "awesome.main"
+    toolchain: "0.0.19"
+}

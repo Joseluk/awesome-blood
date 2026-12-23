@@ -99,6 +99,8 @@ No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md)
 
 Made by the community, not by the Blood team. Built something in Blood? [Add it](CONTRIBUTING.md#community-projects).
 
+<!-- Generated from projects.blood by `blood run -- write`: do not edit by hand. -->
+
 **Browse:** [AI and search](#ai-and-search) · [Command line](#command-line) · [Databases](#databases-1) · [Utilities](#utilities)
 
 📦 **Package:** add it to your project, with the command in its README.<br>
@@ -131,6 +133,8 @@ Made by the community, not by the Blood team. Built something in Blood? [Add it]
 |---|---|---|
 | **[humanize](https://github.com/infinitytmbots/humanize.blood)** | [@infinitytmbots](https://github.com/infinitytmbots) | 📦 Formats and parses human-readable numbers, sizes and durations, and displays relative times. |
 | **[uuid](https://github.com/superintelligenceco/uuid)** | [@superintelligenceco](https://github.com/superintelligenceco) | 📦 Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood. |
+
+<!-- End of the generated part. -->
 
 ## Contributing
 

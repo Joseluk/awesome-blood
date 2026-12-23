@@ -10,8 +10,9 @@ Instructions for coding agents (Claude Code, Codex, Cursor and others) working o
 
 | Path | Contents |
 |---|---|
-| `README.md` | The list itself |
-| `checker/` | Format, order, topic and duplicate checks, written in Blood |
+| `README.md` | The list itself. The community projects in it are generated: do not edit them there |
+| `projects.blood` | The community projects |
+| `checker/` | Checks the list and generates the community projects, written in Blood |
 | `.agents/skills/` | Task procedures: `add-entry`, `review-entry` |
 | `.claude/agents/` | The `entry-reviewer` subagent |
 
@@ -30,10 +31,11 @@ Instructions for coding agents (Claude Code, Codex, Cursor and others) working o
 ## Validate
 
 ```sh
-blood run checker/main.blood
+blood run            # check the list
+blood run -- write   # update README.md from projects.blood
 ```
 
-If you change the checker, also run `blood check`, `blood lint` and `blood test` in `checker/`.
+If you change the checker, also run `blood check`, `blood lint` and `blood test`.
 
 The `Lint` workflow runs this and checks links on every pull request.
 

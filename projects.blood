@@ -796,6 +796,14 @@ pub fn topics() -> Vec<Topic> {
                     path: .Some("core")
                 },
                 Project {
+                    name: "blu"
+                    url: "https://github.com/cortesi/blu"
+                    path: .Some("blu/host")
+                    kind: .Package
+                    about: "An embeddable Luau runtime written in Blood, with a type checker, bytecode compiler and virtual machine."
+                    skip: .Some("Run ./check.sh at the repository root to generate fixtures and run the workspace tests.")
+                },
+                Project {
                     name: "blud"
                     url: "https://github.com/2na3k/blud"
                     kind: .Program

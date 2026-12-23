@@ -11,7 +11,7 @@ Instructions for coding agents (Claude Code, Codex, Cursor and others) working o
 | Path | Contents |
 |---|---|
 | `README.md` | The list itself |
-| `scripts/check_list.py` | Format, order and duplicate checks |
+| `scripts/check_list.py` | Format, order, topic and duplicate checks |
 | `.agents/skills/` | Task procedures: `add-entry`, `review-entry` |
 | `.claude/agents/` | The `entry-reviewer` subagent |
 

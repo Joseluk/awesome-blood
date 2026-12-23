@@ -29,6 +29,18 @@ One entry per line, in the matching section, in alphabetical order:
 - When you add the first entry to an empty section, remove its "listed yet" sentence.
 - New sections need at least one entry and a line in the table of contents.
 
+### Community projects
+
+Third-party projects go under "Community projects", never in the official sections. They are grouped by topic, with one table row per project, in alphabetical order:
+
+```markdown
+| **[name](https://example.com)** | 📦 Package | What it does, in one sentence. |
+```
+
+- The type is `📦 Package` for code that people add to their project, or `💻 Program` for something they install and run.
+- Pick the topic by what the project is for, not by its type. Use an existing topic if one fits.
+- If none fits, add a topic with a short, general name that other projects could share. Keep topics in alphabetical order and add the new one to the "Browse" line.
+
 ## Pull requests
 
 1. Fork the repository and create a branch.

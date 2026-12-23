@@ -10,6 +10,7 @@ description: Review a pull request or proposed change to the awesome-blood list 
    - The link loads and leads to what the entry claims.
    - The project is about Blood, public, documented and not a placeholder.
    - The description matches the README, in one neutral sentence.
+   - A third-party project is under "Community projects", with the right type and topic. A new topic is justified: no existing one fits, and other projects could share it.
    - Right section, alphabetical, not a duplicate, one resource only.
    - Own projects are declared.
    - `python3 scripts/check_list.py` passes.

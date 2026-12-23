@@ -97,7 +97,15 @@ No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md)
 
 ## Community projects
 
+- [blood-repl](https://github.com/MoviaQ/blood-repl) - Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`.
+- [bpe](https://github.com/superintelligenceco/bpe) - Pure-Blood tiktoken-compatible BPE tokenizer supporting cl100k_base, o200k_base, and r50k_base.
 - [bson](https://github.com/infinitytmbots/bson.blood) - BSON and MongoDB Extended JSON.
+- [btree](https://github.com/ishaan-jindal/btree) - Prints directory trees, a rewrite of GNU tree in pure Blood.
+- [hnsw](https://github.com/superintelligenceco/hnsw) - Pure-Blood SIMD-accelerated HNSW approximate nearest-neighbor vector index with SQ8 quantization.
+- [humanize](https://github.com/infinitytmbots/humanize.blood) - Formats and parses human-readable numbers, sizes and durations, and displays relative times.
+- [uuid](https://github.com/superintelligenceco/uuid) - Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood.
+
+Built something in Blood? [Add it](CONTRIBUTING.md).
 
 ## Contributing
 

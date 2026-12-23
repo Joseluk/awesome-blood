@@ -97,7 +97,9 @@ No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md)
 
 ## Community projects
 
-No third-party libraries or tools listed yet. Built something in Blood? [Add it](CONTRIBUTING.md).
+- [btree](https://github.com/ishaan-jindal/btree) - Prints directory trees, a rewrite of GNU tree in pure Blood.
+
+Built something in Blood? [Add it](CONTRIBUTING.md).
 
 ## Contributing
 

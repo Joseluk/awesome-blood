@@ -94,7 +94,7 @@ A new project must pass before it is merged. For the projects on the list, the w
 
 A success resets the count and closes the issue. A new Blood version also resets the counts. A failed download is not counted. A removed project can come back with a new pull request.
 
-Maintainers: the weekly run posts links in its issues to open the pull requests that update the statuses and remove projects.
+Maintainers: the weekly run merges the new statuses itself. To remove a project, it posts a link in the issue of the project, which opens the pull request. A run started by hand updates the statuses, but does not add to the count.
 
 If your project cannot be tested this way, say why with `skip: .Some("Needs macOS.")`. A maintainer then tries it by hand. Do not use it to hide a failure.
 

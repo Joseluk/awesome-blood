@@ -55,6 +55,11 @@ pub fn libraries() -> Vec<Group> {
                     url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/jsonrpc"
                     about: "JSON-RPC 2.0 messages, clients and servers."
                 },
+                Official {
+                    name: "tls"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/tls"
+                    about: "TLS 1.3 and certificate checks, unaudited."
+                },
             ]
         },
         Group {
@@ -74,6 +79,26 @@ pub fn libraries() -> Vec<Group> {
                     name: "yaml"
                     url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/yaml"
                     about: "Parses and writes YAML."
+                },
+                Official {
+                    name: "image"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/image"
+                    about: "Decodes, resizes and encodes images."
+                },
+                Official {
+                    name: "md"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/md"
+                    about: "Renders Markdown to HTML or terminal text."
+                },
+                Official {
+                    name: "xml"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/xml"
+                    about: "Scans XML 1.0 a chunk at a time."
+                },
+                Official {
+                    name: "zip"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/zip"
+                    about: "Reads and writes ZIP archives."
                 },
             ]
         },
@@ -109,6 +134,26 @@ pub fn libraries() -> Vec<Group> {
                     name: "ui"
                     url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/ui"
                     about: "Native windows drawn on the GPU."
+                },
+            ]
+        },
+        Group {
+            title: "Observability"
+            items: [
+                Official {
+                    name: "log"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/log"
+                    about: "Structured logs to stderr, files or memory."
+                },
+                Official {
+                    name: "metrics"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/metrics"
+                    about: "Prometheus counters, gauges and histograms, at an early stage."
+                },
+                Official {
+                    name: "otel"
+                    url: "https://github.com/anomalyco/blood/tree/HEAD/pkg/otel"
+                    about: "OpenTelemetry tracing, at an early stage."
                 },
             ]
         },
@@ -157,6 +202,31 @@ pub fn applications() -> Vec<Official> {
             name: "Thorn"
             url: "https://github.com/anomalyco/thorn"
             about: "Package manager and build system for command-line tools, with JavaScript recipes."
+        },
+        Official {
+            name: "bbat"
+            url: "https://github.com/anomalyco/blood/tree/HEAD/apps/bbat"
+            about: "Prints files with syntax highlighting and Git change marks."
+        },
+        Official {
+            name: "bdiff"
+            url: "https://github.com/anomalyco/blood/tree/HEAD/apps/bdiff"
+            about: "Compares files and applies unified patches."
+        },
+        Official {
+            name: "bdu"
+            url: "https://github.com/anomalyco/blood/tree/HEAD/apps/bdu"
+            about: "Disk usage analyzer, interactive or scriptable."
+        },
+        Official {
+            name: "bfzf"
+            url: "https://github.com/anomalyco/blood/tree/HEAD/apps/bfzf"
+            about: "Fuzzy filter for lines from standard input."
+        },
+        Official {
+            name: "bsed"
+            url: "https://github.com/anomalyco/blood/tree/HEAD/apps/bsed"
+            about: "POSIX and GNU `sed`."
         },
     ]
 }

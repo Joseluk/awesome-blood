@@ -56,8 +56,12 @@ First-party packages, added with `blood pkg add NAME`. The [full index](https://
 ### Data formats
 
 - [csv](https://github.com/anomalyco/blood/tree/HEAD/pkg/csv) - CSV and TSV reading and writing.
+- [image](https://github.com/anomalyco/blood/tree/HEAD/pkg/image) - Decodes, resizes and encodes images.
+- [md](https://github.com/anomalyco/blood/tree/HEAD/pkg/md) - Renders Markdown to HTML or terminal text.
 - [toml](https://github.com/anomalyco/blood/tree/HEAD/pkg/toml) - Parses, edits and formats TOML, keeping comments.
+- [xml](https://github.com/anomalyco/blood/tree/HEAD/pkg/xml) - Scans XML 1.0 a chunk at a time.
 - [yaml](https://github.com/anomalyco/blood/tree/HEAD/pkg/yaml) - Parses and writes YAML.
+- [zip](https://github.com/anomalyco/blood/tree/HEAD/pkg/zip) - Reads and writes ZIP archives.
 
 ### Databases
 
@@ -72,6 +76,13 @@ First-party packages, added with `blood pkg add NAME`. The [full index](https://
 - [grpc](https://github.com/anomalyco/blood/tree/HEAD/pkg/grpc) - Clients and servers for gRPC.
 - [http](https://github.com/anomalyco/blood/tree/HEAD/pkg/http) - HTTP clients and servers, routing and WebSockets.
 - [jsonrpc](https://github.com/anomalyco/blood/tree/HEAD/pkg/jsonrpc) - JSON-RPC 2.0 messages, clients and servers.
+- [tls](https://github.com/anomalyco/blood/tree/HEAD/pkg/tls) - TLS 1.3 and certificate checks, unaudited.
+
+### Observability
+
+- [log](https://github.com/anomalyco/blood/tree/HEAD/pkg/log) - Structured logs to stderr, files or memory.
+- [metrics](https://github.com/anomalyco/blood/tree/HEAD/pkg/metrics) - Prometheus counters, gauges and histograms, at an early stage.
+- [otel](https://github.com/anomalyco/blood/tree/HEAD/pkg/otel) - OpenTelemetry tracing, at an early stage.
 
 ### Text and search
 
@@ -92,10 +103,15 @@ Programs written in Blood by [Anomaly](https://anoma.ly), the makers of the lang
 
 <!-- applications: generated from official.blood by `blood run -- write`, do not edit by hand. -->
 
+- [bbat](https://github.com/anomalyco/blood/tree/HEAD/apps/bbat) - Prints files with syntax highlighting and Git change marks.
+- [bdiff](https://github.com/anomalyco/blood/tree/HEAD/apps/bdiff) - Compares files and applies unified patches.
+- [bdu](https://github.com/anomalyco/blood/tree/HEAD/apps/bdu) - Disk usage analyzer, interactive or scriptable.
 - [bfd](https://github.com/anomalyco/blood/tree/HEAD/apps/bfd) - File finder compatible with `fd`.
+- [bfzf](https://github.com/anomalyco/blood/tree/HEAD/apps/bfzf) - Fuzzy filter for lines from standard input.
 - [bgrep](https://github.com/anomalyco/blood/tree/HEAD/apps/bgrep) - Line search across directories.
 - [bjq](https://github.com/anomalyco/blood/tree/HEAD/apps/bjq) - Runs jq filters over JSON.
 - [bmd](https://github.com/anomalyco/blood/tree/HEAD/apps/bmd) - Markdown renderer for the terminal.
+- [bsed](https://github.com/anomalyco/blood/tree/HEAD/apps/bsed) - POSIX and GNU `sed`.
 - [Casket](https://github.com/anomalyco/casket) - Runs a build in a fresh native workspace, without a daemon or container.
 - [Crypt](https://github.com/anomalyco/crypt) - Local-first email client for the desktop and browser.
 - [Thermite](https://github.com/anomalyco/thermite) - Infrastructure as code in JavaScript or TypeScript, with a preview of each change.

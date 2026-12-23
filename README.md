@@ -376,7 +376,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
 | **[bleeding-earcut](https://github.com/lassenordahl/bleeding-earcut)** | [@lassenordahl](https://github.com/lassenordahl) | 📦 Cuts flat and 3D polygons into triangles, holes included. | ✅ |
-| **[blood-math3d](https://github.com/yusakman/blood-math3d)** | [@yusakman](https://github.com/yusakman) | 📦 Column-major matrices, vectors, quaternions and a spherical camera rig for 3D math, with no dependencies. | ➖ |
+| **[blood-math3d](https://github.com/yusakman/blood-math3d)** | [@yusakman](https://github.com/yusakman) | 📦 Column-major matrices, vectors, quaternions and a spherical camera rig for 3D math, with no dependencies. | ✅ |
 | **[bloodsheds](https://github.com/raythurman2386/bloodsheds)** | [@raythurman2386](https://github.com/raythurman2386) | 📦 Computes water flow, catchments and river networks from elevation data, as a port of pysheds. | ✅ |
 | **[bloodvh](https://github.com/lassenordahl/bloodvh)** | [@lassenordahl](https://github.com/lassenordahl) | 📦 Raycasts, closest points and collision tests for triangle meshes. | ✅ |
 | **[gyrase](https://github.com/zaydiscold/gyrase)** | [@zaydiscold](https://github.com/zaydiscold) | 💻 Searches, aligns, translates and cleans up DNA and protein files. | ✅ |

@@ -97,7 +97,7 @@ No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md)
 
 ## Community projects
 
-No third-party libraries or tools listed yet. Built something in Blood? [Add it](CONTRIBUTING.md).
+- [mongo](https://github.com/infinitytmbots/mongo.blood) - A MongoDB client for Blood Lang.
 
 ## Contributing
 

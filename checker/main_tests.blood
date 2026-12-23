@@ -34,7 +34,8 @@ fn project(name: str, url: str) -> Project {
 }
 
 fn problems(p: Project) -> str {
-    std.text.join(check_projects([Topic { title: "Databases", projects: [p.clone()] }]), "\n")
+    let urls: Set<str> = Set.new()
+    std.text.join(check_projects([Topic { title: "Databases", projects: [p.clone()] }], mut urls), "\n")
 }
 
 test "a valid list" { assert check_entries(README).is_empty() }
@@ -49,7 +50,9 @@ test "official entries" {
 }
 
 test "the real projects are valid" {
-    assert std.text.join(check_projects(topics()), "\n") == ""
+    let urls: Set<str> = Set.new()
+    assert std.text.join(check_official(libraries(), applications(), mut urls), "\n") == ""
+    assert std.text.join(check_projects(topics(), mut urls), "\n") == ""
 }
 
 test "projects" {
@@ -72,14 +75,36 @@ test "projects" {
 test "duplicates and empty topics" {
     let a = project("a", "https://github.com/ada/bson")
     let b = project("b", "https://github.com/Ada/bson/")
+    let urls: Set<str> = Set.new()
     let found = std.text.join(check_projects([
         Topic { title: "One", projects: [a] },
         Topic { title: "one", projects: [b] },
         Topic { title: "Two", projects: [] },
-    ]), "\n")
+    ], mut urls), "\n")
     assert found.contains("b: duplicate link")
     assert found.contains("topic 'one' is there twice")
     assert found.contains("topic 'Two' has no projects")
+}
+
+fn official(name: str, url: str) -> Official {
+    Official { name: name.clone(), url: url.clone(), about: "Stores data." }
+}
+
+test "official projects" {
+    let urls: Set<str> = Set.new()
+    let bad = official("Bad", "http://example.com/bad")
+    bad.about = "no capital"
+    let found = std.text.join(check_official([
+        Group { title: "One", items: [official("kv", "https://example.com/kv"), bad] },
+        Group { title: "one", items: [] },
+    ], [official("app", "https://example.com/kv/")], mut urls), "\n")
+    assert found.contains("Bad: expected a name and an https:// url")
+    assert found.contains("Bad: 'about' must be")
+    assert found.contains("group 'one' is there twice")
+    assert found.contains("group 'one' has no items")
+    assert found.contains("app: duplicate link")
+    let community = check_projects([Topic { title: "T", projects: [project("a", "https://example.com/kv")] }], mut urls)
+    assert std.text.join(community, "\n").contains("a: duplicate link")
 }
 
 test "the README is sorted and numbers repeated anchors" {
@@ -89,17 +114,34 @@ test "the README is sorted and numbers repeated anchors" {
         Topic { title: "Utilities", projects: [app, project("bson", "https://github.com/ada/bson")] },
         Topic { title: "Databases", projects: [project("mongo", "https://github.com/bo/mongo")] },
     ]
-    let text = "# List\n\n## Databases\n\n${START}old$END\n\n## End"
-    let .Some(new) = update(text, all) else {
+    let groups: Vec<Group> = [
+        Group { title: "Networking", items: [official("http", "https://example.com/http")] },
+        Group { title: "Databases", items: [official("Sql", "https://example.com/sql"), official("kv", "https://example.com/kv")] },
+    ]
+    let apps: Vec<Official> = [official("bfd", "https://example.com/bfd")]
+    let lib = opening("libraries", "official.blood")
+    let app_part = opening("applications", "official.blood")
+    let com = opening("community projects", "projects.blood")
+    let text = "# List\n\n${lib}old${closing("libraries")}\n\n${app_part}old${closing("applications")}\n\n${com}old${closing("community projects")}\n\n## End"
+    let .Some(new) = update(text, groups, apps, all) else {
         assert false
         return
     }
     assert new == """
 # List
 
-## Databases
+${lib}### Databases
 
-${START}**Browse:** [Databases](#databases-1) · [Utilities](#utilities)
+- [kv](https://example.com/kv) - Stores data.
+- [Sql](https://example.com/sql) - Stores data.
+
+### Networking
+
+- [http](https://example.com/http) - Stores data.${closing("libraries")}
+
+${app_part}- [bfd](https://example.com/bfd) - Stores data.${closing("applications")}
+
+${com}**Browse:** [Databases](#databases-1) · [Utilities](#utilities)
 
 $LEGEND
 
@@ -114,10 +156,10 @@ $LEGEND
 | Project | Author | What it does |
 |---|---|---|
 | **[bson](https://github.com/ada/bson)** | [@ada](https://github.com/ada) | 📦 Reads BSON. |
-| **[Zed](https://github.com/bo/zed)** | [@bo](https://github.com/bo) | 💻 Reads BSON. |$END
+| **[Zed](https://github.com/bo/zed)** | [@bo](https://github.com/bo) | 💻 Reads BSON. |${closing("community projects")}
 
 ## End
 """
-    assert update(new, all) == .Some(new.clone())
-    assert update("no markers", all) is .None
+    assert update(new, groups, apps, all) == .Some(new.clone())
+    assert update("no comments", groups, apps, all) is .None
 }

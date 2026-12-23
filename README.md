@@ -51,6 +51,14 @@ A curated list of awesome libraries, tools and resources for [Blood](https://git
 
 First-party packages, added with `blood pkg add NAME`. The [full index](https://github.com/anomalyco/blood/blob/HEAD/pkg/README.md) lists more.
 
+<!-- libraries: generated from official.blood by `blood run -- write`, do not edit by hand. -->
+
+### Data formats
+
+- [csv](https://github.com/anomalyco/blood/tree/HEAD/pkg/csv) - CSV and TSV reading and writing.
+- [toml](https://github.com/anomalyco/blood/tree/HEAD/pkg/toml) - Parses, edits and formats TOML, keeping comments.
+- [yaml](https://github.com/anomalyco/blood/tree/HEAD/pkg/yaml) - Parses and writes YAML.
+
 ### Databases
 
 - [bsqlite](https://github.com/anomalyco/blood/tree/HEAD/pkg/bsqlite) - Reads and writes SQLite 3 files.
@@ -65,12 +73,6 @@ First-party packages, added with `blood pkg add NAME`. The [full index](https://
 - [http](https://github.com/anomalyco/blood/tree/HEAD/pkg/http) - HTTP clients and servers, routing and WebSockets.
 - [jsonrpc](https://github.com/anomalyco/blood/tree/HEAD/pkg/jsonrpc) - JSON-RPC 2.0 messages, clients and servers.
 
-### Data formats
-
-- [csv](https://github.com/anomalyco/blood/tree/HEAD/pkg/csv) - CSV and TSV reading and writing.
-- [toml](https://github.com/anomalyco/blood/tree/HEAD/pkg/toml) - Parses, edits and formats TOML, keeping comments.
-- [yaml](https://github.com/anomalyco/blood/tree/HEAD/pkg/yaml) - Parses and writes YAML.
-
 ### Text and search
 
 - [diff](https://github.com/anomalyco/blood/tree/HEAD/pkg/diff) - Diffs, patches and three-way merges.
@@ -82,9 +84,13 @@ First-party packages, added with `blood pkg add NAME`. The [full index](https://
 - [tui](https://github.com/anomalyco/blood/tree/HEAD/pkg/tui) - Terminal user interfaces.
 - [ui](https://github.com/anomalyco/blood/tree/HEAD/pkg/ui) - Native windows drawn on the GPU.
 
+<!-- end of libraries -->
+
 ## Applications
 
 Programs written in Blood by [Anomaly](https://anoma.ly), the makers of the language.
+
+<!-- applications: generated from official.blood by `blood run -- write`, do not edit by hand. -->
 
 - [bfd](https://github.com/anomalyco/blood/tree/HEAD/apps/bfd) - File finder compatible with `fd`.
 - [bgrep](https://github.com/anomalyco/blood/tree/HEAD/apps/bgrep) - Line search across directories.
@@ -95,6 +101,8 @@ Programs written in Blood by [Anomaly](https://anoma.ly), the makers of the lang
 - [Thermite](https://github.com/anomalyco/thermite) - Infrastructure as code in JavaScript or TypeScript, with a preview of each change.
 - [Thorn](https://github.com/anomalyco/thorn) - Package manager and build system for command-line tools, with JavaScript recipes.
 
+<!-- end of applications -->
+
 ## Learning
 
 No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md).
@@ -103,7 +111,7 @@ No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md)
 
 Made by the community, not by the Blood team. Built something in Blood? [Add it](CONTRIBUTING.md#community-projects).
 
-<!-- Generated from projects.blood by `blood run -- write`: do not edit by hand. -->
+<!-- community projects: generated from projects.blood by `blood run -- write`, do not edit by hand. -->
 
 **Browse:** [AI and search](#ai-and-search) · [APIs and networking](#apis-and-networking) · [Audio and video](#audio-and-video) · [Command line](#command-line) · [Databases](#databases-1) · [Demos and experiments](#demos-and-experiments) · [Desktop apps](#desktop-apps) · [Developer tools](#developer-tools) · [Games](#games) · [GPU](#gpu) · [Markdown](#markdown) · [Utilities](#utilities)
 
@@ -208,7 +216,7 @@ Made by the community, not by the Blood team. Built something in Blood? [Add it]
 | **[uap-blood](https://github.com/Siemko/uap-blood)** | [@Siemko](https://github.com/Siemko) | 📦 Detects browsers, operating systems and devices from user agent strings, as a port of uap-go. |
 | **[uuid](https://github.com/superintelligenceco/uuid)** | [@superintelligenceco](https://github.com/superintelligenceco) | 📦 Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood. |
 
-<!-- End of the generated part. -->
+<!-- end of community projects -->
 
 ## Contributing
 

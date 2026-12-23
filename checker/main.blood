@@ -73,8 +73,8 @@ fn parse_entry(line: str) -> Option<Entry> {
     .Some(Entry { name: link.name.clone(), url: link.url.clone() })
 }
 
-/// The anchor GitHub gives a heading, numbered when the title repeats.
-fn anchor(title: str, mut seen: Map<str, u64>) -> str {
+/// The anchor GitHub gives a heading. It drops emojis, but not the space after them.
+fn anchor(title: str) -> str {
     let out = std.bytes.Bytes.new()
     for b in std.bytes.of_str(lower(title)) {
         if b == ' ' {
@@ -83,10 +83,7 @@ fn anchor(title: str, mut seen: Map<str, u64>) -> str {
             out.push_byte(b)
         }
     }
-    let slug = out.to_str() ?? ""
-    let count = seen.lookup(slug) ?? 0
-    seen.insert(slug.clone(), count + 1)
-    if count == 0 { slug } else { "$slug-$count" }
+    out.to_str() ?? ""
 }
 
 fn heading(line: str) -> str {
@@ -153,13 +150,7 @@ pub fn update(text: str, groups: Vec<Group>, apps: Vec<Official>, learning: Vec<
     let .Some(with_groups) = replace_part(text, Part { name: "libraries", file: "official.blood", body: render_groups(groups) }) else { return .None }
     let .Some(with_apps) = replace_part(with_groups, Part { name: "applications", file: "official.blood", body: render_items(apps) }) else { return .None }
     let .Some(with_learning) = replace_part(with_apps, Part { name: "learning", file: "learning.blood", body: render_resources(learning) }) else { return .None }
-    // Community topics come last: their anchors depend on the headings before them.
-    let .Ok(at) = try with_learning.find(opening("community projects", "projects.blood")) else { return .None }
-    let seen: Map<str, u64> = Map.new()
-    for line in with_learning[0..at].lines() {
-        if line.starts_with("#") { let _ = anchor(heading(line), mut seen) }
-    }
-    replace_part(with_learning, Part { name: "community projects", file: "projects.blood", body: render(topics, all, mut seen) })
+    replace_part(with_learning, Part { name: "community projects", file: "projects.blood", body: render(topics, all) })
 }
 
 fn say(errors: Vec<str>, file: str) needs { std.sys.Stdio } fails { std.sys.IoError } {

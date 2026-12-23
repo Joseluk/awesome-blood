@@ -145,7 +145,7 @@ Made by the community, not by the Blood team. Built something in Blood? [Add it]
 
 <!-- community projects: generated from projects.blood by `blood run -- write`, do not edit by hand. -->
 
-**Browse:** [AI agents](#ai-agents) · [AI and search](#ai-and-search) · [APIs and networking](#apis-and-networking) · [Audio and video](#audio-and-video) · [Command line](#command-line) · [Databases](#databases-1) · [Demos and experiments](#demos-and-experiments) · [Desktop apps](#desktop-apps) · [Developer tools](#developer-tools) · [Games](#games) · [GPU](#gpu) · [Markdown](#markdown) · [Science and geometry](#science-and-geometry) · [Utilities](#utilities) · [Web](#web)
+**Browse:** [🤖 AI agents](#-ai-agents) · [🧠 AI and search](#-ai-and-search) · [🌐 APIs and networking](#-apis-and-networking) · [🎬 Audio and video](#-audio-and-video) · [📟 Command line](#-command-line) · [💾 Databases](#-databases) · [🧪 Demos and experiments](#-demos-and-experiments) · [🎨 Desktop apps](#-desktop-apps) · [🔧 Developer tools](#-developer-tools) · [🎮 Games](#-games) · [⚡ GPU](#-gpu) · [📝 Markdown](#-markdown) · [🔬 Science and geometry](#-science-and-geometry) · [🧰 Utilities](#-utilities) · [🛒 Web](#-web)
 
 📦 **Package:** add it to your project, with the command in its README.<br>
 💻 **Program:** install it and run it.
@@ -157,7 +157,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 🗄️ **Archived:** its repository is read-only. It will be removed.<br>
 ➖ **Not tested:** the checks cannot run it, or have not yet.
 
-### AI agents
+### 🤖 AI agents
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -173,7 +173,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[slb350/sanguine](https://github.com/slb350/sanguine)** | [@slb350](https://github.com/slb350) | 💻 Extensible coding agent for the terminal. | ➖ |
 | **[type-o](https://github.com/oorestisime/type-o)** | [@oorestisime](https://github.com/oorestisime) | 📦 Early library to call AI models from several providers through one interface, with tools and typed answers. | ✅ |
 
-### AI and search
+### 🧠 AI and search
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -200,7 +200,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[bpe](https://github.com/superintelligenceco/bpe)** | [@superintelligenceco](https://github.com/superintelligenceco) | 📦 Pure-Blood tiktoken-compatible BPE tokenizer supporting cl100k_base, o200k_base, and r50k_base. | ✅ |
 | **[hnsw](https://github.com/superintelligenceco/hnsw)** | [@superintelligenceco](https://github.com/superintelligenceco) | 📦 Pure-Blood SIMD-accelerated HNSW approximate nearest-neighbor vector index with SQ8 quantization. | ✅ |
 
-### APIs and networking
+### 🌐 APIs and networking
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -217,7 +217,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[postshiba-blood](https://github.com/postshiba/postshiba-blood)** | [@postshiba](https://github.com/postshiba) | 📦 Experimental client for the PostShiba email API, with stubs to test sends offline. | ➖ |
 | **[temporal-blood](https://github.com/jmeyers35/temporal-blood)** | [@jmeyers35](https://github.com/jmeyers35) | 📦 Experimental Temporal SDK that runs workflows written in Blood over gRPC. | ✅ |
 
-### Audio and video
+### 🎬 Audio and video
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -234,7 +234,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[the-last-elevator](https://github.com/Adolanium/the-last-elevator)** | [@Adolanium](https://github.com/Adolanium) | 💻 Forty-five second film whose frames are all computed by a path tracer. | ✅ |
 | **[vial](https://github.com/bentsignal/vial)** | [@bentsignal](https://github.com/bentsignal) | 💻 Records games or the desktop on Windows 11, and saves the last minutes with a hotkey. | ✅ |
 
-### Command line
+### 📟 Command line
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -263,7 +263,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[smrdotgg/bsed](https://github.com/smrdotgg/bsed)** | [@smrdotgg](https://github.com/smrdotgg) | 💻 Rewrite of GNU sed 4.9 with the same options and output. | ✅ |
 | **[ttb59](https://github.com/nathabonfim59/ttb59)** | [@nathabonfim59](https://github.com/nathabonfim59) | 💻 Early terminal workbench whose shells keep running when its window closes. | ✅ |
 
-### Databases
+### 💾 Databases
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -271,7 +271,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[bson](https://github.com/infinitytmbots/bson.blood)** | [@infinitytmbots](https://github.com/infinitytmbots) | 📦 BSON and MongoDB Extended JSON. | ✅ |
 | **[mongo](https://github.com/infinitytmbots/mongo.blood)** | [@infinitytmbots](https://github.com/infinitytmbots) | 📦 A MongoDB client for Blood Lang. | ✅ |
 
-### Demos and experiments
+### 🧪 Demos and experiments
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -284,7 +284,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[mandelblood](https://github.com/fbehrens/mandelblood)** | [@fbehrens](https://github.com/fbehrens) | 💻 Deep-zoom Mandelbrot explorer for the browser, with arbitrary-precision math in WebAssembly. | ✅ |
 | **[php-blood](https://github.com/artisan-build/php-blood)** | [@artisan-build](https://github.com/artisan-build) | 💻 Experiment that reproduces the PHP 8.5 value model and runs a small subset of PHP. | ✅ |
 
-### Desktop apps
+### 🎨 Desktop apps
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -307,7 +307,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[vamprland](https://github.com/lutvzn/vamprland)** | [@lutvzn](https://github.com/lutvzn) | 💻 Wayland compositor that places windows in columns on a scrolling strip. | ✅ |
 | **[vixen](https://github.com/adonm/vixen)** | [@adonm](https://github.com/adonm) | 💻 Minimal web browser with its own HTML, CSS and JavaScript engines. | ✅ |
 
-### Developer tools
+### 🔧 Developer tools
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -328,7 +328,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[stark-blood](https://github.com/starkwm/stark-blood)** | [@starkwm](https://github.com/starkwm) | 📦 Libraries for macOS system services, such as global hotkeys and application changes. | ➖ |
 | **[violet-blood](https://github.com/third774/violet-blood)** | [@third774](https://github.com/third774) | 📦 Experimental SDK for writing small native VioletOS apps. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/26) |
 
-### Games
+### 🎮 Games
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -347,7 +347,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[playdate-blood](https://github.com/kubukoz/playdate-blood)** | [@kubukoz](https://github.com/kubukoz) | 📦 Library and build script to write games for the Playdate console. | ➖ |
 | **[vein](https://github.com/michaelignat/vein)** | [@michaelignat](https://github.com/michaelignat) | 💻 Game engine for large 3D scenes, on Metal and Vulkan. | ➖ |
 
-### GPU
+### ⚡ GPU
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -356,7 +356,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[blood-metal](https://github.com/0xZKnw/blood-metal)** | [@0xZKnw](https://github.com/0xZKnw) | 📦 Apple Metal compute bindings for Apple Silicon, with profiling. | ➖ |
 | **[bloodmagic](https://github.com/voidfab/bloodmagic)** | [@voidfab](https://github.com/voidfab) | 💻 Visual library for Apple Silicon, with Metal compute, text, effects and interface controls. | ➖ |
 
-### Markdown
+### 📝 Markdown
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -365,7 +365,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[muninn-vault-lint](https://github.com/raythurman2386/muninn-vault-lint)** | [@raythurman2386](https://github.com/raythurman2386) | 💻 Read-only linter that finds broken wikilinks, headings and block references in a Markdown vault. | ✅ |
 | **[wikilink](https://github.com/raythurman2386/blood-wikilink)** | [@raythurman2386](https://github.com/raythurman2386) | 📦 Parses Obsidian-style wikilinks, headings and block references in Markdown. | ✅ |
 
-### Science and geometry
+### 🔬 Science and geometry
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -375,7 +375,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[gyrase](https://github.com/zaydiscold/gyrase)** | [@zaydiscold](https://github.com/zaydiscold) | 💻 Searches, aligns, translates and cleans up DNA and protein files. | ✅ |
 | **[rhumb-tiler](https://github.com/swork1/rhumb-tiler)** | [@swork1](https://github.com/swork1) | 💻 Early vector tile builder that writes points from GeoJSON and CSV to MBTiles. | ✅ |
 
-### Utilities
+### 🧰 Utilities
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -387,7 +387,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[uap-blood](https://github.com/Siemko/uap-blood)** | [@Siemko](https://github.com/Siemko) | 📦 Detects browsers, operating systems and devices from user agent strings, as a port of uap-go. | ✅ |
 | **[uuid](https://github.com/superintelligenceco/uuid)** | [@superintelligenceco](https://github.com/superintelligenceco) | 📦 Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/28) |
 
-### Web
+### 🛒 Web
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|

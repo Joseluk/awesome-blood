@@ -35,7 +35,7 @@ fn project(name: str, url: str) -> Project {
 
 fn problems(p: Project) -> str {
     let urls: Set<str> = Set.new()
-    std.text.join(check_projects([Topic { title: "Databases", projects: [p.clone()] }], mut urls), "\n")
+    std.text.join(check_projects([Topic { title: "Databases", emoji: "🎲", projects: [p.clone()] }], mut urls), "\n")
 }
 
 test "a valid list" { assert check_entries(README).is_empty() }
@@ -75,10 +75,21 @@ test "projects" {
 test "two projects cannot have the same name" {
     let urls: Set<str> = Set.new()
     let found = check_projects([
-        Topic { title: "One", projects: [project("bsed", "https://github.com/ada/bsed")] },
-        Topic { title: "Two", projects: [project("Bsed", "https://github.com/bo/bsed"), project("cy/bsed", "https://github.com/cy/bsed")] },
+        Topic { title: "One", emoji: "🎲", projects: [project("bsed", "https://github.com/ada/bsed")] },
+        Topic { title: "Two", emoji: "🎯", projects: [project("Bsed", "https://github.com/bo/bsed"), project("cy/bsed", "https://github.com/cy/bsed")] },
     ], mut urls)
     assert std.text.join(found, "\n") == "Bsed: another project has this name, use 'owner/name'"
+}
+
+test "every topic has its own emoji" {
+    for emoji in ["", "x", "📦", "✅", "🎲"] {
+        let urls: Set<str> = Set.new()
+        let found = check_projects([
+            Topic { title: "One", emoji: "🎲", projects: [project("a", "https://github.com/ada/a")] },
+            Topic { title: "Two", emoji: emoji.clone(), projects: [project("b", "https://github.com/ada/b")] },
+        ], mut urls)
+        assert std.text.join(found, "\n") == "topic 'Two' needs its own emoji, not used by another topic or by the legend"
+    }
 }
 
 test "duplicates and empty topics" {
@@ -86,9 +97,9 @@ test "duplicates and empty topics" {
     let b = project("b", "https://github.com/Ada/bson/")
     let urls: Set<str> = Set.new()
     let found = std.text.join(check_projects([
-        Topic { title: "One", projects: [a] },
-        Topic { title: "one", projects: [b] },
-        Topic { title: "Two", projects: [] },
+        Topic { title: "One", emoji: "🎲", projects: [a] },
+        Topic { title: "one", emoji: "🎯", projects: [b] },
+        Topic { title: "Two", emoji: "🎯", projects: [] },
     ], mut urls), "\n")
     assert found.contains("b: duplicate link")
     assert found.contains("topic 'one' is there twice")
@@ -112,16 +123,16 @@ test "official projects" {
     assert found.contains("group 'one' is there twice")
     assert found.contains("group 'one' has no items")
     assert found.contains("app: duplicate link")
-    let community = check_projects([Topic { title: "T", projects: [project("a", "https://example.com/kv")] }], mut urls)
+    let community = check_projects([Topic { title: "T", emoji: "🎲", projects: [project("a", "https://example.com/kv")] }], mut urls)
     assert std.text.join(community, "\n").contains("a: duplicate link")
 }
 
-test "the README is sorted and numbers repeated anchors" {
+test "the README is sorted and its links work" {
     let app = project("Zed", "https://github.com/bo/zed")
     app.kind = .Program
     let all: Vec<Topic> = [
-        Topic { title: "Utilities", projects: [app, project("bson", "https://github.com/ada/bson")] },
-        Topic { title: "Databases", projects: [project("mongo", "https://github.com/bo/mongo")] },
+        Topic { title: "Utilities", emoji: "🎯", projects: [app, project("bson", "https://github.com/ada/bson")] },
+        Topic { title: "Databases", emoji: "🎲", projects: [project("mongo", "https://github.com/bo/mongo")] },
     ]
     let groups: Vec<Group> = [
         Group { title: "Networking", items: [official("http", "https://example.com/http")] },
@@ -153,17 +164,17 @@ ${app_part}- [bfd](https://example.com/bfd) - Stores data.${closing("application
 
 ${learn}${render_resources([video()])}${closing("learning")}
 
-${com}**Browse:** [Databases](#databases-1) · [Utilities](#utilities)
+${com}**Browse:** [🎲 Databases](#-databases) · [🎯 Utilities](#-utilities)
 
 $LEGEND
 
-### Databases
+### 🎲 Databases
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
 | **[mongo](https://github.com/bo/mongo)** | [@bo](https://github.com/bo) | 📦 Reads BSON. | ➖ |
 
-### Utilities
+### 🎯 Utilities
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
@@ -182,7 +193,7 @@ test "the list for CI" {
     a.path = .Some("pkg/a")
     b.kind = .Program
     b.skip = .Some("Needs macOS.")
-    assert list([Topic { title: "T", projects: [a, b] }]) == "a\tpackage\thttps://github.com/ada/a\tpkg/a\t\nb\tprogram\thttps://github.com/ada/b\t\tNeeds macOS.\n"
+    assert list([Topic { title: "T", emoji: "🎲", projects: [a, b] }]) == "a\tpackage\thttps://github.com/ada/a\tpkg/a\t\nb\tprogram\thttps://github.com/ada/b\t\tNeeds macOS.\n"
 }
 
 test "weekly results" {
@@ -197,7 +208,7 @@ test "weekly results" {
     let text = render_statuses(new, "1", "2026-12-28")
     assert text.contains("checked_with() -> str { \"1\" }")
     assert text.contains("[\n        Status { url: \"a\", state: .Passing },\n        Status { url: \"b\", state: .Failing, failures: 5, issue: .Some(\"j\") },\n        Status { url: \"c\", state: .Passing },\n        Status { url: \"d\", state: .Archived, issue: .Some(\"k\") },\n        Status { url: \"e\", state: .Failing, failures: 5 },\n    ]")
-    assert failing([Topic { title: "T", projects: [project("A", "a"), project("B", "b"), project("D", "d")] }], new) == "B\tb\tj\tB: the weekly checks fail (5/5)\tremove\nD\td\tk\tD: the repository is archived\tremove\n"
+    assert failing([Topic { title: "T", emoji: "🎲", projects: [project("A", "a"), project("B", "b"), project("D", "d")] }], new) == "B\tb\tj\tB: the weekly checks fail (5/5)\tremove\nD\td\tk\tD: the repository is archived\tremove\n"
     assert text.contains("Last run: 2026-12-28.")
     assert render_statuses(record(results, old, .Keep), "1", "").contains("failures: 4, issue: .Some(\"j\")")
     assert render_statuses(record("z\tfail\t", old, .Keep), "1", "").contains("url: \"z\", state: .Failing, failures: 1")
@@ -212,7 +223,7 @@ test "weekly results" {
 }
 
 test "projects without a status" {
-    let all: Vec<Topic> = [Topic { title: "T", projects: [project("A", "a"), project("B", "b")] }]
+    let all: Vec<Topic> = [Topic { title: "T", emoji: "🎲", projects: [project("A", "a"), project("B", "b")] }]
     let old: Vec<Status> = [Status { url: "a", state: .Failing }]
     assert list(untested(all, old, checked_with())) == "B\tpackage\tb\t\t\n"
     assert list(untested(all, old, "another version")) == list(all)

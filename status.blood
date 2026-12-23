@@ -105,6 +105,8 @@ pub fn statuses() -> Vec<Status> {
         Status { url: "https://github.com/markshenouda/Platelet", state: .Passing },
         Status { url: "https://github.com/atlesque/transfuse", state: .Passing },
         Status { url: "https://github.com/lutvzn/vamprland", state: .Passing },
+        Status { url: "https://github.com/jamesward/blood-testcontainers", state: .Passing },
+        Status { url: "https://github.com/jamesward/buildpack-blood", state: .Passing },
         Status { url: "https://github.com/itsethandev/blood-flake", state: .Passing },
         Status { url: "https://github.com/QAInsights/blood-jmeter-poc", state: .Passing },
         Status { url: "https://github.com/MoviaQ/blood-repl", state: .Passing },

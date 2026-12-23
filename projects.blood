@@ -1,0 +1,78 @@
+/// The community projects, by topic. README.md is generated from this file:
+/// after a change, run `blood run -- write` from the root of the repository.
+///
+/// Topics and projects can be in any order here: the README sorts them.
+namespace awesome
+
+pub fn topics() -> Vec<Topic> {
+    [
+        Topic {
+            title: "AI and search"
+            projects: [
+                Project {
+                    name: "bpe"
+                    url: "https://github.com/superintelligenceco/bpe"
+                    kind: .Package
+                    about: "Pure-Blood tiktoken-compatible BPE tokenizer supporting cl100k_base, o200k_base, and r50k_base."
+                },
+                Project {
+                    name: "hnsw"
+                    url: "https://github.com/superintelligenceco/hnsw"
+                    kind: .Package
+                    about: "Pure-Blood SIMD-accelerated HNSW approximate nearest-neighbor vector index with SQ8 quantization."
+                },
+            ]
+        },
+        Topic {
+            title: "Command line"
+            projects: [
+                Project {
+                    name: "blood-repl"
+                    url: "https://github.com/MoviaQ/blood-repl"
+                    kind: .Program
+                    about: "Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`."
+                },
+                Project {
+                    name: "btree"
+                    url: "https://github.com/ishaan-jindal/btree"
+                    kind: .Program
+                    about: "Prints directory trees, a rewrite of GNU tree in pure Blood."
+                },
+            ]
+        },
+        Topic {
+            title: "Databases"
+            projects: [
+                Project {
+                    name: "bson"
+                    url: "https://github.com/infinitytmbots/bson.blood"
+                    kind: .Package
+                    about: "BSON and MongoDB Extended JSON."
+                },
+                Project {
+                    name: "mongo"
+                    url: "https://github.com/infinitytmbots/mongo.blood"
+                    kind: .Package
+                    about: "A MongoDB client for Blood Lang."
+                },
+            ]
+        },
+        Topic {
+            title: "Utilities"
+            projects: [
+                Project {
+                    name: "humanize"
+                    url: "https://github.com/infinitytmbots/humanize.blood"
+                    kind: .Package
+                    about: "Formats and parses human-readable numbers, sizes and durations, and displays relative times."
+                },
+                Project {
+                    name: "uuid"
+                    url: "https://github.com/superintelligenceco/uuid"
+                    kind: .Package
+                    about: "Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood."
+                },
+            ]
+        },
+    ]
+}

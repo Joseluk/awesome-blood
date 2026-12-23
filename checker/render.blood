@@ -1,0 +1,88 @@
+/// Checks the community projects and renders them as Markdown.
+namespace awesome
+
+@derive(Copy, Eq)
+pub enum Kind {
+    /// Code that people add to their project.
+    Package
+    /// Something that people install and run.
+    Program
+}
+
+pub struct Project {
+    name: str
+    url: str
+    kind: Kind
+    /// What it does, in one sentence.
+    about: str
+    /// A Markdown link to the author. Only for projects that are not on GitHub.
+    author: Option<str> = .None
+}
+
+pub struct Topic {
+    title: str
+    projects: Vec<Project>
+}
+
+const GITHUB: str = "https://github.com/"
+const LEGEND: str = "📦 **Package:** add it to your project, with the command in its README.<br>\n💻 **Program:** install it and run it."
+
+/// The owner of a GitHub repository, from its address.
+fn owner(url: str) -> Option<str> {
+    let .Some(path) = after(url, GITHUB) else { return .None }
+    let .Ok(end) = try path.find("/") else { return .None }
+    if end == 0 || end + 1 == path.len() { return .None }
+    .Some(path[0..end].clone())
+}
+
+fn author_link(p: Project) -> Option<str> {
+    if owner(p.url) is .Some(name) { return .Some("[@$name]($GITHUB$name)") }
+    if p.author is .Some(author) && parse_link(author) is .Some(link) && link.rest.is_empty() { return .Some(author.clone()) }
+    .None
+}
+
+/// Returns one message per problem in the projects.
+pub fn check_projects(topics: Vec<Topic>) -> Vec<str> {
+    let errors: Vec<str> = []
+    let titles: Set<str> = Set.new()
+    let urls: Set<str> = Set.new()
+    for t in topics {
+        if !titles.insert(lower(t.title)) { errors.push("topic '${t.title}' is there twice") }
+        if t.projects.is_empty() { errors.push("topic '${t.title}' has no projects") }
+        for p in t.projects {
+            if parse_link("[${p.name}](${p.url})") is .None { errors.push("${p.name}: expected a name and an https:// url") }
+            if !is_description(p.about) || has_bare_pipe(p.about) || p.about.contains("\n") {
+                errors.push("${p.name}: 'about' must be one line that starts with a capital letter and ends with a period, without '|'")
+            }
+            if author_link(p) is .None { errors.push("${p.name}: 'author' must be a link such as '[Ada](https://ada.example)'") }
+            if !urls.insert(lower(before(p.url, "/") ?? p.url.clone())) { errors.push("${p.name}: duplicate link ${p.url}") }
+        }
+    }
+    errors
+}
+
+fn order(a: str, b: str) -> Ordering {
+    let x = lower(a)
+    let y = lower(b)
+    if x < y { .Less } else if y < x { .Greater } else { .Equal }
+}
+
+/// The generated part of README.md. `seen` counts the anchors of the headings before it.
+pub fn render(topics: Vec<Topic>, mut seen: Map<str, u64>) -> str {
+    let sorted = topics.clone()
+    sorted.sort_by { a, b => order(a.title, b.title) }
+    let links: Vec<str> = []
+    let sections: Vec<str> = []
+    for t in sorted {
+        links.push("[${t.title}](#${anchor(t.title, mut seen)})")
+        let projects = t.projects.clone()
+        projects.sort_by { a, b => order(a.name, b.name) }
+        let rows: Vec<str> = []
+        for p in projects {
+            let icon = match p.kind { .Package => "📦", .Program => "💻" }
+            rows.push("| **[${p.name}](${p.url})** | ${author_link(p) ?? ""} | $icon ${p.about} |")
+        }
+        sections.push("### ${t.title}\n\n| Project | Author | What it does |\n|---|---|---|\n${std.text.join(rows, "\n")}")
+    }
+    "**Browse:** ${std.text.join(links, " · ")}\n\n$LEGEND\n\n${std.text.join(sections, "\n\n")}"
+}

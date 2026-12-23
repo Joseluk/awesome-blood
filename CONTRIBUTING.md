@@ -31,22 +31,29 @@ One entry per line, in the matching section, in alphabetical order:
 
 ### Community projects
 
-Third-party projects go under "Community projects", never in the official sections. They are grouped by topic, with one table row per project, in alphabetical order:
+Third-party projects never go in the official sections. They are listed in [projects.blood](projects.blood), grouped by topic, and the tables in `README.md` are generated from it. Add yours to the topic that fits:
 
-```markdown
-| **[name](https://github.com/owner/name)** | [@owner](https://github.com/owner) | 📦 What it does, in one sentence. |
+```blood
+Project {
+    name: "name"
+    url: "https://github.com/owner/name"
+    kind: .Package
+    about: "What it does, in one sentence."
+},
 ```
 
-- The author is the user or organization that owns the repository, with a link to their profile.
-- Start the description with the type: 📦 for a package that people add to their project, or 💻 for a program that they install and run.
-- Pick the topic by what the project is for, not by its type. Use an existing topic if one fits.
-- If none fits, add a topic with a short, general name that other projects could share. Keep topics in alphabetical order and add the new one to the "Browse" line.
+Then run `blood run -- write` to update `README.md`, and commit both files.
+
+- The kind is `.Package` for code that people add to their project, or `.Program` for something they install and run.
+- The author comes from the GitHub address. For a project hosted elsewhere, add `author: .Some("[Name](https://their.page)")`.
+- Pick the topic by what the project is for, not by its kind. Use an existing topic if one fits. If none does, add one with a short, general name that other projects could share.
+- The order does not matter: the README is sorted for you.
 
 ## Pull requests
 
 1. Fork the repository and create a branch.
 2. Add one resource per pull request.
-3. Run `blood run checker/main.blood` from the root of the repository. The checker is written in Blood too: [install Blood](https://github.com/anomalyco/blood#readme) 0.0.19 first. If you cannot, say so in the pull request: the `Lint` workflow runs it as well.
+3. Run `blood run` from the root of the repository to check the list. It needs [Blood](https://github.com/anomalyco/blood#readme) 0.0.19. If you cannot install it, say so in the pull request: a maintainer will update `README.md` for you.
 4. Open the pull request with a title such as `Add bfoo`, and say why it belongs here.
 
 To report a dead or outdated link, open an issue.

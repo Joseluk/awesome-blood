@@ -8,6 +8,7 @@ pub fn topics() -> Vec<Topic> {
     [
         Topic {
             title: "AI and search"
+            emoji: "🧠"
             projects: [
                 Project {
                     name: "bpe"
@@ -170,6 +171,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "APIs and networking"
+            emoji: "🌐"
             projects: [
                 Project {
                     name: "bento-blood"
@@ -255,6 +257,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "Audio and video"
+            emoji: "🎬"
             projects: [
                 Project {
                     name: "blotion"
@@ -334,6 +337,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "Command line"
+            emoji: "📟"
             projects: [
                 Project {
                     name: "bless"
@@ -485,6 +489,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "Databases"
+            emoji: "💾"
             projects: [
                 Project {
                     name: "bson"
@@ -508,6 +513,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "Demos and experiments"
+            emoji: "🧪"
             projects: [
                 Project {
                     name: "first-blood"
@@ -563,6 +569,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "Desktop apps"
+            emoji: "🎨"
             projects: [
                 Project {
                     name: "napkin"
@@ -688,6 +695,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "Developer tools"
+            emoji: "🔧"
             projects: [
                 Project {
                     name: "blood-flake"
@@ -798,6 +806,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "Games"
+            emoji: "🎮"
             projects: [
                 Project {
                     name: "bloodsweeper"
@@ -897,6 +906,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "GPU"
+            emoji: "⚡"
             projects: [
                 Project {
                     name: "bgpu"
@@ -930,6 +940,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "Markdown"
+            emoji: "📝"
             projects: [
                 Project {
                     name: "bloody-mrkdwn"
@@ -959,6 +970,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "Utilities"
+            emoji: "🧰"
             projects: [
                 Project {
                     name: "humanize"
@@ -1008,6 +1020,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "AI agents"
+            emoji: "🤖"
             projects: [
                 Project {
                     name: "bctx"
@@ -1085,6 +1098,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "Science and geometry"
+            emoji: "🔬"
             projects: [
                 Project {
                     name: "bleeding-earcut"
@@ -1120,6 +1134,7 @@ pub fn topics() -> Vec<Topic> {
         },
         Topic {
             title: "Web"
+            emoji: "🛒"
             projects: [
                 Project {
                     name: "artery"

@@ -25,6 +25,8 @@ pub struct Project {
 
 pub struct Topic {
     title: str
+    /// Shown before the title. Unique, and not one of the emojis of the legend.
+    emoji: str
     projects: Vec<Project>
 }
 
@@ -80,14 +82,25 @@ pub fn check_official(groups: Vec<Group>, apps: Vec<Official>, mut urls: Set<str
     errors
 }
 
+fn is_ascii(s: str) -> bool {
+    for b in std.bytes.of_str(s) {
+        if b >= 128 { return false }
+    }
+    true
+}
+
 /// Returns one message per problem in the community projects.
 pub fn check_projects(topics: Vec<Topic>, mut urls: Set<str>) -> Vec<str> {
     let errors: Vec<str> = []
     let titles: Set<str> = Set.new()
+    let emojis: Set<str> = Set.new()
     // CI finds the jobs and the issues of a project by its name.
     let names: Set<str> = Set.new()
     for t in topics {
         if !titles.insert(lower(t.title)) { errors.push("topic '${t.title}' is there twice") }
+        if is_ascii(t.emoji) || LEGEND.contains(t.emoji) || !emojis.insert(t.emoji.clone()) {
+            errors.push("topic '${t.title}' needs its own emoji, not used by another topic or by the legend")
+        }
         if t.projects.is_empty() { errors.push("topic '${t.title}' has no projects") }
         for p in t.projects {
             check_item(p.name, p.url, p.about, mut urls, mut errors)
@@ -122,14 +135,15 @@ pub fn render_groups(groups: Vec<Group>) -> str {
     std.text.join(sections, "\n\n")
 }
 
-/// The community projects as one table per topic. `seen` counts the anchors of the headings before it.
-pub fn render(topics: Vec<Topic>, all: Vec<Status>, mut seen: Map<str, u64>) -> str {
+/// The community projects as one table per topic.
+pub fn render(topics: Vec<Topic>, all: Vec<Status>) -> str {
     let sorted = topics.clone()
     sorted.sort_by { a, b => order(a.title, b.title) }
     let links: Vec<str> = []
     let sections: Vec<str> = []
     for t in sorted {
-        links.push("[${t.title}](#${anchor(t.title, mut seen)})")
+        let title = "${t.emoji} ${t.title}"
+        links.push("[$title](#${anchor(title)})")
         let projects = t.projects.clone()
         projects.sort_by { a, b => order(a.name, b.name) }
         let rows: Vec<str> = []
@@ -137,7 +151,7 @@ pub fn render(topics: Vec<Topic>, all: Vec<Status>, mut seen: Map<str, u64>) -> 
             let icon = match p.kind { .Package => "📦", .Program => "💻" }
             rows.push("| **[${p.name}](${p.url})** | ${author_link(p) ?? ""} | $icon ${p.about} | ${badge(p, all)} |")
         }
-        sections.push("### ${t.title}\n\n| Project | Author | What it does | Status |\n|---|---|---|:---:|\n${std.text.join(rows, "\n")}")
+        sections.push("### $title\n\n| Project | Author | What it does | Status |\n|---|---|---|:---:|\n${std.text.join(rows, "\n")}")
     }
     "**Browse:** ${std.text.join(links, " · ")}\n\n$LEGEND\n\n${std.text.join(sections, "\n\n")}"
 }

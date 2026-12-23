@@ -115,7 +115,7 @@ pub fn untested(topics: Vec<Topic>, all: Vec<Status>, version: str) -> Vec<Topic
         for p in t.projects {
             if find_status(all, p.url) is .None { projects.push(p.clone()) }
         }
-        out.push(Topic { title: t.title.clone(), projects })
+        out.push(Topic { title: t.title.clone(), emoji: t.emoji.clone(), projects })
     }
     out
 }

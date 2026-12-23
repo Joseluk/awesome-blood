@@ -71,7 +71,7 @@ Then run `blood run -- write` to update `README.md`, and commit both files.
 - The kind is `.Package` for code that people add to their project, or `.Program` for something they install and run.
 - The name must be unique in the community projects. If it is taken, use `owner/name`.
 - The author comes from the GitHub address. For a project hosted elsewhere, add `author: .Some("[Name](https://their.page)")`.
-- Pick the topic by what the project is for, not by its kind. Use an existing topic if one fits. If none does, add one with a short, general name that other projects could share.
+- Pick the topic by what the project is for, not by its kind. Use an existing topic if one fits. If none does, add one with a short, general name that other projects could share, and an `emoji` that no other topic uses.
 - The order does not matter: the README is sorted for you.
 - If the package is not at the root of its repository, add its folder: `path: .Some("pkg/name")`.
 

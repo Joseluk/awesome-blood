@@ -1,8 +1,10 @@
 ## What are you adding?
 
-<!-- Link, and why it belongs on the list. Say if it is your own project. -->
+<!-- Link, and why it belongs on the list. -->
 
 Blood version tried:
+
+Is this your own project? (yes/no):
 
 ## Checklist
 
@@ -11,4 +13,4 @@ Blood version tried:
 - [ ] `python3 scripts/check_list.py` passes
 - [ ] I opened the link and checked the description against it
 
-Prepared with a coding agent (which one, and what was not checked):
+Prepared with a coding agent (which one, and what was not checked; write "none" if no agent was used):

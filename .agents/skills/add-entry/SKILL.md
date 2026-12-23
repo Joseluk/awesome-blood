@@ -12,5 +12,6 @@ description: Add a library, tool, application or learning resource to the awesom
    Base the sentence on what you read, without marketing words.
 4. If the section was empty, remove its "listed yet" sentence.
 5. **Validate:** `python3 scripts/check_list.py`, then check the new link loads.
-6. **Prepare the pull request:** branch `add/<name>`, commit `feat: add <name>`, and fill in `.github/pull_request_template.md`. State the Blood version only if you know it was tried.
-7. **Ask the user** before pushing and opening it.
+6. **Ask the user** which Blood version they tried it with and whether it is their own project, unless they already said. Do not guess, and do not take the version from the project's README. Without both answers, do not open the pull request.
+7. **Prepare the pull request:** branch `add/<name>` from the latest `main`, commit `feat: add <name>`, and fill in every field of `.github/pull_request_template.md`, including the coding agent line.
+8. **Get the user's approval** before pushing and opening it. If `main` changed in the meantime, rebase, keep the existing entries and validate again.

@@ -163,3 +163,12 @@ $LEGEND
     assert update(new, groups, apps, all) == .Some(new.clone())
     assert update("no comments", groups, apps, all) is .None
 }
+
+test "the list for CI" {
+    let a = project("a", "https://github.com/ada/a")
+    let b = project("b", "https://github.com/ada/b")
+    a.path = .Some("pkg/a")
+    b.kind = .Program
+    b.skip = .Some("Needs macOS.")
+    assert list([Topic { title: "T", projects: [a, b] }]) == "a\tpackage\thttps://github.com/ada/a\tpkg/a\t\nb\tprogram\thttps://github.com/ada/b\t\tNeeds macOS.\n"
+}

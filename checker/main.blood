@@ -2,6 +2,7 @@
 ///
 /// Run `blood run` from the root of the repository to check the list, or
 /// `blood run -- write` to update the generated parts of README.md.
+/// `blood run -- list` prints the community projects for CI.
 namespace awesome
 
 const ENTRY_FORMAT: str = "- [Name](https://url) - Description."
@@ -165,6 +166,11 @@ fn say(errors: Vec<str>, file: str) needs { std.sys.Stdio } fails { std.sys.IoEr
 
 pub fn main() -> u8 fails { std.sys.IoError } {
     provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() == 1 && args[0] == "list" {
+            std.sys.Stdio.write_out(list(topics()))?
+            return 0
+        }
         let read: Option<str> = try std.sys.Fs.read_text("README.md")
         let .Some(text) = read else {
             std.sys.Stdio.eprintln("cannot read README.md: run this from the root of the repository")
@@ -184,7 +190,6 @@ pub fn main() -> u8 fails { std.sys.IoError } {
         say(entry_errors, "README.md")?
         if !entry_errors.is_empty() { return 1 }
         if updated == text { return 0 }
-        let args = std.os.args()
         if args.len() == 1 && args[0] == "write" {
             std.sys.write_text("README.md", updated)?
             std.sys.Stdio.write_out("README.md: updated\n")?

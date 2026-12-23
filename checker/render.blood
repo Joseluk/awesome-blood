@@ -17,6 +17,10 @@ pub struct Project {
     about: str
     /// A Markdown link to the author. Only for projects that are not on GitHub.
     author: Option<str> = .None
+    /// The folder of the package, if it is not the root of the repository.
+    path: Option<str> = .None
+    /// Why CI cannot test the project, such as "Needs macOS."
+    skip: Option<str> = .None
 }
 
 pub struct Topic {
@@ -133,4 +137,18 @@ pub fn render(topics: Vec<Topic>, mut seen: Map<str, u64>) -> str {
         sections.push("### ${t.title}\n\n| Project | Author | What it does |\n|---|---|---|\n${std.text.join(rows, "\n")}")
     }
     "**Browse:** ${std.text.join(links, " · ")}\n\n$LEGEND\n\n${std.text.join(sections, "\n\n")}"
+}
+
+/// One line per project for CI: name, kind, url, path and skip, separated by tabs.
+pub fn list(topics: Vec<Topic>) -> str {
+    let out = ""
+    for t in topics {
+        for p in t.projects {
+            let kind = if p.kind == .Package { "package" } else { "program" }
+            let path = p.path ?? ""
+            let skip = p.skip ?? ""
+            out = "$out${p.name}\t$kind\t${p.url}\t$path\t$skip\n"
+        }
+    }
+    out
 }

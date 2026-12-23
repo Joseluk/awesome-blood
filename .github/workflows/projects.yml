@@ -1,0 +1,108 @@
+name: Projects
+
+# Builds and tests the community projects: those that a pull request adds or
+# changes, and all of them every week. The code runs in a container without
+# network access, and the workflow has no secrets and a read-only token.
+on:
+  pull_request:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: projects-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BLOOD_VERSION: 0.0.19 # Keep in step with `toolchain` in package.blood.
+  BLOOD_CPU: generic # Works around https://github.com/anomalyco/blood/issues/82.
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      projects: ${{ steps.list.outputs.projects }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Install Blood
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/install.sh" "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD_VERSION/tools/install/install.sh"
+          sh "$RUNNER_TEMP/install.sh"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - name: List the projects to review
+        id: list
+        run: |
+          blood run -- list > "$RUNNER_TEMP/all.tsv"
+          : > "$RUNNER_TEMP/old.tsv"
+          # On a pull request, HEAD^1 is the target branch. A change to the review itself tests every project.
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && git diff --quiet HEAD^1 -- .github/review .github/workflows/projects.yml; then
+            git show HEAD^1:projects.blood > projects.blood
+            blood run -- list > "$RUNNER_TEMP/old.tsv"
+          fi
+          grep -vxFf "$RUNNER_TEMP/old.tsv" "$RUNNER_TEMP/all.tsv" > "$RUNNER_TEMP/new.tsv" || true
+          jq -Rnc '[inputs | split("\t") | {name: .[0], kind: .[1], url: .[2], path: .[3], skip: .[4]} | select(.skip == "") | del(.skip)]' \
+            "$RUNNER_TEMP/new.tsv" | sed 's/^/projects=/' >> "$GITHUB_OUTPUT"
+          awk -F '\t' '$5 != "" { print "- Not tested: " $1 ". " $5 }' "$RUNNER_TEMP/new.tsv" >> "$GITHUB_STEP_SUMMARY"
+
+  review:
+    needs: list
+    if: needs.list.outputs.projects != '[]'
+    name: ${{ matrix.project.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.list.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .github/review
+          build-args: BLOOD_VERSION=${{ env.BLOOD_VERSION }}
+          tags: review
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Fetch the project
+        env:
+          KIND: ${{ matrix.project.kind }}
+          URL: ${{ matrix.project.url }}
+          DIR: ${{ matrix.project.path }}
+        run: |
+          docker run --detach --name review --init --cap-drop ALL --security-opt no-new-privileges \
+            --memory 12g --pids-limit 4096 --env KIND --env URL --env DIR review sleep infinity
+          docker exec review review fetch
+          docker network disconnect bridge review
+      - name: Check and test
+        id: test
+        run: timeout 900 docker exec review review test
+      - name: Use the package in a new app
+        if: ${{ matrix.project.kind == 'package' && !cancelled() && steps.test.outcome != 'skipped' }}
+        run: timeout 300 docker exec review review use
+      - name: Run the examples
+        if: ${{ !cancelled() && steps.test.outcome != 'skipped' }}
+        run: timeout 600 docker exec review review examples
+
+  # One check to require in the branch protection, whatever was reviewed.
+  result:
+    name: Projects
+    needs: [list, review]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: '[ "$LIST" = success ] && { [ "$REVIEW" = success ] || [ "$REVIEW" = skipped ]; }'
+        env:
+          LIST: ${{ needs.list.result }}
+          REVIEW: ${{ needs.review.result }}

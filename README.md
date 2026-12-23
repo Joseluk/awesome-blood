@@ -97,7 +97,7 @@ No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md)
 
 ## Community projects
 
-No third-party libraries or tools listed yet. Built something in Blood? [Add it](CONTRIBUTING.md).
+- [hnsw](https://github.com/superintelligenceco/hnsw) - Pure-Blood SIMD-accelerated HNSW approximate nearest-neighbor vector index with SQ8 quantization.
 
 ## Contributing
 

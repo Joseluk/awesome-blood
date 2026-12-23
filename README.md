@@ -84,12 +84,16 @@ First-party packages, added with `blood pkg add NAME`. The [full index](https://
 
 ## Applications
 
-Programs written in Blood, from the official repository.
+Programs written in Blood by [Anomaly](https://anoma.ly), the makers of the language.
 
 - [bfd](https://github.com/anomalyco/blood/tree/HEAD/apps/bfd) - File finder compatible with `fd`.
 - [bgrep](https://github.com/anomalyco/blood/tree/HEAD/apps/bgrep) - Line search across directories.
 - [bjq](https://github.com/anomalyco/blood/tree/HEAD/apps/bjq) - Runs jq filters over JSON.
 - [bmd](https://github.com/anomalyco/blood/tree/HEAD/apps/bmd) - Markdown renderer for the terminal.
+- [Casket](https://github.com/anomalyco/casket) - Runs a build in a fresh native workspace, without a daemon or container.
+- [Crypt](https://github.com/anomalyco/crypt) - Local-first email client for the desktop and browser.
+- [Thermite](https://github.com/anomalyco/thermite) - Infrastructure as code in JavaScript or TypeScript, with a preview of each change.
+- [Thorn](https://github.com/anomalyco/thorn) - Package manager and build system for command-line tools, with JavaScript recipes.
 
 ## Learning
 

@@ -40,7 +40,7 @@ blood run -- write   # update the generated parts of README.md
 
 If you change the checker, also run `blood check`, `blood lint` and `blood test`.
 
-The `Lint` workflow runs this and checks links on every pull request. The `Projects` workflow builds and tests the community projects that changed: see "Automated review" in `CONTRIBUTING.md`. A change to `.github/review/` or to that workflow tests all of them.
+The `Lint` workflow runs this and checks links on every pull request. The `Projects` workflow builds and tests the community projects that changed: see "Automated review" in `CONTRIBUTING.md`. After a change to `.github/review/` or to that workflow, test all of them from your branch: `gh workflow run projects.yml --ref BRANCH`. Results are only recorded on `main`.
 
 ## Git
 

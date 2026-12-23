@@ -46,12 +46,10 @@ jobs:
           cp "$RUNNER_TEMP/all.tsv" "$RUNNER_TEMP/old.tsv"
           cp "$RUNNER_TEMP/all.tsv" "$RUNNER_TEMP/new.tsv"
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            # HEAD^1 is the target branch. A change to the review itself tests every project.
+            # HEAD^1 is the target branch.
             git show HEAD^1:projects.blood > projects.blood
             blood run -- list > "$RUNNER_TEMP/old.tsv"
-            if git diff --quiet HEAD^1 HEAD -- .github/review .github/workflows/projects.yml; then
-              grep -vxFf "$RUNNER_TEMP/old.tsv" "$RUNNER_TEMP/all.tsv" > "$RUNNER_TEMP/new.tsv" || true
-            fi
+            grep -vxFf "$RUNNER_TEMP/old.tsv" "$RUNNER_TEMP/all.tsv" > "$RUNNER_TEMP/new.tsv" || true
           fi
           jq -Rnc --rawfile old "$RUNNER_TEMP/old.tsv" '($old | split("\n") | map(split("\t")[2])) as $listed
             | [inputs | split("\t") | {name: .[0], kind: .[1], url: .[2], path: .[3], skip: .[4]} | select(.skip == "") | del(.skip)

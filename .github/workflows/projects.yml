@@ -50,9 +50,9 @@ jobs:
           cp "$RUNNER_TEMP/all.tsv" "$RUNNER_TEMP/old.tsv"
           cp "$RUNNER_TEMP/all.tsv" "$RUNNER_TEMP/new.tsv"
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            # HEAD^1 is the target branch.
-            git show HEAD^1:projects.blood > projects.blood
-            blood run -- list > "$RUNNER_TEMP/old.tsv"
+            # HEAD^1 is the target branch. Its list needs its own checker.
+            git worktree add --quiet --detach "$RUNNER_TEMP/old" HEAD^1
+            (cd "$RUNNER_TEMP/old" && blood run -- list) > "$RUNNER_TEMP/old.tsv"
             grep -vxFf "$RUNNER_TEMP/old.tsv" "$RUNNER_TEMP/all.tsv" > "$RUNNER_TEMP/new.tsv" || true
           elif [ "$GITHUB_EVENT_NAME" = push ]; then
             blood run -- untested "$BLOOD_VERSION" > "$RUNNER_TEMP/new.tsv"

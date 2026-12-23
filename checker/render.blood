@@ -84,11 +84,14 @@ pub fn check_official(groups: Vec<Group>, apps: Vec<Official>, mut urls: Set<str
 pub fn check_projects(topics: Vec<Topic>, mut urls: Set<str>) -> Vec<str> {
     let errors: Vec<str> = []
     let titles: Set<str> = Set.new()
+    // CI finds the jobs and the issues of a project by its name.
+    let names: Set<str> = Set.new()
     for t in topics {
         if !titles.insert(lower(t.title)) { errors.push("topic '${t.title}' is there twice") }
         if t.projects.is_empty() { errors.push("topic '${t.title}' has no projects") }
         for p in t.projects {
             check_item(p.name, p.url, p.about, mut urls, mut errors)
+            if !names.insert(lower(p.name)) { errors.push("${p.name}: another project has this name, use 'owner/name'") }
             if author_link(p) is .None { errors.push("${p.name}: 'author' must be a link such as '[Ada](https://ada.example)'") }
         }
     }

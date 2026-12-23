@@ -72,6 +72,15 @@ test "projects" {
     assert problems(elsewhere) == ""
 }
 
+test "two projects cannot have the same name" {
+    let urls: Set<str> = Set.new()
+    let found = check_projects([
+        Topic { title: "One", projects: [project("bsed", "https://github.com/ada/bsed")] },
+        Topic { title: "Two", projects: [project("Bsed", "https://github.com/bo/bsed"), project("cy/bsed", "https://github.com/cy/bsed")] },
+    ], mut urls)
+    assert std.text.join(found, "\n") == "Bsed: another project has this name, use 'owner/name'"
+}
+
 test "duplicates and empty topics" {
     let a = project("a", "https://github.com/ada/bson")
     let b = project("b", "https://github.com/Ada/bson/")

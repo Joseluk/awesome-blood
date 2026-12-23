@@ -21,6 +21,151 @@ pub fn topics() -> Vec<Topic> {
                     kind: .Package
                     about: "Pure-Blood SIMD-accelerated HNSW approximate nearest-neighbor vector index with SQ8 quantization."
                 },
+                Project {
+                    name: "blood-attention"
+                    url: "https://github.com/0xZKnw/blood-attention"
+                    kind: .Package
+                    about: "Causal attention with grouped queries on Apple Metal."
+                    path: .Some("attention")
+                    skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "blood-compute-graph"
+                    url: "https://github.com/0xZKnw/blood-compute-graph"
+                    kind: .Package
+                    about: "Plans the order of compute operations and the scratch memory that they share."
+                    path: .Some("compute_graph")
+                },
+                Project {
+                    name: "blood-exl3"
+                    url: "https://github.com/0xZKnw/blood-exl3"
+                    kind: .Package
+                    about: "Experimental EXL3 quantized matrix operations on Apple Metal."
+                    path: .Some("exl3")
+                    skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "blood-generation"
+                    url: "https://github.com/0xZKnw/blood-generation"
+                    kind: .Package
+                    about: "Token budgets, cancellation and stop sequences for text generation, whatever the model."
+                    path: .Some("generation")
+                },
+                Project {
+                    name: "blood-hub"
+                    url: "https://github.com/0xZKnw/blood-hub"
+                    kind: .Package
+                    about: "Early read-only client toolkit for the Hugging Face Hub, with metadata, download plans and resumable ranges."
+                    path: .Some("hub")
+                },
+                Project {
+                    name: "blood-jinja"
+                    url: "https://github.com/0xZKnw/blood-jinja"
+                    kind: .Package
+                    about: "Renders text templates in a subset of Jinja from JSON data."
+                    path: .Some("jinja")
+                },
+                Project {
+                    name: "blood-kv-cache"
+                    url: "https://github.com/0xZKnw/blood-kv-cache"
+                    kind: .Package
+                    about: "Paged key-value cache for language models, with prefix sharing, snapshots and optional quantization."
+                    path: .Some("kv_cache")
+                },
+                Project {
+                    name: "blood-llm-api"
+                    url: "https://github.com/0xZKnw/blood-llm-api"
+                    kind: .Package
+                    about: "Parses and writes the OpenAI Chat Completions format for servers, streaming included."
+                    path: .Some("llm_api")
+                },
+                Project {
+                    name: "blood-moe"
+                    url: "https://github.com/0xZKnw/blood-moe"
+                    kind: .Package
+                    about: "Mixture-of-experts routing and dispatch on the CPU."
+                    path: .Some("moe")
+                },
+                Project {
+                    name: "blood-nn"
+                    url: "https://github.com/0xZKnw/blood-nn"
+                    kind: .Package
+                    about: "Neural-network primitives for the CPU, with checked errors."
+                    path: .Some("nn")
+                },
+                Project {
+                    name: "blood-nn-metal"
+                    url: "https://github.com/0xZKnw/blood-nn-metal"
+                    kind: .Package
+                    about: "Neural-network primitives for Apple Metal."
+                    path: .Some("nn_metal")
+                    skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "blood-quant"
+                    url: "https://github.com/0xZKnw/blood-quant"
+                    kind: .Package
+                    about: "Low-bit quantization of tensors on the CPU, in its own memory layout."
+                    path: .Some("quant")
+                },
+                Project {
+                    name: "blood-safetensors"
+                    url: "https://github.com/0xZKnw/blood-safetensors"
+                    kind: .Package
+                    about: "Reads and validates Safetensors files, with streaming for large checkpoints."
+                    path: .Some("safetensors")
+                },
+                Project {
+                    name: "blood-sampling"
+                    url: "https://github.com/0xZKnw/blood-sampling"
+                    kind: .Package
+                    about: "Picks tokens from model outputs, greedily or with temperature, top-k, top-p and min-p."
+                    path: .Some("sampling")
+                },
+                Project {
+                    name: "blood-sampling-metal"
+                    url: "https://github.com/0xZKnw/blood-sampling-metal"
+                    kind: .Package
+                    about: "Greedy and top-k token selection on Apple Metal."
+                    path: .Some("sampling_metal")
+                    skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "blood-speculative"
+                    url: "https://github.com/0xZKnw/blood-speculative"
+                    kind: .Package
+                    about: "Speculative decoding primitives, with prompt lookup and verification of the drafts."
+                    path: .Some("speculative")
+                },
+                Project {
+                    name: "blood-tensor"
+                    url: "https://github.com/0xZKnw/blood-tensor"
+                    kind: .Package
+                    about: "CPU tensors with checked shapes, broadcasting and matrix multiplication."
+                    path: .Some("tensor")
+                },
+                Project {
+                    name: "blood-tensor-metal"
+                    url: "https://github.com/0xZKnw/blood-tensor-metal"
+                    kind: .Package
+                    about: "Matrix multiplication, addition and softmax on Apple Metal."
+                    path: .Some("tensor_metal")
+                    skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "blood-tokenizers"
+                    url: "https://github.com/0xZKnw/blood-tokenizers"
+                    kind: .Package
+                    about: "Loads a subset of Hugging Face BPE tokenizers, to encode and decode text."
+                    path: .Some("tokenizers")
+                },
+                Project {
+                    name: "bloody-tokens"
+                    url: "https://github.com/mixlayer/bloody-tokens"
+                    kind: .Program
+                    about: "Terminal chat and API server that runs Qwen models on NVIDIA GPUs or the CPU."
+                    skip: .Some("Needs Vulkan.")
+                },
             ]
         },
         Topic {
@@ -53,6 +198,59 @@ pub fn topics() -> Vec<Topic> {
                     about: "Experimental Temporal SDK that runs workflows written in Blood over gRPC."
                     path: .Some("pkg")
                 },
+                Project {
+                    name: "blood-mongo"
+                    url: "https://github.com/tedin7/blood-mongo"
+                    kind: .Package
+                    about: "MongoDB client and BSON library without C code, for private networks as it has no TLS."
+                    path: .Some("mongo")
+                },
+                Project {
+                    name: "blood-oauth"
+                    url: "https://github.com/ericfode/blood-oauth"
+                    kind: .Package
+                    about: "OAuth 2.1 authorization server that follows the sign-in rules of the Model Context Protocol."
+                    path: .Some("pkg/oauth")
+                },
+                Project {
+                    name: "blood-passkey"
+                    url: "https://github.com/ericfode/blood-passkey"
+                    kind: .Package
+                    about: "Checks passkey registrations and sign-ins (WebAuthn level 3)."
+                    path: .Some("pkg/passkey")
+                },
+                Project {
+                    name: "blood-snmp"
+                    url: "https://github.com/wmclendon/blood-snmp"
+                    kind: .Package
+                    about: "Read-only SNMP v2c and v3 client library with a small command-line tool, with unaudited cryptography."
+                    path: .Some("snmp")
+                },
+                Project {
+                    name: "blood-spacemolt"
+                    url: "https://github.com/ericfode/blood-spacemolt"
+                    kind: .Package
+                    about: "Typed messages for the WebSocket API of the game SpaceMolt, with a fake game to test against."
+                    path: .Some("pkg/spacemolt")
+                },
+                Project {
+                    name: "hemogram"
+                    url: "https://github.com/AmanoTeam/hemogram"
+                    kind: .Package
+                    about: "Experimental Telegram client library (MTProto 2.0), with unaudited cryptography."
+                },
+                Project {
+                    name: "inboxjot-blood"
+                    url: "https://github.com/inboxjot/inboxjot-blood"
+                    kind: .Package
+                    about: "Experimental official SDK for the Inboxjot email API."
+                },
+                Project {
+                    name: "JakubSokolowski/sanguine"
+                    url: "https://github.com/JakubSokolowski/sanguine"
+                    kind: .Program
+                    about: "Distributed S3-compatible object store built on Raft, with deterministic simulation tests."
+                },
             ]
         },
         Topic {
@@ -69,6 +267,68 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/kkondaurov/rebound"
                     kind: .Program
                     about: "Browser synthesizer where bouncing balls pluck strings, with matching Blood and Rust engines to compare."
+                },
+                Project {
+                    name: "arteria"
+                    url: "https://github.com/regueiroangel/arteria"
+                    kind: .Program
+                    about: "Renders motion graphics from a JSON scene to an MP4 file, without a browser."
+                    path: .Some("engine")
+                },
+                Project {
+                    name: "blood-fl-mcp"
+                    url: "https://github.com/ayayaQ/blood-fl-mcp"
+                    kind: .Program
+                    about: "MCP server to arrange and mix songs in FL Studio on Apple Silicon."
+                },
+                Project {
+                    name: "bloodbond"
+                    url: "https://github.com/irlserver/bloodbond"
+                    kind: .Program
+                    about: "Spreads an SRT video stream over several network links, as a rewrite of srtla_send."
+                },
+                Project {
+                    name: "bloodline"
+                    url: "https://github.com/evalexpr/bloodline"
+                    kind: .Program
+                    about: "Replays the history of a Git repository as an animation, as a rewrite of Gource."
+                    skip: .Some("Needs SDL2 and Cairo.")
+                },
+                Project {
+                    name: "cinema"
+                    url: "https://github.com/AksharP5/cinema"
+                    kind: .Program
+                    about: "Records a web app as layers, to change its camera, theme and text afterwards."
+                },
+                Project {
+                    name: "interstellar-fm-cli"
+                    url: "https://github.com/andyklimczak/interstellar-fm-cli"
+                    kind: .Program
+                    about: "Internet radio player for the terminal, with search, favorites and history."
+                },
+                Project {
+                    name: "lens"
+                    url: "https://github.com/AksharP5/lens"
+                    kind: .Program
+                    about: "Turns a short Playwright script into a demo video, with zooms, pointer and captions."
+                },
+                Project {
+                    name: "seal"
+                    url: "https://github.com/sxndmxn/seal"
+                    kind: .Program
+                    about: "Turns a word into sound and a pattern of grains on a vibrating plate, in the browser."
+                },
+                Project {
+                    name: "the-last-elevator"
+                    url: "https://github.com/Adolanium/the-last-elevator"
+                    kind: .Program
+                    about: "Forty-five second film whose frames are all computed by a path tracer."
+                },
+                Project {
+                    name: "vial"
+                    url: "https://github.com/bentsignal/vial"
+                    kind: .Program
+                    about: "Records games or the desktop on Windows 11, and saves the last minutes with a hotkey."
                 },
             ]
         },
@@ -106,6 +366,121 @@ pub fn topics() -> Vec<Topic> {
                     kind: .Program
                     about: "Unofficial Linux control of Sennheiser MOMENTUM 5 headphones, from noise control to equalizer."
                 },
+                Project {
+                    name: "apexkb-blood"
+                    url: "https://github.com/estridell/apexkb-blood"
+                    kind: .Program
+                    about: "Controls SteelSeries Apex keyboards on Linux, from key colors to the OLED screen."
+                },
+                Project {
+                    name: "baoc"
+                    url: "https://github.com/WillCraig/baoc"
+                    kind: .Program
+                    about: "Early client for Advent of Code, a reimplementation of aoc-cli."
+                },
+                Project {
+                    name: "bleedhix"
+                    url: "https://github.com/kulmicas/bleedhix"
+                    kind: .Program
+                    about: "Modal text editor for the terminal, with Helix-style keys."
+                },
+                Project {
+                    name: "blood-adb-client"
+                    url: "https://github.com/milesegan/blood-adb-client"
+                    kind: .Program
+                    about: "Android Debug Bridge client and library, ported from adb_client."
+                },
+                Project {
+                    name: "blood-pressure"
+                    url: "https://github.com/fedeya/blood-pressure"
+                    kind: .Program
+                    about: "Shows the CPU load of a Mac or a process as a heart monitor."
+                    skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "blood-transfusion"
+                    url: "https://github.com/robzilla1738/blood-transfusion"
+                    kind: .Program
+                    about: "Sends encrypted files to another computer with a short code, compatible with magic-wormhole."
+                },
+                Project {
+                    name: "bloodChef"
+                    url: "https://github.com/slfg/bloodChef"
+                    kind: .Program
+                    about: "Decodes, converts and analyzes data for reverse engineering and forensics, inspired by CyberChef."
+                },
+                Project {
+                    name: "BloodLog"
+                    url: "https://github.com/0xkernveil/BloodLog"
+                    kind: .Program
+                    about: "Detects and correlates events in local logs of many formats, with Sigma rules."
+                },
+                Project {
+                    name: "boodle"
+                    url: "https://github.com/crqch/boodle"
+                    kind: .Program
+                    about: "Client for the Moodle learning platform, ported from Noodle."
+                },
+                Project {
+                    name: "bsort"
+                    url: "https://github.com/smrdotgg/bsort"
+                    kind: .Program
+                    about: "Rewrite of GNU sort with the same options and output."
+                },
+                Project {
+                    name: "bsv"
+                    url: "https://github.com/smrdotgg/bsv"
+                    kind: .Program
+                    about: "Rewrite of xsv, to query and transform CSV files, with the same commands and output."
+                },
+                Project {
+                    name: "eda"
+                    url: "https://github.com/ashaney/eda"
+                    kind: .Program
+                    about: "Three-pane file manager with previews and Git support."
+                },
+                Project {
+                    name: "FelineStateMachine/bsed"
+                    url: "https://github.com/FelineStateMachine/bsed"
+                    kind: .Program
+                    about: "Streaming sed that follows POSIX, with modes for GNU and macOS scripts."
+                },
+                Project {
+                    name: "hemo"
+                    url: "https://github.com/G9Pedro/hemo"
+                    kind: .Program
+                    about: "Small Windows tools to edit files, take screenshots and inspect processes."
+                },
+                Project {
+                    name: "Pulse"
+                    url: "https://github.com/ANSHSINGH050404/Pulse"
+                    kind: .Program
+                    about: "System monitor for Linux, with CPU, memory, network, GPU and processes."
+                },
+                Project {
+                    name: "sheepit-cli"
+                    url: "https://github.com/Microck/sheepit-cli"
+                    kind: .Program
+                    about: "Unofficial client for the SheepIt render farm, to render Blender frames and submit projects."
+                },
+                Project {
+                    name: "smrdotgg/bdiff"
+                    url: "https://github.com/smrdotgg/bdiff"
+                    kind: .Program
+                    about: "Rewrite of GNU diff with the same options and output formats."
+                },
+                Project {
+                    name: "smrdotgg/bsed"
+                    url: "https://github.com/smrdotgg/bsed"
+                    kind: .Program
+                    about: "Rewrite of GNU sed 4.9 with the same options and output."
+                },
+                Project {
+                    name: "ttb59"
+                    url: "https://github.com/nathabonfim59/ttb59"
+                    kind: .Program
+                    about: "Early terminal workbench whose shells keep running when its window closes."
+                },
             ]
         },
         Topic {
@@ -122,6 +497,12 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/infinitytmbots/mongo.blood"
                     kind: .Package
                     about: "A MongoDB client for Blood Lang."
+                },
+                Project {
+                    name: "BloodDB"
+                    url: "https://github.com/0xkernveil/BloodDB"
+                    kind: .Program
+                    about: "Embedded single-file database with versions, branches, diffs and merges."
                 },
             ]
         },
@@ -146,6 +527,37 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/artisan-build/php-blood"
                     kind: .Program
                     about: "Experiment that reproduces the PHP 8.5 value model and runs a small subset of PHP."
+                },
+                Project {
+                    name: "25-states"
+                    url: "https://github.com/RVYNP/25-states"
+                    kind: .Program
+                    about: "Interactive view of US election results, with states as stickers that you can throw."
+                    path: .Some("blood/stickers")
+                },
+                Project {
+                    name: "blood-clot"
+                    url: "https://github.com/ChandlerBaskins/blood-clot"
+                    kind: .Program
+                    about: "Proof of an Angular-like component model with signals, compiled to WebAssembly."
+                },
+                Project {
+                    name: "blood-gpu-lexer"
+                    url: "https://github.com/celeroncoder/blood-gpu-lexer"
+                    kind: .Program
+                    about: "Experimental port of the gpu-lexer WebGPU syntax lexer."
+                },
+                Project {
+                    name: "blood-os"
+                    url: "https://github.com/jrcichra/blood-os"
+                    kind: .Program
+                    about: "Small operating system for QEMU, with a shell, a desktop and its own network stack."
+                },
+                Project {
+                    name: "claude-clot-engine"
+                    url: "https://github.com/TeodorVecerdi/claude-clot-engine"
+                    kind: .Program
+                    about: "Small 3D engine and scene editor that run in the browser without a GPU."
                 },
             ]
         },
@@ -176,6 +588,101 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/adonm/vixen"
                     kind: .Program
                     about: "Minimal web browser with its own HTML, CSS and JavaScript engines."
+                },
+                Project {
+                    name: "blood-calculator"
+                    url: "https://github.com/pedrohvsouza/blood-calculator"
+                    kind: .Program
+                    about: "Rewrite of GNOME Calculator for Wayland, with the same modes and shortcuts."
+                    skip: .Some("Needs MPFR and MPC.")
+                },
+                Project {
+                    name: "bloodfin"
+                    url: "https://github.com/yannkb/bloodfin"
+                    kind: .Program
+                    about: "Unofficial macOS client for Jellyfin media servers."
+                    skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "bloodliner"
+                    url: "https://github.com/saiashirwad/bloodliner"
+                    kind: .Program
+                    about: "Outliner for Mac that keeps notes as Markdown files."
+                    skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "BloodyRAR"
+                    url: "https://github.com/t12lve/BloodyRAR"
+                    kind: .Program
+                    about: "Archive manager for Windows that opens and extracts ZIP, RAR, 7Z and TAR files."
+                    path: .Some("bloodyrar-blood")
+                },
+                Project {
+                    name: "cartan"
+                    url: "https://github.com/adokce/cartan"
+                    kind: .Program
+                    about: "Shows how a driver of your size fits in a car, in 3D in the browser."
+                    path: .Some("core")
+                },
+                Project {
+                    name: "CatsCompagnon"
+                    url: "https://github.com/zHaytam/CatsCompagnon"
+                    kind: .Program
+                    about: "Two pixel-art cats that live on the Windows 11 taskbar."
+                },
+                Project {
+                    name: "Chum"
+                    url: "https://github.com/xxxoooxoxo/Chum"
+                    kind: .Program
+                    about: "Small Markdown notes window that floats over other macOS apps."
+                    skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "diskpulse"
+                    url: "https://github.com/ngutman/diskpulse"
+                    kind: .Program
+                    about: "Shows what is filling the disk of a Mac, in real time."
+                    path: .Some("BloodCore")
+                    skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "Glimpse"
+                    url: "https://github.com/ExtraBinoss/Glimpse"
+                    kind: .Program
+                    about: "File previewer for GNOME Files, for documents, videos and 3D models."
+                    skip: .Some("Needs GTK 4.")
+                },
+                Project {
+                    name: "opah"
+                    url: "https://github.com/regueiroangel/opah"
+                    kind: .Program
+                    about: "File manager with previews and tags, ported from rustyfiles."
+                },
+                Project {
+                    name: "pdfeditor-macos"
+                    url: "https://github.com/danxvv/pdfeditor-macos"
+                    kind: .Program
+                    about: "Edits, adds, moves and deletes the text of PDF files on a Mac."
+                    skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "Platelet"
+                    url: "https://github.com/markshenouda/Platelet"
+                    kind: .Program
+                    about: "Controls a Mac by voice, with local speech recognition and planning."
+                    skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "transfuse"
+                    url: "https://github.com/atlesque/transfuse"
+                    kind: .Program
+                    about: "Converts images, data and other files locally, in the browser, as an app or on the command line."
+                },
+                Project {
+                    name: "vamprland"
+                    url: "https://github.com/lutvzn/vamprland"
+                    kind: .Program
+                    about: "Wayland compositor that places windows in columns on a scrolling strip."
                 },
             ]
         },
@@ -208,6 +715,85 @@ pub fn topics() -> Vec<Topic> {
                     kind: .Package
                     about: "Experimental SDK for writing small native VioletOS apps."
                 },
+                Project {
+                    name: "bleet"
+                    url: "https://github.com/maria-rcks/bleet"
+                    kind: .Program
+                    about: "Early tool that runs a job on whichever of your machines has room."
+                },
+                Project {
+                    name: "blood-touch-id"
+                    url: "https://github.com/burakbuilds/blood-touch-id"
+                    kind: .Package
+                    about: "Asks for Touch ID in macOS programs."
+                    skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "Onik97/blood-transfusion"
+                    url: "https://github.com/Onik97/blood-transfusion"
+                    kind: .Program
+                    about: "Experiment that builds Blood programs for Windows and macOS from Linux, with Zig as the linker."
+                },
+                Project {
+                    name: "blood-views"
+                    url: "https://github.com/ericfode/blood-views"
+                    kind: .Package
+                    about: "Keeps views over changing data up to date, by updating only the rows that depend on a change."
+                    path: .Some("pkg/views")
+                },
+                Project {
+                    name: "bloodbank"
+                    url: "https://github.com/consolelabs/bloodbank"
+                    kind: .Program
+                    about: "Finds Blood libraries on GitHub, and checks that they install and compile."
+                    path: .Some("cli")
+                },
+                Project {
+                    name: "bloodver"
+                    url: "https://github.com/wezter96/bloodver"
+                    kind: .Program
+                    about: "Alpha npm-style semantic versions and ranges for Node.js, with a WebAssembly core."
+                    path: .Some("core")
+                },
+                Project {
+                    name: "blud"
+                    url: "https://github.com/2na3k/blud"
+                    kind: .Program
+                    about: "Language server for Blood, with clients for VS Code, Zed and Neovim."
+                },
+                Project {
+                    name: "bpip"
+                    url: "https://github.com/tryalan-ai/bpip"
+                    kind: .Program
+                    about: "Reimplementation of pip that installs Python packages."
+                    skip: .Some("Needs the libcurl headers.")
+                },
+                Project {
+                    name: "fleam"
+                    url: "https://github.com/regueiroangel/fleam"
+                    kind: .Program
+                    about: "Makes SVG files smaller, as a port of the default preset of SVGO."
+                },
+                Project {
+                    name: "hemadoc"
+                    url: "https://github.com/rbobillot/hemadoc"
+                    kind: .Program
+                    about: "Makes documentation sites from READMEs and code, with snippets linked to their source."
+                },
+                Project {
+                    name: "snippets"
+                    url: "https://github.com/lamg/snippets"
+                    kind: .Program
+                    about: "Language server that completes code snippets, made for Helix."
+                },
+                Project {
+                    name: "stark-blood"
+                    url: "https://github.com/starkwm/stark-blood"
+                    kind: .Package
+                    about: "Libraries for macOS system services, such as global hotkeys and application changes."
+                    path: .Some("pkg/macos")
+                    skip: .Some("Needs macOS.")
+                },
             ]
         },
         Topic {
@@ -232,6 +818,80 @@ pub fn topics() -> Vec<Topic> {
                     kind: .Program
                     about: "Minecraft mod loader that attaches to the unmodified game and runs sandboxed mods."
                     skip: .Some("Its tests take more than 15 minutes.")
+                },
+                Project {
+                    name: "birds-rally"
+                    url: "https://github.com/TimothyMeadows/birds-rally"
+                    kind: .Program
+                    about: "Top-down combat racing game for one to six players, for Windows and Linux."
+                    path: .Some("Source")
+                    skip: .Some("Needs X11 and ALSA.")
+                },
+                Project {
+                    name: "blood-of-duty"
+                    url: "https://github.com/nearbycoder/blood-of-duty"
+                    kind: .Program
+                    about: "Five-a-side first-person shooter for the browser, drawn with WebGPU."
+                },
+                Project {
+                    name: "blood-patch-six"
+                    url: "https://github.com/zhabinskiy/blood-patch-six"
+                    kind: .Program
+                    about: "Small 3D browser game where you plug cables to build up music."
+                },
+                Project {
+                    name: "bloodcraft"
+                    url: "https://github.com/nearbycoder/bloodcraft"
+                    kind: .Program
+                    about: "Sandbox game made of blocks, alone or with friends, with plugins."
+                    skip: .Some("Needs SDL3.")
+                },
+                Project {
+                    name: "bloody"
+                    url: "https://github.com/devteapot/bloody"
+                    kind: .Program
+                    about: "Game engine for 2D, 3D, servers and the web, built on an entity component system."
+                    skip: .Some("Needs wgpu-native, X11 and ALSA.")
+                },
+                Project {
+                    name: "boom"
+                    url: "https://github.com/pank-su/boom"
+                    kind: .Program
+                    about: "Alpha port of DOOM that runs the Freedoom campaigns, natively and in the browser."
+                },
+                Project {
+                    name: "corpuscle"
+                    url: "https://github.com/DECRUX9812/corpuscle"
+                    kind: .Program
+                    about: "3D action game in a capillary, and the blood drop toy that it comes from."
+                },
+                Project {
+                    name: "hell-house"
+                    url: "https://github.com/nearbycoder/hell-house"
+                    kind: .Program
+                    about: "First-person horror game for the browser, with flashing lights and loud noises."
+                },
+                Project {
+                    name: "only-blood"
+                    url: "https://github.com/nearbycoder/only-blood"
+                    kind: .Program
+                    about: "Climbing game in a generated body that fills with blood, for the browser."
+                    path: .Some("core")
+                },
+                Project {
+                    name: "playdate-blood"
+                    url: "https://github.com/kubukoz/playdate-blood"
+                    kind: .Package
+                    about: "Library and build script to write games for the Playdate console."
+                    path: .Some("playdate")
+                    skip: .Some("Needs the Playdate SDK.")
+                },
+                Project {
+                    name: "vein"
+                    url: "https://github.com/michaelignat/vein"
+                    kind: .Program
+                    about: "Game engine for large 3D scenes, on Metal and Vulkan."
+                    skip: .Some("Needs Vulkan.")
                 },
             ]
         },
@@ -259,6 +919,13 @@ pub fn topics() -> Vec<Topic> {
                     about: "Apple Metal compute bindings for Apple Silicon, with profiling."
                     skip: .Some("Needs macOS.")
                 },
+                Project {
+                    name: "bloodmagic"
+                    url: "https://github.com/voidfab/bloodmagic"
+                    kind: .Program
+                    about: "Visual library for Apple Silicon, with Metal compute, text, effects and interface controls."
+                    skip: .Some("Needs macOS.")
+                },
             ]
         },
         Topic {
@@ -281,6 +948,12 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/raythurman2386/blood-wikilink"
                     kind: .Package
                     about: "Parses Obsidian-style wikilinks, headings and block references in Markdown."
+                },
+                Project {
+                    name: "blood-frontmatter"
+                    url: "https://github.com/raythurman2386/blood-frontmatter"
+                    kind: .Package
+                    about: "Reads flat YAML-style frontmatter from notes."
                 },
             ]
         },
@@ -305,6 +978,193 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/superintelligenceco/uuid"
                     kind: .Package
                     about: "Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood."
+                },
+                Project {
+                    name: "blood-nfd"
+                    url: "https://github.com/tedin7/blood-nfd"
+                    kind: .Package
+                    about: "Normalizes Unicode text to NFD, and folds it for searches that ignore case and accents."
+                },
+                Project {
+                    name: "blutwurst"
+                    url: "https://github.com/fnumatic/blutwurst"
+                    kind: .Package
+                    about: "Parses and writes KDL v2 documents."
+                },
+                Project {
+                    name: "openhours-blood"
+                    url: "https://github.com/chneau/openhours-blood"
+                    kind: .Package
+                    about: "Parses and queries a subset of the OpenStreetMap opening hours format."
+                },
+                Project {
+                    name: "parla-blood"
+                    url: "https://github.com/parlajs/parla-blood"
+                    kind: .Package
+                    about: "Experimental localized messages that are checked when the program compiles."
+                    path: .Some("parla")
+                },
+            ]
+        },
+        Topic {
+            title: "AI agents"
+            projects: [
+                Project {
+                    name: "bctx"
+                    url: "https://github.com/saadel/bctx"
+                    kind: .Program
+                    about: "Codebase context engine that gives coding agents a repository map, search and impact analysis over MCP."
+                },
+                Project {
+                    name: "blood-computer-use"
+                    url: "https://github.com/robzilla1738/blood-computer-use"
+                    kind: .Package
+                    about: "Lets AI agents use Mac apps in the background, without taking over your pointer or keyboard."
+                },
+                Project {
+                    name: "blood-mcp"
+                    url: "https://github.com/ericfode/blood-mcp"
+                    kind: .Package
+                    about: "Model Context Protocol servers and clients over HTTP, with input schemas made from Blood types."
+                    path: .Some("pkg/mcp")
+                },
+                Project {
+                    name: "bloodborne"
+                    url: "https://github.com/sxnzs/bloodborne"
+                    kind: .Program
+                    about: "Terminal coding agent, ported from Pi and compatible with its profiles and sessions."
+                    path: .Some("blood/app")
+                },
+                Project {
+                    name: "bloodgraph"
+                    url: "https://github.com/oieduardorabelo/bloodgraph"
+                    kind: .Package
+                    about: "Early workflow runtime inspired by LangGraph that saves every step to survive crashes."
+                    path: .Some("pkg/blood_graph")
+                },
+                Project {
+                    name: "mcp-blood"
+                    url: "https://github.com/phil65/mcp-blood"
+                    kind: .Package
+                    about: "Experimental Model Context Protocol servers and clients, over stdio and HTTP."
+                },
+                Project {
+                    name: "mcp-blood-sdk"
+                    url: "https://github.com/reality-tunnel/mcp-blood-sdk"
+                    kind: .Package
+                    about: "Model Context Protocol SDK for servers and clients, with the Tasks and Events extensions and OAuth."
+                    path: .Some("mcp")
+                },
+                Project {
+                    name: "odst"
+                    url: "https://github.com/jackbisceglia/odst"
+                    kind: .Program
+                    about: "Early engine that runs coding agent sessions and lets you follow them from several clients."
+                },
+                Project {
+                    name: "openrouter-blood-sdk"
+                    url: "https://github.com/oieduardorabelo/openrouter-blood-sdk"
+                    kind: .Package
+                    about: "Unofficial OpenRouter SDK, from chat and streaming to embeddings, images and audio."
+                },
+                Project {
+                    name: "slb350/sanguine"
+                    url: "https://github.com/slb350/sanguine"
+                    kind: .Program
+                    about: "Extensible coding agent for the terminal."
+                    skip: .Some("Needs the libcurl headers.")
+                },
+                Project {
+                    name: "type-o"
+                    url: "https://github.com/oorestisime/type-o"
+                    kind: .Package
+                    about: "Early library to call AI models from several providers through one interface, with tools and typed answers."
+                    path: .Some("ai")
+                },
+            ]
+        },
+        Topic {
+            title: "Science and geometry"
+            projects: [
+                Project {
+                    name: "bleeding-earcut"
+                    url: "https://github.com/lassenordahl/bleeding-earcut"
+                    kind: .Package
+                    about: "Cuts flat and 3D polygons into triangles, holes included."
+                },
+                Project {
+                    name: "bloodsheds"
+                    url: "https://github.com/raythurman2386/bloodsheds"
+                    kind: .Package
+                    about: "Computes water flow, catchments and river networks from elevation data, as a port of pysheds."
+                },
+                Project {
+                    name: "bloodvh"
+                    url: "https://github.com/lassenordahl/bloodvh"
+                    kind: .Package
+                    about: "Raycasts, closest points and collision tests for triangle meshes."
+                },
+                Project {
+                    name: "gyrase"
+                    url: "https://github.com/zaydiscold/gyrase"
+                    kind: .Program
+                    about: "Searches, aligns, translates and cleans up DNA and protein files."
+                },
+                Project {
+                    name: "rhumb-tiler"
+                    url: "https://github.com/swork1/rhumb-tiler"
+                    kind: .Program
+                    about: "Early vector tile builder that writes points from GeoJSON and CSV to MBTiles."
+                },
+            ]
+        },
+        Topic {
+            title: "Web"
+            projects: [
+                Project {
+                    name: "artery"
+                    url: "https://github.com/DavideCarvalho/artery"
+                    kind: .Package
+                    about: "Web framework with an ORM, sessions, permissions, payments, workflows and a CMS."
+                    path: .Some("packages/artery-app")
+                },
+                Project {
+                    name: "blood-shop"
+                    url: "https://github.com/mattstyles333/blood-shop"
+                    kind: .Program
+                    about: "Beta headless ecommerce server on Postgres, with test payments only."
+                },
+                Project {
+                    name: "bloodboard"
+                    url: "https://github.com/dennist12/bloodboard"
+                    kind: .Program
+                    about: "Small kanban board with server-rendered pages and SQLite."
+                },
+                Project {
+                    name: "bloodmark"
+                    url: "https://github.com/farhanmansurii/bloodmark"
+                    kind: .Program
+                    about: "Page editor SDK that draws JSON documents to PDF and to an HTML canvas."
+                },
+                Project {
+                    name: "bloodyapi"
+                    url: "https://github.com/onurceri/bloodyapi"
+                    kind: .Package
+                    about: "Early API framework where the signature of a function defines its route and its checks."
+                    path: .Some("bloody")
+                },
+                Project {
+                    name: "hemog"
+                    url: "https://github.com/B0redDev/hemog"
+                    kind: .Program
+                    about: "Draws social cards from a title and photos, for sites in PHP, Python or JavaScript."
+                    path: .Some("engine")
+                },
+                Project {
+                    name: "keel"
+                    url: "https://github.com/404khai/keel"
+                    kind: .Program
+                    about: "Platform for back-office web apps that compile to one program, with SQLite and PDF included."
                 },
             ]
         },

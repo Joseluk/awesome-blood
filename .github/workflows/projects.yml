@@ -111,6 +111,9 @@ jobs:
       issues: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Not the commit of this run: GitHub refuses a push from before a change to a workflow.
+          ref: main
       - name: Install Blood
         run: |
           curl -fsSLo "$RUNNER_TEMP/install.sh" "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD_VERSION/tools/install/install.sh"

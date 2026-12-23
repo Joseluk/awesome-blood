@@ -121,7 +121,7 @@ Programs written in Blood by [Anomaly](https://anoma.ly), the makers of the lang
 
 ## Learning
 
-No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md).
+- [Blood presentation video](https://github.com/user-attachments/assets/57507bdd-90f0-4909-9957-9301376fa681) - Official four-minute video that presents the language, its speed and its safety.
 
 ## Community projects
 

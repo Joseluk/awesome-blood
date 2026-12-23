@@ -84,18 +84,18 @@ The `Projects` workflow reviews every community project that a pull request adds
 - A package also compiles as a dependency of a new, empty app.
 - Each package in `examples/` runs without an error. This one is only a warning, as many examples need a server, a GPU or arguments.
 
-A new project must pass before it is merged. For the projects on the list, the weekly run updates the "Status" column:
+A new project must pass before it is merged. Its status appears a few minutes after the merge, once the workflow has tested it again on `main`. Then the weekly run updates the "Status" column:
 
 | Status | Meaning | What happens |
 |---|---|---|
 | ✅ | It passes. | |
 | ⚠️ | It fails. | An issue mentions the author, and its title counts the failures in a row. After five failures in a row, a maintainer removes the project. |
 | 🗄️ | Its repository is archived. | A maintainer removes the project. |
-| ➖ | It is not tested, or not yet. | |
+| ➖ | It is not tested: its `skip` says why. Or its first results are not recorded yet. | |
 
 A success resets the count and closes the issue. A new Blood version also resets the counts. A failed download is not counted. A removed project can come back with a new pull request.
 
-Maintainers: the weekly run merges the new statuses itself. To remove a project, it posts a link in the issue of the project, which opens the pull request. A run started by hand updates the statuses, but does not add to the count.
+Maintainers: the weekly run merges the new statuses itself. To remove a project, it posts a link in the issue of the project, which opens the pull request. A run started by a merge or by hand updates the statuses, but does not add to the count.
 
 If your project cannot be tested this way, say why with `skip: .Some("Needs macOS.")`. A maintainer then tries it by hand. Do not use it to hide a failure.
 

@@ -2,7 +2,8 @@
 ///
 /// Run `blood run` from the root of the repository to check the list, or
 /// `blood run -- write` to update the generated parts of README.md.
-/// `blood run -- list` prints the community projects for CI.
+/// `blood run -- list` prints the community projects for CI. The weekly run also uses
+/// `record FILE VERSION`, `overdue` and `remove URL`.
 namespace awesome
 
 const ENTRY_FORMAT: str = "- [Name](https://url) - Description."
@@ -148,7 +149,7 @@ fn replace_part(text: str, p: Part) -> Option<str> {
 }
 
 /// README.md with its generated parts replaced, or `.None` if a comment is missing.
-pub fn update(text: str, groups: Vec<Group>, apps: Vec<Official>, topics: Vec<Topic>) -> Option<str> {
+pub fn update(text: str, groups: Vec<Group>, apps: Vec<Official>, topics: Vec<Topic>, all: Vec<Status>) -> Option<str> {
     let .Some(with_groups) = replace_part(text, Part { name: "libraries", file: "official.blood", body: render_groups(groups) }) else { return .None }
     let .Some(with_apps) = replace_part(with_groups, Part { name: "applications", file: "official.blood", body: render_items(apps) }) else { return .None }
     // Community topics come last: their anchors depend on the headings before them.
@@ -157,18 +158,33 @@ pub fn update(text: str, groups: Vec<Group>, apps: Vec<Official>, topics: Vec<To
     for line in with_apps[0..at].lines() {
         if line.starts_with("#") { let _ = anchor(heading(line), mut seen) }
     }
-    replace_part(with_apps, Part { name: "community projects", file: "projects.blood", body: render(topics, mut seen) })
+    replace_part(with_apps, Part { name: "community projects", file: "projects.blood", body: render(topics, all, mut seen) })
 }
 
 fn say(errors: Vec<str>, file: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
     for e in errors { std.sys.Stdio.write_out("$file: $e\n")? }
 }
 
-pub fn main() -> u8 fails { std.sys.IoError } {
+pub fn main() -> u8 fails { std.sys.IoError, std.Malformed } {
     provide { std.sys.Host } {
         let args = std.os.args()
         if args.len() == 1 && args[0] == "list" {
             std.sys.Stdio.write_out(list(topics()))?
+            return 0
+        }
+        if args.len() == 1 && args[0] == "overdue" {
+            std.sys.Stdio.write_out(overdue(topics(), statuses()))?
+            return 0
+        }
+        if args.len() == 3 && args[0] == "record" {
+            let results = std.sys.Fs.read_text(args[1])?
+            let new = record(results, statuses(), args[2] != checked_with())
+            std.sys.write_text("status.blood", render_statuses(new, args[2]))?
+            return 0
+        }
+        if args.len() == 2 && args[0] == "remove" {
+            let .Some(kept) = remove_project(std.sys.Fs.read_text("projects.blood")?, args[1]) else { return 1 }
+            std.sys.write_text("projects.blood", kept)?
             return 0
         }
         let read: Option<str> = try std.sys.Fs.read_text("README.md")
@@ -182,7 +198,7 @@ pub fn main() -> u8 fails { std.sys.IoError } {
         say(official_errors, "official.blood")?
         say(project_errors, "projects.blood")?
         if !official_errors.is_empty() || !project_errors.is_empty() { return 1 }
-        let .Some(updated) = update(text, libraries(), applications(), topics()) else {
+        let .Some(updated) = update(text, libraries(), applications(), topics(), statuses()) else {
             std.sys.Stdio.write_out("README.md: a comment around a generated part is missing or changed\n")?
             return 1
         }

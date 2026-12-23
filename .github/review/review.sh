@@ -1,6 +1,6 @@
 #!/bin/bash
 # Reviews one community project, inside the container of the Projects workflow.
-# Only `fetch` has network access: it downloads, and runs nothing from the project.
+# Only `download` and `fetch` have network access: they run nothing from the project.
 #
 # KIND, URL and DIR (the folder of the package) come from projects.blood.
 set -euo pipefail
@@ -14,14 +14,17 @@ fail() {
   exit 1
 }
 
-fetch() {
+download() {
   git clone --quiet --depth 1 --recurse-submodules --shallow-submodules -- "$URL" "$root"
+}
+
+fetch() {
   [ -n "$(find "$root" -maxdepth 1 -iname 'readme*')" ] || fail "the repository has no README"
   cd "$project"
   [ -f package.blood ] || [ -f workspace.blood ] ||
     fail "no package.blood or workspace.blood in '${DIR:-/}': set 'path' in projects.blood"
   # Projects without dependencies often have no lock file.
-  blood pkg fetch || blood pkg lock
+  blood pkg fetch || blood pkg lock || { sleep 10 && blood pkg lock; }
   if [ "$KIND" = package ]; then new_app; fi
 }
 
@@ -96,7 +99,7 @@ examples() {
 }
 
 case "${1:-}" in
-  fetch | use | examples) "$1" ;;
+  download | fetch | use | examples) "$1" ;;
   test) run_tests ;;
-  *) fail "usage: review fetch|test|use|examples" ;;
+  *) fail "usage: review download|fetch|test|use|examples" ;;
 esac

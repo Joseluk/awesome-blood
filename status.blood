@@ -2,9 +2,47 @@
 namespace awesome
 
 /// The Blood version of the last weekly run.
-pub fn checked_with() -> str { "" }
+pub fn checked_with() -> str { "0.0.19" }
 
 pub fn statuses() -> Vec<Status> {
     [
+        Status { url: "https://github.com/superintelligenceco/bpe", state: .Passing },
+        Status { url: "https://github.com/superintelligenceco/hnsw", state: .Passing },
+        Status { url: "https://github.com/bentonow/bento-blood", state: .Passing },
+        Status { url: "https://github.com/orkuhh/bloodrdp", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/23") },
+        Status { url: "https://github.com/postshiba/postshiba-blood", state: .Passing },
+        Status { url: "https://github.com/jmeyers35/temporal-blood", state: .Passing },
+        Status { url: "https://github.com/OxFrancesco/blotion", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/24") },
+        Status { url: "https://github.com/kkondaurov/rebound", state: .Passing },
+        Status { url: "https://github.com/hyein-cbio/bless", state: .Passing },
+        Status { url: "https://github.com/praveenperera/bloodground", state: .Passing },
+        Status { url: "https://github.com/ishaan-jindal/btree", state: .Passing },
+        Status { url: "https://github.com/nicolasLuduena/envbro", state: .Passing },
+        Status { url: "https://github.com/binoverfl0w/sennctl", state: .Passing },
+        Status { url: "https://github.com/infinitytmbots/bson.blood", state: .Passing },
+        Status { url: "https://github.com/infinitytmbots/mongo.blood", state: .Passing },
+        Status { url: "https://github.com/southpolesteve/first-blood", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/25") },
+        Status { url: "https://github.com/fbehrens/mandelblood", state: .Passing },
+        Status { url: "https://github.com/artisan-build/php-blood", state: .Passing },
+        Status { url: "https://github.com/inxilpro/napkin", state: .Passing },
+        Status { url: "https://github.com/saeedvaziry/pipedown", state: .Passing },
+        Status { url: "https://github.com/binoverfl0w/senn-waybar", state: .Passing },
+        Status { url: "https://github.com/adonm/vixen", state: .Passing },
+        Status { url: "https://github.com/itsethandev/blood-flake", state: .Passing },
+        Status { url: "https://github.com/QAInsights/blood-jmeter-poc", state: .Passing },
+        Status { url: "https://github.com/MoviaQ/blood-repl", state: .Passing },
+        Status { url: "https://github.com/third774/violet-blood", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/26") },
+        Status { url: "https://github.com/luiscleto/bloodsweeper", state: .Passing },
+        Status { url: "https://github.com/Den1zzDev/gdblood", state: .Passing },
+        Status { url: "https://github.com/MarrowMC/marrow", state: .Passing },
+        Status { url: "https://github.com/Joseluk/bgpu", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/27") },
+        Status { url: "https://github.com/atbender/blood-kernels", state: .Passing },
+        Status { url: "https://github.com/0xZKnw/blood-metal", state: .Passing },
+        Status { url: "https://github.com/Mvrxel/bloody-mrkdwn", state: .Passing },
+        Status { url: "https://github.com/raythurman2386/muninn-vault-lint", state: .Passing },
+        Status { url: "https://github.com/raythurman2386/blood-wikilink", state: .Passing },
+        Status { url: "https://github.com/infinitytmbots/humanize.blood", state: .Passing },
+        Status { url: "https://github.com/Siemko/uap-blood", state: .Passing },
+        Status { url: "https://github.com/superintelligenceco/uuid", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/28") },
     ]
 }

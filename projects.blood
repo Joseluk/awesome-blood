@@ -24,19 +24,83 @@ pub fn topics() -> Vec<Topic> {
             ]
         },
         Topic {
+            title: "APIs and networking"
+            projects: [
+                Project {
+                    name: "bento-blood"
+                    url: "https://github.com/bentonow/bento-blood"
+                    kind: .Package
+                    about: "Experimental SDK for the Bento email API, to send emails, manage subscribers and track events."
+                },
+                Project {
+                    name: "bloodrdp"
+                    url: "https://github.com/orkuhh/bloodrdp"
+                    kind: .Package
+                    about: "Early Remote Desktop Protocol client library, with unaudited cryptography."
+                },
+                Project {
+                    name: "postshiba-blood"
+                    url: "https://github.com/postshiba/postshiba-blood"
+                    kind: .Package
+                    about: "Experimental client for the PostShiba email API, with stubs to test sends offline."
+                },
+                Project {
+                    name: "temporal-blood"
+                    url: "https://github.com/jmeyers35/temporal-blood"
+                    kind: .Package
+                    about: "Experimental Temporal SDK that runs workflows written in Blood over gRPC."
+                },
+            ]
+        },
+        Topic {
+            title: "Audio and video"
+            projects: [
+                Project {
+                    name: "blotion"
+                    url: "https://github.com/OxFrancesco/blotion"
+                    kind: .Program
+                    about: "Makes videos with code, as an unofficial port of Remotion that needs no browser or graphics card."
+                },
+                Project {
+                    name: "rebound"
+                    url: "https://github.com/kkondaurov/rebound"
+                    kind: .Program
+                    about: "Browser synthesizer where bouncing balls pluck strings, with matching Blood and Rust engines to compare."
+                },
+            ]
+        },
+        Topic {
             title: "Command line"
             projects: [
                 Project {
-                    name: "blood-repl"
-                    url: "https://github.com/MoviaQ/blood-repl"
+                    name: "bless"
+                    url: "https://github.com/hyein-cbio/bless"
                     kind: .Program
-                    about: "Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`."
+                    about: "Terminal pager for plain text and BGZF-compressed files."
+                },
+                Project {
+                    name: "bloodground"
+                    url: "https://github.com/praveenperera/bloodground"
+                    kind: .Program
+                    about: "Five small programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer."
                 },
                 Project {
                     name: "btree"
                     url: "https://github.com/ishaan-jindal/btree"
                     kind: .Program
                     about: "Prints directory trees, a rewrite of GNU tree in pure Blood."
+                },
+                Project {
+                    name: "envbro"
+                    url: "https://github.com/nicolasLuduena/envbro"
+                    kind: .Program
+                    about: "Encrypted local vault for development keys that can inject them into commands, with unaudited cryptography."
+                },
+                Project {
+                    name: "sennctl"
+                    url: "https://github.com/binoverfl0w/sennctl"
+                    kind: .Program
+                    about: "Unofficial Linux control of Sennheiser MOMENTUM 5 headphones, from noise control to equalizer."
                 },
             ]
         },
@@ -58,6 +122,156 @@ pub fn topics() -> Vec<Topic> {
             ]
         },
         Topic {
+            title: "Demos and experiments"
+            projects: [
+                Project {
+                    name: "first-blood"
+                    url: "https://github.com/southpolesteve/first-blood"
+                    kind: .Program
+                    about: "Example of Blood compiled to WebAssembly and running on Cloudflare Workers, with a live demo."
+                },
+                Project {
+                    name: "mandelblood"
+                    url: "https://github.com/fbehrens/mandelblood"
+                    kind: .Program
+                    about: "Deep-zoom Mandelbrot explorer for the browser, with arbitrary-precision math in WebAssembly."
+                },
+                Project {
+                    name: "php-blood"
+                    url: "https://github.com/artisan-build/php-blood"
+                    kind: .Program
+                    about: "Experiment that reproduces the PHP 8.5 value model and runs a small subset of PHP."
+                },
+            ]
+        },
+        Topic {
+            title: "Desktop apps"
+            projects: [
+                Project {
+                    name: "napkin"
+                    url: "https://github.com/inxilpro/napkin"
+                    kind: .Program
+                    about: "Notepad calculator for macOS that answers math typed in plain words."
+                },
+                Project {
+                    name: "pipedown"
+                    url: "https://github.com/saeedvaziry/pipedown"
+                    kind: .Program
+                    about: "Mutes every microphone of a Mac when you squeeze the stem of your AirPods."
+                },
+                Project {
+                    name: "senn-waybar"
+                    url: "https://github.com/binoverfl0w/senn-waybar"
+                    kind: .Program
+                    about: "Unofficial Waybar module for Sennheiser MOMENTUM 5 headphones, with battery level and a control popup."
+                },
+                Project {
+                    name: "vixen"
+                    url: "https://github.com/adonm/vixen"
+                    kind: .Program
+                    about: "Minimal web browser with its own HTML, CSS and JavaScript engines."
+                },
+            ]
+        },
+        Topic {
+            title: "Developer tools"
+            projects: [
+                Project {
+                    name: "blood-flake"
+                    url: "https://github.com/itsethandev/blood-flake"
+                    kind: .Program
+                    about: "Nix flake that packages the Blood compiler and standard library for x86-64 Linux."
+                },
+                Project {
+                    name: "blood-jmeter-poc"
+                    url: "https://github.com/QAInsights/blood-jmeter-poc"
+                    kind: .Program
+                    about: "Proof of concept that runs Apache JMeter load-test plans and writes JTL results."
+                },
+                Project {
+                    name: "blood-repl"
+                    url: "https://github.com/MoviaQ/blood-repl"
+                    kind: .Program
+                    about: "Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`."
+                },
+                Project {
+                    name: "violet-blood"
+                    url: "https://github.com/third774/violet-blood"
+                    kind: .Package
+                    about: "Experimental SDK for writing small native VioletOS apps."
+                },
+            ]
+        },
+        Topic {
+            title: "Games"
+            projects: [
+                Project {
+                    name: "bloodsweeper"
+                    url: "https://github.com/luiscleto/bloodsweeper"
+                    kind: .Program
+                    about: "Minesweeper with a no-guess assist, playable in the browser."
+                },
+                Project {
+                    name: "gdblood"
+                    url: "https://github.com/Den1zzDev/gdblood"
+                    kind: .Package
+                    about: "Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8."
+                },
+                Project {
+                    name: "marrow"
+                    url: "https://github.com/MarrowMC/marrow"
+                    kind: .Program
+                    about: "Minecraft mod loader that attaches to the unmodified game and runs sandboxed mods."
+                },
+            ]
+        },
+        Topic {
+            title: "GPU"
+            projects: [
+                Project {
+                    name: "bgpu"
+                    url: "https://github.com/Joseluk/bgpu"
+                    kind: .Package
+                    about: "Early port of the wgpu graphics API, drawing on Windows with Vulkan and Direct3D 12."
+                },
+                Project {
+                    name: "blood-kernels"
+                    url: "https://github.com/atbender/blood-kernels"
+                    kind: .Package
+                    about: "Writes NVIDIA GPU kernels in Blood, inspects their PTX and launches them with the CUDA driver API."
+                },
+                Project {
+                    name: "blood-metal"
+                    url: "https://github.com/0xZKnw/blood-metal"
+                    kind: .Package
+                    about: "Apple Metal compute bindings for Apple Silicon, with profiling."
+                },
+            ]
+        },
+        Topic {
+            title: "Markdown"
+            projects: [
+                Project {
+                    name: "bloody-mrkdwn"
+                    url: "https://github.com/Mvrxel/bloody-mrkdwn"
+                    kind: .Program
+                    about: "CommonMark to HTML renderer that passes all the CommonMark 0.31.2 examples."
+                },
+                Project {
+                    name: "muninn-vault-lint"
+                    url: "https://github.com/raythurman2386/muninn-vault-lint"
+                    kind: .Program
+                    about: "Read-only linter that finds broken wikilinks, headings and block references in a Markdown vault."
+                },
+                Project {
+                    name: "wikilink"
+                    url: "https://github.com/raythurman2386/blood-wikilink"
+                    kind: .Package
+                    about: "Parses Obsidian-style wikilinks, headings and block references in Markdown."
+                },
+            ]
+        },
+        Topic {
             title: "Utilities"
             projects: [
                 Project {
@@ -65,6 +279,12 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/infinitytmbots/humanize.blood"
                     kind: .Package
                     about: "Formats and parses human-readable numbers, sizes and durations, and displays relative times."
+                },
+                Project {
+                    name: "uap-blood"
+                    url: "https://github.com/Siemko/uap-blood"
+                    kind: .Package
+                    about: "Detects browsers, operating systems and devices from user agent strings, as a port of uap-go."
                 },
                 Project {
                     name: "uuid"

@@ -11,11 +11,13 @@ SKIP = {"Contents", "Contributing", "License"}
 COMMUNITY = "Community projects"
 ROW = re.compile(
     r"^\| \*\*\[(?P<name>[^\]]+)\]\((?P<url>https://[^)\s]+)\)\*\*"
-    r" \| (?:📦 Package|💻 Program) \| [A-Z0-9`](?:[^|]|\\\|)*\. \|$"
+    r" \| \[(?P<author>[^\]]+)\]\((?P<profile>https://[^)\s]+)\)"
+    r" \| (?:📦|💻) [A-Z0-9`](?:[^|]|\\\|)*\. \|$"
 )
-ROW_FORMAT = "| **[name](https://url)** | 📦 Package or 💻 Program | Description. |"
-TABLE_HEAD = {"| Project | Type | What it does |", "|---|---|---|"}
+ROW_FORMAT = "| **[name](https://url)** | [@author](https://profile) | 📦 or 💻 Description. |"
+TABLE_HEAD = {"| Project | Author | What it does |", "|---|---|---|"}
 BROWSE = "**Browse:** "
+OWNER = re.compile(r"https://github\.com/([^/]+)/")
 
 
 def anchor(title, seen):
@@ -60,6 +62,11 @@ def check(text):
             errors.append(f"{number}: expected '{expected}'")
             continue
         name, url = match["name"].lower(), match["url"].rstrip("/")
+        owner = OWNER.match(url) if "author" in match.groupdict() else None
+        if owner:
+            author = f"[@{owner[1]}](https://github.com/{owner[1]})"
+            if f"[{match['author']}]({match['profile']})" != author:
+                errors.append(f"{number}: expected the author '{author}'")
         if url in urls:
             errors.append(f"{number}: duplicate link {url}")
         if name < previous:

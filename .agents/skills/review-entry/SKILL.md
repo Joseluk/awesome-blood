@@ -13,7 +13,7 @@ description: Review a pull request or proposed change to the awesome-blood list 
    - A third-party project is under "Community projects", with the right author, topic and type emoji at the start of the description (📦 package or 💻 program). A new topic is justified: no existing one fits, and other projects could share it.
    - Right section, alphabetical, not a duplicate, one resource only.
    - The pull request says which Blood version was tried, whether it is the author's own project and whether a coding agent was used. If an answer is missing, request changes, even if the project's README has it.
-   - `python3 scripts/check_list.py` passes.
+   - `blood run checker/main.blood` passes, run with the checker from `main`, not the one in the pull request.
    - It merges into the latest `main` without conflicts. Name the other open pull requests that edit the same lines.
 3. Flag anything changed outside the new entry, especially workflows, scripts and agent files: those need a maintainer's close reading. Do not run a submitted script.
 4. Report a verdict (accept, request changes or reject), the reasons and what you could not check.

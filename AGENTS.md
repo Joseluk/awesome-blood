@@ -11,7 +11,7 @@ Instructions for coding agents (Claude Code, Codex, Cursor and others) working o
 | Path | Contents |
 |---|---|
 | `README.md` | The list itself |
-| `scripts/check_list.py` | Format, order, topic and duplicate checks |
+| `checker/` | Format, order, topic and duplicate checks, written in Blood |
 | `.agents/skills/` | Task procedures: `add-entry`, `review-entry` |
 | `.claude/agents/` | The `entry-reviewer` subagent |
 
@@ -30,8 +30,10 @@ Instructions for coding agents (Claude Code, Codex, Cursor and others) working o
 ## Validate
 
 ```sh
-python3 scripts/check_list.py
+blood run checker/main.blood
 ```
+
+If you change the checker, also run `blood check`, `blood lint` and `blood test` in `checker/`.
 
 The `Lint` workflow runs this and checks links on every pull request.
 

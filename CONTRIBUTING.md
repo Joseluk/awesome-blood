@@ -46,7 +46,7 @@ Third-party projects go under "Community projects", never in the official sectio
 
 1. Fork the repository and create a branch.
 2. Add one resource per pull request.
-3. Run `python3 scripts/check_list.py`.
+3. Run `blood run checker/main.blood` from the root of the repository. The checker is written in Blood too: [install Blood](https://github.com/anomalyco/blood#readme) 0.0.19 first. If you cannot, say so in the pull request: the `Lint` workflow runs it as well.
 4. Open the pull request with a title such as `Add bfoo`, and say why it belongs here.
 
 To report a dead or outdated link, open an issue.

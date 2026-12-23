@@ -1,0 +1,93 @@
+namespace checker
+
+const README: str = """
+# Awesome
+
+## Contents
+
+- [Libraries](#libraries)
+
+## Libraries
+
+### Databases
+
+- [kv](https://example.com/kv) - Embedded key-value store.
+- [pg](https://example.com/pg) - PostgreSQL client.
+
+```markdown
+- not an entry
+```
+
+## Community projects
+
+**Browse:** [Databases](#databases-1) · [Utilities](#utilities)
+
+### Databases
+
+| Project | Author | What it does |
+|---|---|---|
+| **[bson](https://github.com/ada/bson)** | [@ada](https://github.com/ada) | 📦 Reads BSON. |
+| **[mongo](https://github.com/bo/mongo)** | [@bo](https://github.com/bo) | 📦 A client. |
+
+### Utilities
+
+| Project | Author | What it does |
+|---|---|---|
+| **[tree](https://codeberg.org/cam/tree)** | [Cam](https://cam.example) | 💻 Prints a\\|b trees. |
+
+## License
+
+- Anything goes
+"""
+
+const BSON: str = "| **[bson](https://github.com/ada/bson)** | [@ada](https://github.com/ada) | 📦 Reads BSON. |"
+const MONGO: str = "| **[mongo](https://github.com/bo/mongo)** | [@bo](https://github.com/bo) | 📦 A client. |"
+
+/// The messages for the list above after one change, joined with newlines.
+fn after_change(old: str, new: str) -> str needs { std.test.Asserts } {
+    assert README.contains(old)
+    std.text.join(check(README.replace(old, new)), "\n")
+}
+
+fn refuses_row(old: str, new: str) -> bool needs { std.test.Asserts } {
+    after_change(BSON, BSON.replace(old, new)).contains("expected '$ROW_FORMAT'")
+}
+
+test "a valid list" { assert check(README).is_empty() }
+
+test "official entries" {
+    assert after_change("- [kv]", "- kv").contains("expected '$ENTRY_FORMAT'")
+    assert after_change("key-value store.", "key-value store").contains("expected '$ENTRY_FORMAT'")
+    assert after_change("Embedded", "embedded").contains("expected '$ENTRY_FORMAT'")
+    assert after_change("https://example.com/kv", "http://example.com/kv").contains("expected '$ENTRY_FORMAT'")
+    assert after_change("[kv]", "[zkv]").contains("'pg' is out of alphabetical order")
+    assert after_change("example.com/pg", "example.com/kv/").contains("duplicate link https://example.com/kv")
+}
+
+test "community rows" {
+    assert refuses_row("📦", "🎁")
+    assert refuses_row("📦 ", "")
+    assert refuses_row("| **", "| 📦 **")
+    assert refuses_row("BSON.", "BSON")
+    assert refuses_row("Reads BSON", "Reads | BSON")
+    assert refuses_row(" | [@ada](https://github.com/ada)", "")
+    assert refuses_row(BSON, "- [bson](https://github.com/ada/bson) - Reads BSON.")
+    assert after_change("$BSON\n$MONGO", "$MONGO\n$BSON").contains("'bson' is out of alphabetical order")
+    assert after_change(MONGO, BSON).contains("duplicate link https://github.com/ada/bson")
+}
+
+test "authors own their GitHub projects" {
+    let expected = "expected the author '[@ada](https://github.com/ada)'"
+    assert after_change("[@ada]", "[@bo]").contains(expected)
+    assert after_change("(https://github.com/ada)", "(https://github.com/bo)").contains(expected)
+}
+
+test "topics" {
+    assert after_change(" · [Utilities](#utilities)", "").contains("expected '**Browse:** [Databases](#databases-1) · [Utilities](#utilities)'")
+    assert after_change("### Utilities", "### Apps").contains("topic 'Apps' is out of alphabetical order")
+    assert after_change("**Browse:**", "$BSON\n\n**Browse:**").contains("community projects go under a topic")
+}
+
+test "messages start with the line number" {
+    assert after_change("- [kv]", "- kv").starts_with("11: ")
+}

@@ -88,7 +88,7 @@ A new project must pass before it is merged. For the projects on the list, the w
 | Status | Meaning | What happens |
 |---|---|---|
 | ✅ | It passes. | |
-| ⚠️ | It fails, with the number of failures in a row. | An issue mentions the author. After five failures in a row, a maintainer removes the project. |
+| ⚠️ | It fails. | An issue mentions the author, and its title counts the failures in a row. After five failures in a row, a maintainer removes the project. |
 | 🗄️ | Its repository is archived. | A maintainer removes the project. |
 | ➖ | It is not tested, or not yet. | |
 

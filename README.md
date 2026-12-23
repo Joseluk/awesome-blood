@@ -147,7 +147,7 @@ Made by the community, not by the Blood team. Built something in Blood? [Add it]
 The status is [checked every week](CONTRIBUTING.md#automated-review):
 
 ✅ **Passing:** it builds, and its tests pass.<br>
-⚠️ **Failing:** the number counts the failures in a row. It is removed after five.<br>
+⚠️ **Failing:** its issue has the details, and the number of failures in a row. It is removed after five.<br>
 🗄️ **Archived:** its repository is read-only. It will be removed.<br>
 ➖ **Not tested:** the checks cannot run it, or have not yet.
 
@@ -163,7 +163,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
 | **[bento-blood](https://github.com/bentonow/bento-blood)** | [@bentonow](https://github.com/bentonow) | 📦 Experimental SDK for the Bento email API, to send emails, manage subscribers and track events. | ✅ |
-| **[bloodrdp](https://github.com/orkuhh/bloodrdp)** | [@orkuhh](https://github.com/orkuhh) | 📦 Early Remote Desktop Protocol client library, with unaudited cryptography. | [⚠️ 1/5](https://github.com/rbobillot/awesome-blood/issues/23) |
+| **[bloodrdp](https://github.com/orkuhh/bloodrdp)** | [@orkuhh](https://github.com/orkuhh) | 📦 Early Remote Desktop Protocol client library, with unaudited cryptography. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/23) |
 | **[postshiba-blood](https://github.com/postshiba/postshiba-blood)** | [@postshiba](https://github.com/postshiba) | 📦 Experimental client for the PostShiba email API, with stubs to test sends offline. | ➖ |
 | **[temporal-blood](https://github.com/jmeyers35/temporal-blood)** | [@jmeyers35](https://github.com/jmeyers35) | 📦 Experimental Temporal SDK that runs workflows written in Blood over gRPC. | ✅ |
 
@@ -171,7 +171,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
-| **[blotion](https://github.com/OxFrancesco/blotion)** | [@OxFrancesco](https://github.com/OxFrancesco) | 💻 Makes videos with code, as an unofficial port of Remotion that needs no browser or graphics card. | [⚠️ 1/5](https://github.com/rbobillot/awesome-blood/issues/24) |
+| **[blotion](https://github.com/OxFrancesco/blotion)** | [@OxFrancesco](https://github.com/OxFrancesco) | 💻 Makes videos with code, as an unofficial port of Remotion that needs no browser or graphics card. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/24) |
 | **[rebound](https://github.com/kkondaurov/rebound)** | [@kkondaurov](https://github.com/kkondaurov) | 💻 Browser synthesizer where bouncing balls pluck strings, with matching Blood and Rust engines to compare. | ✅ |
 
 ### Command line
@@ -195,7 +195,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
-| **[first-blood](https://github.com/southpolesteve/first-blood)** | [@southpolesteve](https://github.com/southpolesteve) | 💻 Example of Blood compiled to WebAssembly and running on Cloudflare Workers, with a live demo. | [⚠️ 1/5](https://github.com/rbobillot/awesome-blood/issues/25) |
+| **[first-blood](https://github.com/southpolesteve/first-blood)** | [@southpolesteve](https://github.com/southpolesteve) | 💻 Example of Blood compiled to WebAssembly and running on Cloudflare Workers, with a live demo. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/25) |
 | **[mandelblood](https://github.com/fbehrens/mandelblood)** | [@fbehrens](https://github.com/fbehrens) | 💻 Deep-zoom Mandelbrot explorer for the browser, with arbitrary-precision math in WebAssembly. | ✅ |
 | **[php-blood](https://github.com/artisan-build/php-blood)** | [@artisan-build](https://github.com/artisan-build) | 💻 Experiment that reproduces the PHP 8.5 value model and runs a small subset of PHP. | ✅ |
 
@@ -215,7 +215,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[blood-flake](https://github.com/itsethandev/blood-flake)** | [@itsethandev](https://github.com/itsethandev) | 💻 Nix flake that packages the Blood compiler and standard library for x86-64 Linux. | ➖ |
 | **[blood-jmeter-poc](https://github.com/QAInsights/blood-jmeter-poc)** | [@QAInsights](https://github.com/QAInsights) | 💻 Proof of concept that runs Apache JMeter load-test plans and writes JTL results. | ✅ |
 | **[blood-repl](https://github.com/MoviaQ/blood-repl)** | [@MoviaQ](https://github.com/MoviaQ) | 💻 Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`. | ➖ |
-| **[violet-blood](https://github.com/third774/violet-blood)** | [@third774](https://github.com/third774) | 📦 Experimental SDK for writing small native VioletOS apps. | [⚠️ 1/5](https://github.com/rbobillot/awesome-blood/issues/26) |
+| **[violet-blood](https://github.com/third774/violet-blood)** | [@third774](https://github.com/third774) | 📦 Experimental SDK for writing small native VioletOS apps. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/26) |
 
 ### Games
 
@@ -229,7 +229,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
-| **[bgpu](https://github.com/Joseluk/bgpu)** | [@Joseluk](https://github.com/Joseluk) | 📦 Early port of the wgpu graphics API, drawing on Windows with Vulkan and Direct3D 12. | [⚠️ 1/5](https://github.com/rbobillot/awesome-blood/issues/27) |
+| **[bgpu](https://github.com/Joseluk/bgpu)** | [@Joseluk](https://github.com/Joseluk) | 📦 Early port of the wgpu graphics API, drawing on Windows with Vulkan and Direct3D 12. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/27) |
 | **[blood-kernels](https://github.com/atbender/blood-kernels)** | [@atbender](https://github.com/atbender) | 📦 Writes NVIDIA GPU kernels in Blood, inspects their PTX and launches them with the CUDA driver API. | ✅ |
 | **[blood-metal](https://github.com/0xZKnw/blood-metal)** | [@0xZKnw](https://github.com/0xZKnw) | 📦 Apple Metal compute bindings for Apple Silicon, with profiling. | ➖ |
 
@@ -247,7 +247,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 |---|---|---|:---:|
 | **[humanize](https://github.com/infinitytmbots/humanize.blood)** | [@infinitytmbots](https://github.com/infinitytmbots) | 📦 Formats and parses human-readable numbers, sizes and durations, and displays relative times. | ✅ |
 | **[uap-blood](https://github.com/Siemko/uap-blood)** | [@Siemko](https://github.com/Siemko) | 📦 Detects browsers, operating systems and devices from user agent strings, as a port of uap-go. | ✅ |
-| **[uuid](https://github.com/superintelligenceco/uuid)** | [@superintelligenceco](https://github.com/superintelligenceco) | 📦 Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood. | [⚠️ 1/5](https://github.com/rbobillot/awesome-blood/issues/28) |
+| **[uuid](https://github.com/superintelligenceco/uuid)** | [@superintelligenceco](https://github.com/superintelligenceco) | 📦 Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/28) |
 
 <!-- end of community projects -->
 

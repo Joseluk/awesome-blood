@@ -188,13 +188,13 @@ test "weekly results" {
     let text = render_statuses(new, "1", "2026-12-28")
     assert text.contains("checked_with() -> str { \"1\" }")
     assert text.contains("[\n        Status { url: \"a\", state: .Passing },\n        Status { url: \"b\", state: .Failing, failures: 5, issue: .Some(\"j\") },\n        Status { url: \"c\", state: .Passing },\n        Status { url: \"d\", state: .Archived, issue: .Some(\"k\") },\n        Status { url: \"e\", state: .Failing, failures: 5 },\n    ]")
-    assert overdue([Topic { title: "T", projects: [project("A", "a"), project("B", "b"), project("D", "d")] }], new) == "B\tb\tj\nD\td\tk\n"
+    assert failing([Topic { title: "T", projects: [project("A", "a"), project("B", "b"), project("D", "d")] }], new) == "B\tb\tj\tB: the weekly checks fail (5/5)\tremove\nD\td\tk\tD: the repository is archived\tremove\n"
     assert text.contains("Last run: 2026-12-28.")
     assert render_statuses(record(results, old, .Keep), "1", "").contains("failures: 4, issue: .Some(\"j\")")
     assert render_statuses(record("z\tfail\t", old, .Keep), "1", "").contains("url: \"z\", state: .Failing, failures: 1")
     assert render_statuses(record(results, old, .Reset), "1", "").contains("failures: 1, issue: .Some(\"j\")")
     assert badge(project("A", "a"), new) == "✅"
-    assert badge(project("B", "b"), new) == "[⚠️ 5/5](j)"
+    assert badge(project("B", "b"), new) == "[⚠️](j)"
     assert badge(project("D", "d"), new) == "[🗄️](k)"
     assert badge(project("F", "f"), new) == "➖"
     let skipped = project("A", "a")

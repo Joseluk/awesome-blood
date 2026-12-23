@@ -97,7 +97,7 @@ No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md)
 
 ## Community projects
 
-No third-party libraries or tools listed yet. Built something in Blood? [Add it](CONTRIBUTING.md).
+- [blood-repl](https://github.com/MoviaQ/blood-repl) - Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`.
 
 ## Contributing
 

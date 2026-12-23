@@ -121,9 +121,10 @@ test "the README is sorted and numbers repeated anchors" {
     let apps: Vec<Official> = [official("bfd", "https://example.com/bfd")]
     let lib = opening("libraries", "official.blood")
     let app_part = opening("applications", "official.blood")
+    let learn = opening("learning", "learning.blood")
     let com = opening("community projects", "projects.blood")
-    let text = "# List\n\n${lib}old${closing("libraries")}\n\n${app_part}old${closing("applications")}\n\n${com}old${closing("community projects")}\n\n## End"
-    let .Some(new) = update(text, groups, apps, all, []) else {
+    let text = "# List\n\n${lib}old${closing("libraries")}\n\n${app_part}old${closing("applications")}\n\n${learn}old${closing("learning")}\n\n${com}old${closing("community projects")}\n\n## End"
+    let .Some(new) = update(text, groups, apps, [video()], all, []) else {
         assert false
         return
     }
@@ -140,6 +141,8 @@ ${lib}### Databases
 - [http](https://example.com/http) - Stores data.${closing("libraries")}
 
 ${app_part}- [bfd](https://example.com/bfd) - Stores data.${closing("applications")}
+
+${learn}${render_resources([video()])}${closing("learning")}
 
 ${com}**Browse:** [Databases](#databases-1) · [Utilities](#utilities)
 
@@ -160,8 +163,8 @@ $LEGEND
 
 ## End
 """
-    assert update(new, groups, apps, all, []) == .Some(new.clone())
-    assert update("no comments", groups, apps, all, []) is .None
+    assert update(new, groups, apps, [video()], all, []) == .Some(new.clone())
+    assert update("no comments", groups, apps, [video()], all, []) is .None
 }
 
 test "the list for CI" {
@@ -205,4 +208,27 @@ test "removing a project" {
     assert remove_project(text, "b") == .Some(text.replace(second, ""))
     assert remove_project(text, "c") == .Some(text.replace(last, ""))
     assert remove_project(text, "d") is .None
+}
+
+fn video() -> Resource {
+    Resource { title: "Intro", url: "https://example.com/v", kind: .Video, about: "Shows Blood.", thumbnail: .Some("intro.jpg") }
+}
+
+test "learning resources" {
+    let urls: Set<str> = Set.new()
+    assert std.text.join(check_resources(resources(), mut urls), "\n") == ""
+    assert check_resources([video()], mut urls).is_empty()
+    assert std.text.join(check_resources([video()], mut urls), "\n").contains("Intro: duplicate link")
+    let bare = video()
+    bare.url = "https://example.com/bare"
+    bare.thumbnail = .None
+    assert std.text.join(check_resources([bare], mut urls), "\n") == "Intro: a video needs a 'thumbnail'"
+    for name in ["../intro.jpg", "https://example.com/a.png", "intro.mp4", "my intro.jpg"] {
+        let wrong = video()
+        wrong.url = "https://example.com/$name"
+        wrong.thumbnail = .Some(name.clone())
+        assert std.text.join(check_resources([wrong], mut urls), "\n").contains("'thumbnail' must be")
+    }
+    let article = Resource { title: "A guide", url: "https://example.com/a", kind: .Article, about: "Explains Blood." }
+    assert render_resources([video(), article]).ends_with("|---|---|\n|  | 📝 **[A guide](https://example.com/a)**<br>Explains Blood. |\n| <a href=\"https://example.com/v\"><img src=\"assets/thumbnails/intro.jpg\" width=\"240\" alt=\"Intro\"></a> | 🎬 **[Intro](https://example.com/v)**<br>Shows Blood. |")
 }

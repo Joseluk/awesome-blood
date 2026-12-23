@@ -1209,6 +1209,7 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/farhanmansurii/bloodmark"
                     kind: .Program
                     about: "Page editor SDK that draws JSON documents to PDF and to an HTML canvas."
+                    path: .Some("engine")
                 },
                 Project {
                     name: "bloodyapi"

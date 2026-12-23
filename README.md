@@ -97,16 +97,39 @@ No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md)
 
 ## Community projects
 
-- [blood-repl](https://github.com/MoviaQ/blood-repl) - Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`.
-- [bpe](https://github.com/superintelligenceco/bpe) - Pure-Blood tiktoken-compatible BPE tokenizer supporting cl100k_base, o200k_base, and r50k_base.
-- [bson](https://github.com/infinitytmbots/bson.blood) - BSON and MongoDB Extended JSON.
-- [btree](https://github.com/ishaan-jindal/btree) - Prints directory trees, a rewrite of GNU tree in pure Blood.
-- [hnsw](https://github.com/superintelligenceco/hnsw) - Pure-Blood SIMD-accelerated HNSW approximate nearest-neighbor vector index with SQ8 quantization.
-- [humanize](https://github.com/infinitytmbots/humanize.blood) - Formats and parses human-readable numbers, sizes and durations, and displays relative times.
-- [mongo](https://github.com/infinitytmbots/mongo.blood) - A MongoDB client for Blood Lang.
-- [uuid](https://github.com/superintelligenceco/uuid) - Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood.
+Made by the community, not by the Blood team. Built something in Blood? [Add it](CONTRIBUTING.md#community-projects).
 
-Built something in Blood? [Add it](CONTRIBUTING.md).
+**Browse:** [AI and search](#ai-and-search) · [Command line](#command-line) · [Databases](#databases-1) · [Utilities](#utilities)
+
+📦 **Package:** add it to your project, with the command in its README. 💻 **Program:** install it and run it.
+
+### AI and search
+
+| Project | Type | What it does |
+|---|---|---|
+| **[bpe](https://github.com/superintelligenceco/bpe)** | 📦 Package | Pure-Blood tiktoken-compatible BPE tokenizer supporting cl100k_base, o200k_base, and r50k_base. |
+| **[hnsw](https://github.com/superintelligenceco/hnsw)** | 📦 Package | Pure-Blood SIMD-accelerated HNSW approximate nearest-neighbor vector index with SQ8 quantization. |
+
+### Command line
+
+| Project | Type | What it does |
+|---|---|---|
+| **[blood-repl](https://github.com/MoviaQ/blood-repl)** | 💻 Program | Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`. |
+| **[btree](https://github.com/ishaan-jindal/btree)** | 💻 Program | Prints directory trees, a rewrite of GNU tree in pure Blood. |
+
+### Databases
+
+| Project | Type | What it does |
+|---|---|---|
+| **[bson](https://github.com/infinitytmbots/bson.blood)** | 📦 Package | BSON and MongoDB Extended JSON. |
+| **[mongo](https://github.com/infinitytmbots/mongo.blood)** | 📦 Package | A MongoDB client for Blood Lang. |
+
+### Utilities
+
+| Project | Type | What it does |
+|---|---|---|
+| **[humanize](https://github.com/infinitytmbots/humanize.blood)** | 📦 Package | Formats and parses human-readable numbers, sizes and durations, and displays relative times. |
+| **[uuid](https://github.com/superintelligenceco/uuid)** | 📦 Package | Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood. |
 
 ## Contributing
 

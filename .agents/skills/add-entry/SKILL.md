@@ -10,6 +10,7 @@ description: Add a library, tool, application or learning resource to the awesom
 3. **Write the entry** in the matching section, in alphabetical order:
    `- [Name](https://url) - What it does, in one sentence.`
    Base the sentence on what you read, without marketing words.
+   Third-party projects go under "Community projects" instead, as a table row in the topic that fits. Follow "Community projects" in `CONTRIBUTING.md` for the row, the type and new topics. If you add a topic, tell the user why no existing one fits.
 4. If the section was empty, remove its "listed yet" sentence.
 5. **Validate:** `python3 scripts/check_list.py`, then check the new link loads.
 6. **Ask the user** which Blood version they tried it with and whether it is their own project, unless they already said. Do not guess, and do not take the version from the project's README. Without both answers, do not open the pull request.

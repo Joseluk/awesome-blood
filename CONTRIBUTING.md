@@ -17,7 +17,7 @@ Agents are welcome to help. They follow [AGENTS.md](AGENTS.md), and you stay res
 
 ## Format
 
-Projects are listed in Blood files, as described below. The other sections of `README.md`, such as "Learning", are written by hand, with one entry per line in alphabetical order:
+Projects and learning resources are listed in Blood files, as described below. The other sections of `README.md`, such as "Editor support", are written by hand, with one entry per line in alphabetical order:
 
 ```markdown
 - [Name](https://example.com) - What it does, in one sentence.
@@ -32,6 +32,26 @@ Projects are listed in Blood files, as described below. The other sections of `R
 ### Official projects
 
 Libraries and applications made by Anomaly are listed in [official.blood](official.blood), and their sections in `README.md` are generated from it. Add an `Official` entry to `applications`, or to the group of `libraries` that fits, then run `blood run -- write` and commit both files.
+
+### Learning resources
+
+Videos, articles and tutorials are listed in [learning.blood](learning.blood):
+
+```blood
+Resource {
+    title: "Title"
+    url: "https://example.com/video"
+    kind: .Video
+    about: "What it covers, in one sentence."
+    thumbnail: .Some("title.jpg")
+},
+```
+
+- The kind is `.Video`, `.Article` or `.Tutorial`. The README shows its emoji.
+- Link to videos: video files are not accepted in this repository, GIFs included.
+- A video needs a thumbnail, and other kinds can have one. Add the image to `assets/thumbnails`, as a `.jpg`, `.png` or `.webp` file of up to 200 KB, about 640 pixels wide. Use a frame of the video or its official cover, and only if you may share it.
+
+Then run `blood run -- write`, and commit the files.
 
 ### Community projects
 

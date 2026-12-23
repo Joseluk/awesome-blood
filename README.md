@@ -121,7 +121,17 @@ Programs written in Blood by [Anomaly](https://anoma.ly), the makers of the lang
 
 ## Learning
 
-- [Blood presentation video](https://github.com/user-attachments/assets/57507bdd-90f0-4909-9957-9301376fa681) - Official four-minute video that presents the language, its speed and its safety.
+<!-- learning: generated from learning.blood by `blood run -- write`, do not edit by hand. -->
+
+🎬 **Video:** the preview opens it.<br>
+📝 **Article:** something to read.<br>
+🎓 **Tutorial:** something to follow step by step.
+
+| Preview | Resource |
+|---|---|
+| <a href="https://github.com/user-attachments/assets/57507bdd-90f0-4909-9957-9301376fa681"><img src="assets/thumbnails/blood-presentation-video.jpg" width="240" alt="Blood presentation video"></a> | 🎬 **[Blood presentation video](https://github.com/user-attachments/assets/57507bdd-90f0-4909-9957-9301376fa681)**<br>Official four-minute video that presents the language, its speed and its safety. |
+
+<!-- end of learning -->
 
 ## Community projects
 

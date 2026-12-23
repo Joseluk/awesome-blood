@@ -28,6 +28,11 @@ jobs:
         run: blood check && blood lint && blood test
       - name: Check the list
         run: blood run
+      - name: Check there are no video files, and only small thumbnails
+        run: |
+          videos=$(git ls-files | grep -iE '\.(mp4|m4v|mov|webm|mkv|avi|gif)$' || true)
+          large=$(find assets/thumbnails -type f -size +200k)
+          [ -z "$videos$large" ] || { echo "Link to videos instead of adding them, and keep thumbnails under 200 KB:"; echo "$videos $large"; exit 1; }
       - uses: lycheeverse/lychee-action@v2
         with:
           # The badge of this workflow does not exist until the first run.

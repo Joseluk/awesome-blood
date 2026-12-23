@@ -1,0 +1,53 @@
+/// Checks the learning resources, and renders them as Markdown.
+namespace awesome
+
+@derive(Copy, Eq)
+pub enum Medium {
+    Article
+    /// Something to follow step by step, such as a course.
+    Tutorial
+    /// A recording, such as a talk. It needs a thumbnail.
+    Video
+}
+
+pub struct Resource {
+    title: str
+    url: str
+    kind: Medium
+    /// What it covers, in one sentence.
+    about: str
+    /// An image in assets/thumbnails.
+    thumbnail: Option<str> = .None
+}
+
+fn is_image_name(s: str) -> bool {
+    !s.contains("/") && !s.contains("\"") && !s.contains(" ") && (s.ends_with(".jpg") || s.ends_with(".png") || s.ends_with(".webp"))
+}
+
+/// Returns one message per problem in the learning resources.
+pub fn check_resources(all: Vec<Resource>, mut urls: Set<str>) -> Vec<str> {
+    let errors: Vec<str> = []
+    for r in all {
+        check_item(r.title, r.url, r.about, mut urls, mut errors)
+        if r.kind == .Video && r.thumbnail is .None { errors.push("${r.title}: a video needs a 'thumbnail'") }
+        if r.thumbnail is .Some(image) && !is_image_name(image) {
+            errors.push("${r.title}: 'thumbnail' must be the name of a .jpg, .png or .webp file in assets/thumbnails")
+        }
+    }
+    errors
+}
+
+/// The learning resources as a table, with thumbnails that open the resource.
+pub fn render_resources(all: Vec<Resource>) -> str {
+    let sorted = all.clone()
+    sorted.sort_by { a, b => order(a.title, b.title) }
+    let rows: Vec<str> = []
+    for r in sorted {
+        let icon = match r.kind { .Article => "📝", .Tutorial => "🎓", .Video => "🎬" }
+        let preview = if r.thumbnail is .Some(image) {
+            "<a href=\"${r.url}\"><img src=\"assets/thumbnails/$image\" width=\"240\" alt=\"${r.title}\"></a>"
+        } else { "" }
+        rows.push("| $preview | $icon **[${r.title}](${r.url})**<br>${r.about} |")
+    }
+    "🎬 **Video:** the preview opens it.<br>\n📝 **Article:** something to read.<br>\n🎓 **Tutorial:** something to follow step by step.\n\n| Preview | Resource |\n|---|---|\n${std.text.join(rows, "\n")}"
+}

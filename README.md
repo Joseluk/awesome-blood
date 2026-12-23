@@ -282,7 +282,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[25-states](https://github.com/RVYNP/25-states)** | [@RVYNP](https://github.com/RVYNP) | 💻 Interactive view of US election results, with states as stickers that you can throw. | ✅ |
 | **[blood-clot](https://github.com/ChandlerBaskins/blood-clot)** | [@ChandlerBaskins](https://github.com/ChandlerBaskins) | 💻 Proof of an Angular-like component model with signals, compiled to WebAssembly. | ✅ |
 | **[blood-gpu-lexer](https://github.com/celeroncoder/blood-gpu-lexer)** | [@celeroncoder](https://github.com/celeroncoder) | 💻 Experimental port of the gpu-lexer WebGPU syntax lexer. | ✅ |
-| **[blood-os](https://github.com/jrcichra/blood-os)** | [@jrcichra](https://github.com/jrcichra) | 💻 Small operating system for QEMU, with a shell, a desktop and its own network stack. | ✅ |
+| **[blood-os](https://github.com/jrcichra/blood-os)** | [@jrcichra](https://github.com/jrcichra) | 💻 Small operating system for QEMU, with a shell, a desktop and its own network stack. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/52) |
 | **[claude-clot-engine](https://github.com/TeodorVecerdi/claude-clot-engine)** | [@TeodorVecerdi](https://github.com/TeodorVecerdi) | 💻 Small 3D engine and scene editor that run in the browser without a GPU. | ✅ |
 | **[first-blood](https://github.com/southpolesteve/first-blood)** | [@southpolesteve](https://github.com/southpolesteve) | 💻 Example of Blood compiled to WebAssembly and running on Cloudflare Workers, with a live demo. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/25) |
 | **[mandelblood](https://github.com/fbehrens/mandelblood)** | [@fbehrens](https://github.com/fbehrens) | 💻 Deep-zoom Mandelbrot explorer for the browser, with arbitrary-precision math in WebAssembly. | ✅ |
@@ -405,7 +405,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[bloodmark](https://github.com/farhanmansurii/bloodmark)** | [@farhanmansurii](https://github.com/farhanmansurii) | 💻 Page editor SDK that draws JSON documents to PDF and to an HTML canvas. | ✅ |
 | **[bloodyapi](https://github.com/onurceri/bloodyapi)** | [@onurceri](https://github.com/onurceri) | 📦 Early API framework where the signature of a function defines its route and its checks. | ✅ |
 | **[hemog](https://github.com/B0redDev/hemog)** | [@B0redDev](https://github.com/B0redDev) | 💻 Draws social cards from a title and photos, for sites in PHP, Python or JavaScript. | ✅ |
-| **[keel](https://github.com/404khai/keel)** | [@404khai](https://github.com/404khai) | 💻 Platform for back-office web apps that compile to one program, with SQLite and PDF included. | ✅ |
+| **[keel](https://github.com/404khai/keel)** | [@404khai](https://github.com/404khai) | 💻 Platform for back-office web apps that compile to one program, with SQLite and PDF included. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/53) |
 
 <!-- end of community projects -->
 

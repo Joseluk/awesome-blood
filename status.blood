@@ -2,7 +2,7 @@
 namespace awesome
 
 /// The Blood version of the last run.
-pub fn checked_with() -> str { "0.0.19" }
+pub fn checked_with() -> str { "0.0.20" }
 
 pub fn statuses() -> Vec<Status> {
     [
@@ -87,7 +87,7 @@ pub fn statuses() -> Vec<Status> {
         Status { url: "https://github.com/RVYNP/25-states", state: .Passing },
         Status { url: "https://github.com/ChandlerBaskins/blood-clot", state: .Passing },
         Status { url: "https://github.com/celeroncoder/blood-gpu-lexer", state: .Passing },
-        Status { url: "https://github.com/jrcichra/blood-os", state: .Passing },
+        Status { url: "https://github.com/jrcichra/blood-os", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/52") },
         Status { url: "https://github.com/TeodorVecerdi/claude-clot-engine", state: .Passing },
         Status { url: "https://github.com/inxilpro/napkin", state: .Passing },
         Status { url: "https://github.com/saeedvaziry/pipedown", state: .Passing },
@@ -180,6 +180,6 @@ pub fn statuses() -> Vec<Status> {
         Status { url: "https://github.com/farhanmansurii/bloodmark", state: .Passing },
         Status { url: "https://github.com/onurceri/bloodyapi", state: .Passing },
         Status { url: "https://github.com/B0redDev/hemog", state: .Passing },
-        Status { url: "https://github.com/404khai/keel", state: .Passing },
+        Status { url: "https://github.com/404khai/keel", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/53") },
     ]
 }

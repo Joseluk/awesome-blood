@@ -35,7 +35,7 @@ fn project(name: str, url: str) -> Project {
 
 fn problems(p: Project) -> str {
     let urls: Set<str> = Set.new()
-    std.text.join(check_projects([Topic { title: "Databases", emoji: "🎲", projects: [p.clone()] }], mut urls), "\n")
+    std.text.join(check_projects([Topic { title: "Databases", emoji: "🎲", projects: [p.clone()] }], urls), "\n")
 }
 
 test "a valid list" { assert check_entries(README).is_empty() }
@@ -52,7 +52,7 @@ test "official entries" {
 test "the real projects are valid" {
     let urls: Set<str> = Set.new()
     assert std.text.join(check_official(libraries(), applications(), mut urls), "\n") == ""
-    assert std.text.join(check_projects(topics(), mut urls), "\n") == ""
+    assert std.text.join(check_projects(topics(), urls), "\n") == ""
 }
 
 test "projects" {
@@ -77,8 +77,32 @@ test "two projects cannot have the same name" {
     let found = check_projects([
         Topic { title: "One", emoji: "🎲", projects: [project("bsed", "https://github.com/ada/bsed")] },
         Topic { title: "Two", emoji: "🎯", projects: [project("Bsed", "https://github.com/bo/bsed"), project("cy/bsed", "https://github.com/cy/bsed")] },
-    ], mut urls)
+    ], urls)
     assert std.text.join(found, "\n") == "Bsed: another project has this name, use 'owner/name'"
+}
+
+test "several projects in one repository" {
+    let a = project("a", "https://github.com/ada/kit")
+    let b = project("b", "https://github.com/ada/kit/")
+    a.path = .Some("pkg/a")
+    b.path = .Some("pkg/b")
+    let both: Vec<Topic> = [Topic { title: "T", emoji: "🎲", projects: [a.clone(), b.clone()] }]
+    let urls: Set<str> = Set.new()
+    assert check_projects(both, urls).is_empty()
+    assert render(both, []).contains("[a](https://github.com/ada/kit/tree/HEAD/pkg/a)")
+    assert render(both, []).contains("[b](https://github.com/ada/kit/tree/HEAD/pkg/b)")
+    assert render([Topic { title: "T", emoji: "🎲", projects: [a.clone()] }], []).contains("[a](https://github.com/ada/kit)")
+    let old: Vec<Status> = [Status { name: "a", url: a.url.clone(), state: .Failing, failures: 2 }]
+    assert badge(a, old) == "⚠️"
+    assert badge(b, old) == "➖"
+    assert list(untested(both, old, checked_with())).starts_with("b\t")
+    b.path = .Some("pkg/a")
+    assert std.text.join(check_projects([Topic { title: "T", emoji: "🎲", projects: [a.clone(), b.clone()] }], urls), "\n").contains("b: duplicate link")
+    for path in ["", "/a", "a/", "./a", "my a"] {
+        let wrong = a.clone()
+        wrong.path = .Some(path.clone())
+        assert problems(wrong).contains("'path' must be a folder")
+    }
 }
 
 test "every topic has its own emoji" {
@@ -87,7 +111,7 @@ test "every topic has its own emoji" {
         let found = check_projects([
             Topic { title: "One", emoji: "🎲", projects: [project("a", "https://github.com/ada/a")] },
             Topic { title: "Two", emoji: emoji.clone(), projects: [project("b", "https://github.com/ada/b")] },
-        ], mut urls)
+        ], urls)
         assert std.text.join(found, "\n") == "topic 'Two' needs its own emoji, not used by another topic or by the legend"
     }
 }
@@ -100,7 +124,7 @@ test "duplicates and empty topics" {
         Topic { title: "One", emoji: "🎲", projects: [a] },
         Topic { title: "one", emoji: "🎯", projects: [b] },
         Topic { title: "Two", emoji: "🎯", projects: [] },
-    ], mut urls), "\n")
+    ], urls), "\n")
     assert found.contains("b: duplicate link")
     assert found.contains("topic 'one' is there twice")
     assert found.contains("topic 'Two' has no projects")
@@ -123,7 +147,7 @@ test "official projects" {
     assert found.contains("group 'one' is there twice")
     assert found.contains("group 'one' has no items")
     assert found.contains("app: duplicate link")
-    let community = check_projects([Topic { title: "T", emoji: "🎲", projects: [project("a", "https://example.com/kv")] }], mut urls)
+    let community = check_projects([Topic { title: "T", emoji: "🎲", projects: [project("a", "https://example.com/kv")] }], urls)
     assert std.text.join(community, "\n").contains("a: duplicate link")
 }
 
@@ -198,20 +222,20 @@ test "the list for CI" {
 
 test "weekly results" {
     let old: Vec<Status> = [
-        Status { url: "a", state: .Failing, failures: 1, issue: .Some("i") },
-        Status { url: "b", state: .Failing, failures: 4, issue: .Some("j") },
-        Status { url: "e", state: .Failing, failures: 5 },
-        Status { url: "c", state: .Passing },
+        Status { name: "A", url: "a", state: .Failing, failures: 1, issue: .Some("i") },
+        Status { name: "B", url: "b", state: .Failing, failures: 4, issue: .Some("j") },
+        Status { name: "E", url: "e", state: .Failing, failures: 5 },
+        Status { name: "C", url: "c", state: .Passing },
     ]
-    let results = "a\tpass\t\nb\tfail\tj\nc\tunknown\t\nd\tarchived\tk\ne\tfail\t\n"
+    let results = "A\ta\tpass\t\nB\tb\tfail\tj\nC\tc\tunknown\t\nD\td\tarchived\tk\nE\te\tfail\t\n"
     let new = record(results, old, .Add)
     let text = render_statuses(new, "1", "2026-12-28")
     assert text.contains("checked_with() -> str { \"1\" }")
-    assert text.contains("[\n        Status { url: \"a\", state: .Passing },\n        Status { url: \"b\", state: .Failing, failures: 5, issue: .Some(\"j\") },\n        Status { url: \"c\", state: .Passing },\n        Status { url: \"d\", state: .Archived, issue: .Some(\"k\") },\n        Status { url: \"e\", state: .Failing, failures: 5 },\n    ]")
+    assert text.contains("[\n        Status { name: \"A\", url: \"a\", state: .Passing },\n        Status { name: \"B\", url: \"b\", state: .Failing, failures: 5, issue: .Some(\"j\") },\n        Status { name: \"C\", url: \"c\", state: .Passing },\n        Status { name: \"D\", url: \"d\", state: .Archived, issue: .Some(\"k\") },\n        Status { name: \"E\", url: \"e\", state: .Failing, failures: 5 },\n    ]")
     assert failing([Topic { title: "T", emoji: "🎲", projects: [project("A", "a"), project("B", "b"), project("D", "d")] }], new) == "B\tb\tj\tB: the weekly checks fail (5/5)\tremove\nD\td\tk\tD: the repository is archived\tremove\n"
     assert text.contains("Last run: 2026-12-28.")
     assert render_statuses(record(results, old, .Keep), "1", "").contains("failures: 4, issue: .Some(\"j\")")
-    assert render_statuses(record("z\tfail\t", old, .Keep), "1", "").contains("url: \"z\", state: .Failing, failures: 1")
+    assert render_statuses(record("Z\tz\tfail\t", old, .Keep), "1", "").contains("url: \"z\", state: .Failing, failures: 1")
     assert render_statuses(record(results, old, .Reset), "1", "").contains("failures: 1, issue: .Some(\"j\")")
     assert badge(project("A", "a"), new) == "✅"
     assert badge(project("B", "b"), new) == "[⚠️](j)"
@@ -224,16 +248,16 @@ test "weekly results" {
 
 test "projects without a status" {
     let all: Vec<Topic> = [Topic { title: "T", emoji: "🎲", projects: [project("A", "a"), project("B", "b")] }]
-    let old: Vec<Status> = [Status { url: "a", state: .Failing }]
+    let old: Vec<Status> = [Status { name: "A", url: "a", state: .Failing }]
     assert list(untested(all, old, checked_with())) == "B\tpackage\tb\t\t\n"
     assert list(untested(all, old, "another version")) == list(all)
 }
 
 test "removing a project" {
-    let text = "[\n    Topic {\n        projects: [\n            Project {\n                url: \"a\"\n            },\n            Project {\n                url: \"b\"\n            },\n        ]\n    },\n    Topic {\n        projects: [\n            Project {\n                url: \"c\"\n            },\n        ]\n    },\n]\n"
-    let first = "            Project {\n                url: \"a\"\n            },\n"
-    let second = "            Project {\n                url: \"b\"\n            },\n"
-    let last = "    Topic {\n        projects: [\n            Project {\n                url: \"c\"\n            },\n        ]\n    },\n"
+    let text = "[\n    Topic {\n        projects: [\n            Project {\n                name: \"a\"\n            },\n            Project {\n                name: \"b\"\n            },\n        ]\n    },\n    Topic {\n        projects: [\n            Project {\n                name: \"c\"\n            },\n        ]\n    },\n]\n"
+    let first = "            Project {\n                name: \"a\"\n            },\n"
+    let second = "            Project {\n                name: \"b\"\n            },\n"
+    let last = "    Topic {\n        projects: [\n            Project {\n                name: \"c\"\n            },\n        ]\n    },\n"
     assert remove_project(text, "a") == .Some(text.replace(first, ""))
     assert remove_project(text, "b") == .Some(text.replace(second, ""))
     assert remove_project(text, "c") == .Some(text.replace(last, ""))

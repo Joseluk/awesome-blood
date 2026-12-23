@@ -87,7 +87,7 @@ while IFS=$'\t' read -r name url skip; do
       ;;
   esac
   echo "$name: $result $link"
-  printf '%s\t%s\t%s\n' "$url" "${result%%:*}" "$link" >> "$work/results.tsv"
+  printf '%s\t%s\t%s\t%s\n' "$name" "$url" "${result%%:*}" "$link" >> "$work/results.tsv"
 done < "$work/projects.tsv"
 
 blood run -- record "$work/results.tsv" "$BLOOD_VERSION" "$GITHUB_EVENT_NAME" "$(date -u +%F)"
@@ -129,7 +129,7 @@ while IFS=$'\t' read -r name url link _ next; do
   branch=$(removal "$name")
   if [ -n "$(git ls-remote origin "refs/heads/$branch")" ]; then continue; fi
   git switch --quiet --create "$branch" "$base"
-  blood run -- remove "$url" < /dev/null
+  blood run -- remove "$name" < /dev/null
   blood run -- write < /dev/null
   git commit --quiet -am "chore: remove $name"
   git push --quiet origin "$branch"

@@ -60,13 +60,26 @@ fn author_link(p: Project) -> Option<str> {
     .None
 }
 
-/// Checks what every project has. `urls` holds the links seen so far.
-fn check_item(name: str, url: str, about: str, mut urls: Set<str>, mut errors: Vec<str>) {
+/// The form in which links are compared.
+fn link_key(url: str) -> str { lower(before(url, "/") ?? url.clone()) }
+
+/// Checks what every project has.
+fn check_text(name: str, url: str, about: str, mut errors: Vec<str>) {
     if parse_link("[$name]($url)") is .None { errors.push("$name: expected a name and an https:// url") }
     if !is_description(about) || has_bare_pipe(about) || about.contains("\n") {
         errors.push("$name: 'about' must be one line that starts with a capital letter and ends with a period, without '|'")
     }
-    if !urls.insert(lower(before(url, "/") ?? url.clone())) { errors.push("$name: duplicate link $url") }
+}
+
+/// Checks an item whose link must be unique. `urls` holds the links seen so far.
+fn check_item(name: str, url: str, about: str, mut urls: Set<str>, mut errors: Vec<str>) {
+    check_text(name, url, about, mut errors)
+    if !urls.insert(link_key(url)) { errors.push("$name: duplicate link $url") }
+}
+
+/// A folder of a repository, such as `pkg/name`.
+fn is_folder(path: str) -> bool {
+    !path.is_empty() && !path.starts_with(".") && !path.starts_with("/") && !path.ends_with("/") && !path.contains(" ") && !path.contains(")")
 }
 
 /// Returns one message per problem in the official projects.
@@ -89,13 +102,15 @@ fn is_ascii(s: str) -> bool {
     true
 }
 
-/// Returns one message per problem in the community projects.
-pub fn check_projects(topics: Vec<Topic>, mut urls: Set<str>) -> Vec<str> {
+/// Returns one message per problem in the community projects. `urls` holds the links of the other
+/// lists. A repository can hold several projects, each in its own folder.
+pub fn check_projects(topics: Vec<Topic>, urls: Set<str>) -> Vec<str> {
     let errors: Vec<str> = []
     let titles: Set<str> = Set.new()
     let emojis: Set<str> = Set.new()
     // CI finds the jobs and the issues of a project by its name.
     let names: Set<str> = Set.new()
+    let folders: Set<str> = Set.new()
     for t in topics {
         if !titles.insert(lower(t.title)) { errors.push("topic '${t.title}' is there twice") }
         if is_ascii(t.emoji) || LEGEND.contains(t.emoji) || !emojis.insert(t.emoji.clone()) {
@@ -103,7 +118,12 @@ pub fn check_projects(topics: Vec<Topic>, mut urls: Set<str>) -> Vec<str> {
         }
         if t.projects.is_empty() { errors.push("topic '${t.title}' has no projects") }
         for p in t.projects {
-            check_item(p.name, p.url, p.about, mut urls, mut errors)
+            check_text(p.name, p.url, p.about, mut errors)
+            let key = link_key(p.url)
+            if urls.contains(key) || !folders.insert("$key ${p.path ?? ""}") {
+                errors.push("${p.name}: duplicate link ${p.url}, projects of the same repository need their own 'path'")
+            }
+            if p.path is .Some(path) && !is_folder(path) { errors.push("${p.name}: 'path' must be a folder such as 'pkg/name'") }
             if !names.insert(lower(p.name)) { errors.push("${p.name}: another project has this name, use 'owner/name'") }
             if author_link(p) is .None { errors.push("${p.name}: 'author' must be a link such as '[Ada](https://ada.example)'") }
         }
@@ -135,6 +155,19 @@ pub fn render_groups(groups: Vec<Group>) -> str {
     std.text.join(sections, "\n\n")
 }
 
+/// Where a project is: its repository, or its folder if other projects share the repository.
+fn project_link(p: Project, topics: Vec<Topic>) -> str {
+    let .Some(path) = p.path else { return p.url.clone() }
+    let same: u64 = 0
+    for t in topics {
+        for other in t.projects {
+            if link_key(other.url) == link_key(p.url) { same += 1 }
+        }
+    }
+    if same < 2 || !p.url.starts_with(GITHUB) { return p.url.clone() }
+    "${before(p.url, "/") ?? p.url.clone()}/tree/HEAD/$path"
+}
+
 /// The community projects as one table per topic.
 pub fn render(topics: Vec<Topic>, all: Vec<Status>) -> str {
     let sorted = topics.clone()
@@ -149,7 +182,7 @@ pub fn render(topics: Vec<Topic>, all: Vec<Status>) -> str {
         let rows: Vec<str> = []
         for p in projects {
             let icon = match p.kind { .Package => "📦", .Program => "💻" }
-            rows.push("| **[${p.name}](${p.url})** | ${author_link(p) ?? ""} | $icon ${p.about} | ${badge(p, all)} |")
+            rows.push("| **[${p.name}](${project_link(p, topics)})** | ${author_link(p) ?? ""} | $icon ${p.about} | ${badge(p, all)} |")
         }
         sections.push("### $title\n\n| Project | Author | What it does | Status |\n|---|---|---|:---:|\n${std.text.join(rows, "\n")}")
     }

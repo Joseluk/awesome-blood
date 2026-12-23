@@ -698,6 +698,19 @@ pub fn topics() -> Vec<Topic> {
             emoji: "🔧"
             projects: [
                 Project {
+                    name: "blood-testcontainers"
+                    url: "https://github.com/jamesward/blood-testcontainers"
+                    kind: .Package
+                    about: "Starts Docker containers for tests, waits until they are ready and removes them afterwards."
+                },
+                Project {
+                    name: "buildpack-blood"
+                    url: "https://github.com/jamesward/buildpack-blood"
+                    kind: .Program
+                    about: "Heroku buildpack that compiles Blood apps and deploys only the executable."
+                    skip: .Some("Written in shell.")
+                },
+                Project {
                     name: "blood-flake"
                     url: "https://github.com/itsethandev/blood-flake"
                     kind: .Program

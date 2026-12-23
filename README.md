@@ -101,35 +101,36 @@ Made by the community, not by the Blood team. Built something in Blood? [Add it]
 
 **Browse:** [AI and search](#ai-and-search) · [Command line](#command-line) · [Databases](#databases-1) · [Utilities](#utilities)
 
-📦 **Package:** add it to your project, with the command in its README. 💻 **Program:** install it and run it.
+📦 **Package:** add it to your project, with the command in its README.<br>
+💻 **Program:** install it and run it.
 
 ### AI and search
 
-| Project | Type | What it does |
+| Project | Author | What it does |
 |---|---|---|
-| **[bpe](https://github.com/superintelligenceco/bpe)** | 📦 Package | Pure-Blood tiktoken-compatible BPE tokenizer supporting cl100k_base, o200k_base, and r50k_base. |
-| **[hnsw](https://github.com/superintelligenceco/hnsw)** | 📦 Package | Pure-Blood SIMD-accelerated HNSW approximate nearest-neighbor vector index with SQ8 quantization. |
+| 📦 **[bpe](https://github.com/superintelligenceco/bpe)** | [@superintelligenceco](https://github.com/superintelligenceco) | Pure-Blood tiktoken-compatible BPE tokenizer supporting cl100k_base, o200k_base, and r50k_base. |
+| 📦 **[hnsw](https://github.com/superintelligenceco/hnsw)** | [@superintelligenceco](https://github.com/superintelligenceco) | Pure-Blood SIMD-accelerated HNSW approximate nearest-neighbor vector index with SQ8 quantization. |
 
 ### Command line
 
-| Project | Type | What it does |
+| Project | Author | What it does |
 |---|---|---|
-| **[blood-repl](https://github.com/MoviaQ/blood-repl)** | 💻 Program | Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`. |
-| **[btree](https://github.com/ishaan-jindal/btree)** | 💻 Program | Prints directory trees, a rewrite of GNU tree in pure Blood. |
+| 💻 **[blood-repl](https://github.com/MoviaQ/blood-repl)** | [@MoviaQ](https://github.com/MoviaQ) | Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`. |
+| 💻 **[btree](https://github.com/ishaan-jindal/btree)** | [@ishaan-jindal](https://github.com/ishaan-jindal) | Prints directory trees, a rewrite of GNU tree in pure Blood. |
 
 ### Databases
 
-| Project | Type | What it does |
+| Project | Author | What it does |
 |---|---|---|
-| **[bson](https://github.com/infinitytmbots/bson.blood)** | 📦 Package | BSON and MongoDB Extended JSON. |
-| **[mongo](https://github.com/infinitytmbots/mongo.blood)** | 📦 Package | A MongoDB client for Blood Lang. |
+| 📦 **[bson](https://github.com/infinitytmbots/bson.blood)** | [@infinitytmbots](https://github.com/infinitytmbots) | BSON and MongoDB Extended JSON. |
+| 📦 **[mongo](https://github.com/infinitytmbots/mongo.blood)** | [@infinitytmbots](https://github.com/infinitytmbots) | A MongoDB client for Blood Lang. |
 
 ### Utilities
 
-| Project | Type | What it does |
+| Project | Author | What it does |
 |---|---|---|
-| **[humanize](https://github.com/infinitytmbots/humanize.blood)** | 📦 Package | Formats and parses human-readable numbers, sizes and durations, and displays relative times. |
-| **[uuid](https://github.com/superintelligenceco/uuid)** | 📦 Package | Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood. |
+| 📦 **[humanize](https://github.com/infinitytmbots/humanize.blood)** | [@infinitytmbots](https://github.com/infinitytmbots) | Formats and parses human-readable numbers, sizes and durations, and displays relative times. |
+| 📦 **[uuid](https://github.com/superintelligenceco/uuid)** | [@superintelligenceco](https://github.com/superintelligenceco) | Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood. |
 
 ## Contributing
 

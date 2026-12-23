@@ -3,7 +3,7 @@
 /// Run `blood run` from the root of the repository to check the list, or
 /// `blood run -- write` to update the generated parts of README.md.
 /// `blood run -- list` prints the community projects for CI. It also uses
-/// `untested VERSION`, `record FILE VERSION EVENT DATE`, `failing` and `remove URL`.
+/// `untested VERSION`, `record FILE VERSION EVENT DATE`, `failing` and `remove NAME`.
 namespace awesome
 
 const ENTRY_FORMAT: str = "- [Name](https://url) - Description."
@@ -192,7 +192,7 @@ pub fn main() -> u8 fails { std.sys.IoError, std.Malformed } {
         let urls: Set<str> = Set.new()
         let official_errors = check_official(libraries(), applications(), mut urls)
         let learning_errors = check_resources(resources(), mut urls)
-        let project_errors = check_projects(topics(), mut urls)
+        let project_errors = check_projects(topics(), urls)
         say(official_errors, "official.blood")?
         say(learning_errors, "learning.blood")?
         say(project_errors, "projects.blood")?

@@ -57,9 +57,9 @@ jobs:
           elif [ "$GITHUB_EVENT_NAME" = push ]; then
             blood run -- untested "$BLOOD_VERSION" > "$RUNNER_TEMP/new.tsv"
           fi
-          jq -Rnc --rawfile old "$RUNNER_TEMP/old.tsv" '($old | split("\n") | map(split("\t")[2])) as $listed
+          jq -Rnc --rawfile old "$RUNNER_TEMP/old.tsv" '($old | split("\n") | map(split("\t") | [.[0], .[2]])) as $listed
             | [inputs | split("\t") | {name: .[0], kind: .[1], url: .[2], path: .[3], skip: .[4]} | select(.skip == "") | del(.skip)
-              | .listed = (.url | IN($listed[]))]' \
+              | .listed = ([.name, .url] | IN($listed[]))]' \
             "$RUNNER_TEMP/new.tsv" | sed 's/^/projects=/' >> "$GITHUB_OUTPUT"
           awk -F '\t' '$5 != "" { print "- Not tested: " $1 ". " $5 }' "$RUNNER_TEMP/new.tsv" >> "$GITHUB_STEP_SUMMARY"
 

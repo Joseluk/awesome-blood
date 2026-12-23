@@ -97,7 +97,9 @@ No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md)
 
 ## Community projects
 
-No third-party libraries or tools listed yet. Built something in Blood? [Add it](CONTRIBUTING.md).
+- [humanize](https://github.com/infinitytmbots/humanize.blood) - Formats and parses human-readable numbers, sizes and durations, and displays relative times.
+
+Built something in Blood? [Add it](CONTRIBUTING.md).
 
 ## Contributing
 

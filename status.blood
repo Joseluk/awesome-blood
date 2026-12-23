@@ -168,6 +168,7 @@ pub fn statuses() -> Vec<Status> {
         Status { url: "https://github.com/slb350/sanguine", state: .Passing },
         Status { url: "https://github.com/oorestisime/type-o", state: .Passing },
         Status { url: "https://github.com/lassenordahl/bleeding-earcut", state: .Passing },
+        Status { url: "https://github.com/yusakman/blood-math3d", state: .Passing },
         Status { url: "https://github.com/raythurman2386/bloodsheds", state: .Passing },
         Status { url: "https://github.com/lassenordahl/bloodvh", state: .Passing },
         Status { url: "https://github.com/zaydiscold/gyrase", state: .Passing },

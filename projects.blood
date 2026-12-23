@@ -177,13 +177,13 @@ pub fn topics() -> Vec<Topic> {
                     name: "blood-fetch"
                     url: "https://github.com/jamesward/blood-fetch"
                     kind: .Package
-                    about: "Fetches untrusted URLs while blocking private addresses, with redirect, size and time limits."
+                    about: "Fetches URLs that users supply, blocking private addresses and limiting redirects, size and time, with its own TLS 1.2 client."
                 },
                 Project {
                     name: "blood-jwt"
                     url: "https://github.com/jamesward/blood-jwt"
                     kind: .Package
-                    about: "Signs and verifies JSON Web Tokens, with RSA and ECDSA keys and remote key sets."
+                    about: "JSON Web Tokens with RSA and ECDSA verification, JWK Sets and remote key sets with rotation, with unaudited cryptography."
                 },
                 Project {
                     name: "bento-blood"
@@ -1051,7 +1051,7 @@ pub fn topics() -> Vec<Topic> {
                     name: "jamesward/blood-mcp"
                     url: "https://github.com/jamesward/blood-mcp"
                     kind: .Package
-                    about: "Model Context Protocol servers and clients over stdio and HTTP, with tools derived from Blood services."
+                    about: "Model Context Protocol servers and clients over stdio and HTTP, with the Tasks, Skills and MCP Apps extensions and authorization."
                 },
                 Project {
                     name: "rss2mcp"
@@ -1183,13 +1183,13 @@ pub fn topics() -> Vec<Topic> {
                     name: "blood-feed"
                     url: "https://github.com/jamesward/blood-feed"
                     kind: .Package
-                    about: "Reads RSS and Atom feeds into items with plain-text fields."
+                    about: "Reads RSS and Atom feeds into items with plain-text fields and parsed dates."
                 },
                 Project {
                     name: "blood-html"
                     url: "https://github.com/jamesward/blood-html"
                     kind: .Package
-                    about: "Extracts text and tags from HTML, and decodes character references."
+                    about: "Turns HTML into the text a reader sees, decodes character references and reads start tags."
                 },
                 Project {
                     name: "artery"

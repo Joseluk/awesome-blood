@@ -199,6 +199,13 @@ pub fn topics() -> Vec<Topic> {
                     path: .Some("pkg/rdp")
                 },
                 Project {
+                    name: "discord.blood"
+                    url: "https://github.com/infinitytmbots/discord.blood"
+                    kind: .Package
+                    about: "Discord bot library with typed gateway events, slash commands, automatic sharding and optional Redis support."
+                    path: .Some("discord")
+                },
+                Project {
                     name: "postshiba-blood"
                     url: "https://github.com/postshiba/postshiba-blood"
                     kind: .Package

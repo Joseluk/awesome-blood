@@ -17,6 +17,10 @@ pub struct Project {
     about: str
     /// A Markdown link to the author. Only for projects that are not on GitHub.
     author: Option<str> = .None
+    /// The folder of the package, if it is not the root of the repository.
+    path: Option<str> = .None
+    /// Why CI cannot test the project, such as "Needs macOS."
+    skip: Option<str> = .None
 }
 
 pub struct Topic {
@@ -38,7 +42,7 @@ pub struct Group {
 }
 
 const GITHUB: str = "https://github.com/"
-const LEGEND: str = "📦 **Package:** add it to your project, with the command in its README.<br>\n💻 **Program:** install it and run it."
+const LEGEND: str = "📦 **Package:** add it to your project, with the command in its README.<br>\n💻 **Program:** install it and run it.\n\n**Status**, checked every week: ✅ passes · ⚠️ fails, with the number of failures in a row before it is removed · 🗄️ archived · ➖ not tested. See [how it works](CONTRIBUTING.md#automated-review)."
 
 /// The owner of a GitHub repository, from its address.
 fn owner(url: str) -> Option<str> {
@@ -116,7 +120,7 @@ pub fn render_groups(groups: Vec<Group>) -> str {
 }
 
 /// The community projects as one table per topic. `seen` counts the anchors of the headings before it.
-pub fn render(topics: Vec<Topic>, mut seen: Map<str, u64>) -> str {
+pub fn render(topics: Vec<Topic>, all: Vec<Status>, mut seen: Map<str, u64>) -> str {
     let sorted = topics.clone()
     sorted.sort_by { a, b => order(a.title, b.title) }
     let links: Vec<str> = []
@@ -128,9 +132,23 @@ pub fn render(topics: Vec<Topic>, mut seen: Map<str, u64>) -> str {
         let rows: Vec<str> = []
         for p in projects {
             let icon = match p.kind { .Package => "📦", .Program => "💻" }
-            rows.push("| **[${p.name}](${p.url})** | ${author_link(p) ?? ""} | $icon ${p.about} |")
+            rows.push("| **[${p.name}](${p.url})** | ${author_link(p) ?? ""} | $icon ${p.about} | ${badge(p, all)} |")
         }
-        sections.push("### ${t.title}\n\n| Project | Author | What it does |\n|---|---|---|\n${std.text.join(rows, "\n")}")
+        sections.push("### ${t.title}\n\n| Project | Author | What it does | Status |\n|---|---|---|:---:|\n${std.text.join(rows, "\n")}")
     }
     "**Browse:** ${std.text.join(links, " · ")}\n\n$LEGEND\n\n${std.text.join(sections, "\n\n")}"
+}
+
+/// One line per project for CI: name, kind, url, path and skip, separated by tabs.
+pub fn list(topics: Vec<Topic>) -> str {
+    let out = ""
+    for t in topics {
+        for p in t.projects {
+            let kind = if p.kind == .Package { "package" } else { "program" }
+            let path = p.path ?? ""
+            let skip = p.skip ?? ""
+            out = "$out${p.name}\t$kind\t${p.url}\t$path\t$skip\n"
+        }
+    }
+    out
 }

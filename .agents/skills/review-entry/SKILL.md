@@ -15,6 +15,7 @@ description: Review a pull request or proposed change to the awesome-blood list 
    - Right section, alphabetical, not a duplicate, one resource only.
    - The pull request says which Blood version was tried, whether it is the author's own project and whether a coding agent was used. If an answer is missing, request changes, even if the project's README has it.
    - `blood run` passes, with `checker/` and `package.blood` from `main`, not from the pull request. `official.blood` and `projects.blood` hold data only: no other code.
+   - The `Projects` check passes for a community project: read the log of its job, including warnings about examples. If it fails, request changes and quote the error. If the entry has `skip`, the reason is true and visible in the project, and say that it was not tested.
    - It merges into the latest `main` without conflicts. Name the other open pull requests that edit the same lines.
 3. Flag anything changed outside the new entry, especially workflows, scripts and agent files: those need a maintainer's close reading. Do not run a submitted script.
 4. Report a verdict (accept, request changes or reject), the reasons and what you could not check.

@@ -123,7 +123,7 @@ test "the README is sorted and numbers repeated anchors" {
     let app_part = opening("applications", "official.blood")
     let com = opening("community projects", "projects.blood")
     let text = "# List\n\n${lib}old${closing("libraries")}\n\n${app_part}old${closing("applications")}\n\n${com}old${closing("community projects")}\n\n## End"
-    let .Some(new) = update(text, groups, apps, all) else {
+    let .Some(new) = update(text, groups, apps, all, []) else {
         assert false
         return
     }
@@ -147,19 +147,62 @@ $LEGEND
 
 ### Databases
 
-| Project | Author | What it does |
-|---|---|---|
-| **[mongo](https://github.com/bo/mongo)** | [@bo](https://github.com/bo) | 📦 Reads BSON. |
+| Project | Author | What it does | Status |
+|---|---|---|:---:|
+| **[mongo](https://github.com/bo/mongo)** | [@bo](https://github.com/bo) | 📦 Reads BSON. | ➖ |
 
 ### Utilities
 
-| Project | Author | What it does |
-|---|---|---|
-| **[bson](https://github.com/ada/bson)** | [@ada](https://github.com/ada) | 📦 Reads BSON. |
-| **[Zed](https://github.com/bo/zed)** | [@bo](https://github.com/bo) | 💻 Reads BSON. |${closing("community projects")}
+| Project | Author | What it does | Status |
+|---|---|---|:---:|
+| **[bson](https://github.com/ada/bson)** | [@ada](https://github.com/ada) | 📦 Reads BSON. | ➖ |
+| **[Zed](https://github.com/bo/zed)** | [@bo](https://github.com/bo) | 💻 Reads BSON. | ➖ |${closing("community projects")}
 
 ## End
 """
-    assert update(new, groups, apps, all) == .Some(new.clone())
-    assert update("no comments", groups, apps, all) is .None
+    assert update(new, groups, apps, all, []) == .Some(new.clone())
+    assert update("no comments", groups, apps, all, []) is .None
+}
+
+test "the list for CI" {
+    let a = project("a", "https://github.com/ada/a")
+    let b = project("b", "https://github.com/ada/b")
+    a.path = .Some("pkg/a")
+    b.kind = .Program
+    b.skip = .Some("Needs macOS.")
+    assert list([Topic { title: "T", projects: [a, b] }]) == "a\tpackage\thttps://github.com/ada/a\tpkg/a\t\nb\tprogram\thttps://github.com/ada/b\t\tNeeds macOS.\n"
+}
+
+test "weekly results" {
+    let old: Vec<Status> = [
+        Status { url: "a", state: .Failing, failures: 1, issue: .Some("i") },
+        Status { url: "b", state: .Failing, failures: 4, issue: .Some("j") },
+        Status { url: "e", state: .Failing, failures: 5 },
+        Status { url: "c", state: .Passing },
+    ]
+    let results = "a\tpass\t\nb\tfail\tj\nc\tunknown\t\nd\tarchived\tk\ne\tfail\t\n"
+    let new = record(results, old, false)
+    let text = render_statuses(new, "1")
+    assert text.contains("checked_with() -> str { \"1\" }")
+    assert text.contains("[\n        Status { url: \"a\", state: .Passing },\n        Status { url: \"b\", state: .Failing, failures: 5, issue: .Some(\"j\") },\n        Status { url: \"c\", state: .Passing },\n        Status { url: \"d\", state: .Archived, issue: .Some(\"k\") },\n        Status { url: \"e\", state: .Failing, failures: 5 },\n    ]")
+    assert overdue([Topic { title: "T", projects: [project("A", "a"), project("B", "b"), project("D", "d")] }], new) == "B\tb\tj\nD\td\tk\n"
+    assert render_statuses(record(results, old, true), "1").contains("failures: 1, issue: .Some(\"j\")")
+    assert badge(project("A", "a"), new) == "✅"
+    assert badge(project("B", "b"), new) == "[⚠️ 5/5](j)"
+    assert badge(project("D", "d"), new) == "[🗄️](k)"
+    assert badge(project("F", "f"), new) == "➖"
+    let skipped = project("A", "a")
+    skipped.skip = .Some("Needs macOS.")
+    assert badge(skipped, new) == "➖"
+}
+
+test "removing a project" {
+    let text = "[\n    Topic {\n        projects: [\n            Project {\n                url: \"a\"\n            },\n            Project {\n                url: \"b\"\n            },\n        ]\n    },\n    Topic {\n        projects: [\n            Project {\n                url: \"c\"\n            },\n        ]\n    },\n]\n"
+    let first = "            Project {\n                url: \"a\"\n            },\n"
+    let second = "            Project {\n                url: \"b\"\n            },\n"
+    let last = "    Topic {\n        projects: [\n            Project {\n                url: \"c\"\n            },\n        ]\n    },\n"
+    assert remove_project(text, "a") == .Some(text.replace(first, ""))
+    assert remove_project(text, "b") == .Some(text.replace(second, ""))
+    assert remove_project(text, "c") == .Some(text.replace(last, ""))
+    assert remove_project(text, "d") is .None
 }

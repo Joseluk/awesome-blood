@@ -52,6 +52,33 @@ Then run `blood run -- write` to update `README.md`, and commit both files.
 - The author comes from the GitHub address. For a project hosted elsewhere, add `author: .Some("[Name](https://their.page)")`.
 - Pick the topic by what the project is for, not by its kind. Use an existing topic if one fits. If none does, add one with a short, general name that other projects could share.
 - The order does not matter: the README is sorted for you.
+- If the package is not at the root of its repository, add its folder: `path: .Some("pkg/name")`.
+
+#### Automated review
+
+The `Projects` workflow reviews every community project that a pull request adds or changes, and all of them each Monday. In a Linux container, with the Blood version above:
+
+- The repository has a README and a `package.blood` or `workspace.blood`.
+- `blood check` passes. `blood test` finds at least one test, and all of them pass without network access.
+- A package also compiles as a dependency of a new, empty app.
+- Each package in `examples/` runs without an error. This one is only a warning, as many examples need a server, a GPU or arguments.
+
+A new project must pass before it is merged. For the projects on the list, the weekly run updates the "Status" column:
+
+| Status | Meaning | What happens |
+|---|---|---|
+| ✅ | It passes. | |
+| ⚠️ | It fails, with the number of failures in a row. | An issue mentions the author. After five failures in a row, a maintainer removes the project. |
+| 🗄️ | Its repository is archived. | A maintainer removes the project. |
+| ➖ | It is not tested, or not yet. | |
+
+A success resets the count and closes the issue. A new Blood version also resets the counts. A failed download is not counted. A removed project can come back with a new pull request.
+
+Maintainers: the weekly run posts links in its issues to open the pull requests that update the statuses and remove projects.
+
+If your project cannot be tested this way, say why with `skip: .Some("Needs macOS.")`. A maintainer then tries it by hand. Do not use it to hide a failure.
+
+Blood has no coverage tool yet, so test coverage is not measured.
 
 ## Pull requests
 

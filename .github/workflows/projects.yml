@@ -1,0 +1,137 @@
+name: Projects
+
+# Builds and tests the community projects: those that a pull request adds or
+# changes, and all of them every week. The code runs in a container without
+# network access, in jobs with no secrets and a read-only token.
+#
+# A new project must pass. One that is already listed only gets a new status,
+# which the weekly run records.
+on:
+  pull_request:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: projects-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  BLOOD_VERSION: 0.0.19 # Keep in step with `toolchain` in package.blood.
+  BLOOD_CPU: generic # Works around https://github.com/anomalyco/blood/issues/82.
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      projects: ${{ steps.list.outputs.projects }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Install Blood
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/install.sh" "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD_VERSION/tools/install/install.sh"
+          sh "$RUNNER_TEMP/install.sh"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - name: List the projects to review
+        id: list
+        run: |
+          blood run -- list > "$RUNNER_TEMP/all.tsv"
+          cp "$RUNNER_TEMP/all.tsv" "$RUNNER_TEMP/old.tsv"
+          cp "$RUNNER_TEMP/all.tsv" "$RUNNER_TEMP/new.tsv"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            # HEAD^1 is the target branch. A change to the review itself tests every project.
+            git show HEAD^1:projects.blood > projects.blood
+            blood run -- list > "$RUNNER_TEMP/old.tsv"
+            if git diff --quiet HEAD^1 HEAD -- .github/review .github/workflows/projects.yml; then
+              grep -vxFf "$RUNNER_TEMP/old.tsv" "$RUNNER_TEMP/all.tsv" > "$RUNNER_TEMP/new.tsv" || true
+            fi
+          fi
+          jq -Rnc --rawfile old "$RUNNER_TEMP/old.tsv" '($old | split("\n") | map(split("\t")[2])) as $listed
+            | [inputs | split("\t") | {name: .[0], kind: .[1], url: .[2], path: .[3], skip: .[4]} | select(.skip == "") | del(.skip)
+              | .listed = (.url | IN($listed[]))]' \
+            "$RUNNER_TEMP/new.tsv" | sed 's/^/projects=/' >> "$GITHUB_OUTPUT"
+          awk -F '\t' '$5 != "" { print "- Not tested: " $1 ". " $5 }' "$RUNNER_TEMP/new.tsv" >> "$GITHUB_STEP_SUMMARY"
+
+  review:
+    needs: list
+    if: needs.list.outputs.projects != '[]'
+    name: ${{ matrix.project.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: ${{ matrix.project.listed }}
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.list.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build the container
+        run: docker build --quiet --tag review --build-arg BLOOD_VERSION .github/review
+      - name: Download the project
+        env:
+          KIND: ${{ matrix.project.kind }}
+          URL: ${{ matrix.project.url }}
+          DIR: ${{ matrix.project.path }}
+        run: |
+          docker run --detach --name review --init --cap-drop ALL --security-opt no-new-privileges \
+            --memory 12g --pids-limit 4096 --env KIND --env URL --env DIR review sleep infinity
+          docker exec review review download
+      # record.sh counts a failure of this step and the next two against the project.
+      - name: Read the project
+        run: |
+          docker exec review review fetch
+          docker network disconnect bridge review
+      - name: Check and test
+        id: test
+        run: timeout 900 docker exec review review test
+      - name: Use the package in a new app
+        if: ${{ matrix.project.kind == 'package' && !cancelled() && steps.test.outcome != 'skipped' }}
+        run: timeout 300 docker exec review review use
+      # Only a warning: many examples need a server, a GPU or arguments.
+      - name: Run the examples
+        continue-on-error: true
+        if: ${{ !cancelled() && steps.test.outcome != 'skipped' }}
+        run: timeout 600 docker exec review review examples
+
+  record:
+    needs: [list, review]
+    if: ${{ !cancelled() && needs.list.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Blood
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/install.sh" "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD_VERSION/tools/install/install.sh"
+          sh "$RUNNER_TEMP/install.sh"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - name: Record the results
+        run: .github/review/record.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # One check to require in the branch protection, whatever was reviewed.
+  result:
+    name: Projects
+    needs: [list, review]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: '[ "$LIST" = success ] && { [ "$REVIEW" = success ] || [ "$REVIEW" = skipped ]; }'
+        env:
+          LIST: ${{ needs.list.result }}
+          REVIEW: ${{ needs.review.result }}

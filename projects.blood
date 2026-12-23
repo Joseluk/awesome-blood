@@ -37,18 +37,21 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/orkuhh/bloodrdp"
                     kind: .Package
                     about: "Early Remote Desktop Protocol client library, with unaudited cryptography."
+                    path: .Some("pkg/rdp")
                 },
                 Project {
                     name: "postshiba-blood"
                     url: "https://github.com/postshiba/postshiba-blood"
                     kind: .Package
                     about: "Experimental client for the PostShiba email API, with stubs to test sends offline."
+                    skip: .Some("Its tests need files from another repository.")
                 },
                 Project {
                     name: "temporal-blood"
                     url: "https://github.com/jmeyers35/temporal-blood"
                     kind: .Package
                     about: "Experimental Temporal SDK that runs workflows written in Blood over gRPC."
+                    path: .Some("pkg")
                 },
             ]
         },
@@ -83,6 +86,7 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/praveenperera/bloodground"
                     kind: .Program
                     about: "Five small programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer."
+                    path: .Some("blood-zeckendorf/solver")
                 },
                 Project {
                     name: "btree"
@@ -129,6 +133,7 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/southpolesteve/first-blood"
                     kind: .Program
                     about: "Example of Blood compiled to WebAssembly and running on Cloudflare Workers, with a live demo."
+                    path: .Some("app")
                 },
                 Project {
                     name: "mandelblood"
@@ -164,6 +169,7 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/binoverfl0w/senn-waybar"
                     kind: .Program
                     about: "Unofficial Waybar module for Sennheiser MOMENTUM 5 headphones, with battery level and a control popup."
+                    skip: .Some("Its tests need sennctl.")
                 },
                 Project {
                     name: "vixen"
@@ -181,6 +187,7 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/itsethandev/blood-flake"
                     kind: .Program
                     about: "Nix flake that packages the Blood compiler and standard library for x86-64 Linux."
+                    skip: .Some("Written in Nix.")
                 },
                 Project {
                     name: "blood-jmeter-poc"
@@ -193,6 +200,7 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/MoviaQ/blood-repl"
                     kind: .Program
                     about: "Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`."
+                    skip: .Some("Written in Python.")
                 },
                 Project {
                     name: "violet-blood"
@@ -216,12 +224,14 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/Den1zzDev/gdblood"
                     kind: .Package
                     about: "Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8."
+                    path: .Some("pkg/gdblood")
                 },
                 Project {
                     name: "marrow"
                     url: "https://github.com/MarrowMC/marrow"
                     kind: .Program
                     about: "Minecraft mod loader that attaches to the unmodified game and runs sandboxed mods."
+                    skip: .Some("Its tests take more than 15 minutes.")
                 },
             ]
         },
@@ -233,18 +243,21 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/Joseluk/bgpu"
                     kind: .Package
                     about: "Early port of the wgpu graphics API, drawing on Windows with Vulkan and Direct3D 12."
+                    path: .Some("pkg/bgpu")
                 },
                 Project {
                     name: "blood-kernels"
                     url: "https://github.com/atbender/blood-kernels"
                     kind: .Package
                     about: "Writes NVIDIA GPU kernels in Blood, inspects their PTX and launches them with the CUDA driver API."
+                    path: .Some("ptx")
                 },
                 Project {
                     name: "blood-metal"
                     url: "https://github.com/0xZKnw/blood-metal"
                     kind: .Package
                     about: "Apple Metal compute bindings for Apple Silicon, with profiling."
+                    skip: .Some("Needs macOS.")
                 },
             ]
         },
@@ -285,6 +298,7 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/Siemko/uap-blood"
                     kind: .Package
                     about: "Detects browsers, operating systems and devices from user agent strings, as a port of uap-go."
+                    path: .Some("uaparser")
                 },
                 Project {
                     name: "uuid"

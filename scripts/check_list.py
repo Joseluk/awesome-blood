@@ -10,11 +10,11 @@ SKIP = {"Contents", "Contributing", "License"}
 # Community projects are grouped by topic, in tables.
 COMMUNITY = "Community projects"
 ROW = re.compile(
-    r"^\| (?:📦|💻) \*\*\[(?P<name>[^\]]+)\]\((?P<url>https://[^)\s]+)\)\*\*"
+    r"^\| \*\*\[(?P<name>[^\]]+)\]\((?P<url>https://[^)\s]+)\)\*\*"
     r" \| \[(?P<author>[^\]]+)\]\((?P<profile>https://[^)\s]+)\)"
-    r" \| [A-Z0-9`](?:[^|]|\\\|)*\. \|$"
+    r" \| (?:📦|💻) [A-Z0-9`](?:[^|]|\\\|)*\. \|$"
 )
-ROW_FORMAT = "| 📦 or 💻 **[name](https://url)** | [@author](https://profile) | Description. |"
+ROW_FORMAT = "| **[name](https://url)** | [@author](https://profile) | 📦 or 💻 Description. |"
 TABLE_HEAD = {"| Project | Author | What it does |", "|---|---|---|"}
 BROWSE = "**Browse:** "
 OWNER = re.compile(r"https://github\.com/([^/]+)/")

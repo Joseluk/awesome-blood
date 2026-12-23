@@ -34,11 +34,11 @@ One entry per line, in the matching section, in alphabetical order:
 Third-party projects go under "Community projects", never in the official sections. They are grouped by topic, with one table row per project, in alphabetical order:
 
 ```markdown
-| 📦 **[name](https://github.com/owner/name)** | [@owner](https://github.com/owner) | What it does, in one sentence. |
+| **[name](https://github.com/owner/name)** | [@owner](https://github.com/owner) | 📦 What it does, in one sentence. |
 ```
 
 - The author is the user or organization that owns the repository, with a link to their profile.
-- Start the row with the type: 📦 for a package that people add to their project, or 💻 for a program that they install and run.
+- Start the description with the type: 📦 for a package that people add to their project, or 💻 for a program that they install and run.
 - Pick the topic by what the project is for, not by its type. Use an existing topic if one fits.
 - If none fits, add a topic with a short, general name that other projects could share. Keep topics in alphabetical order and add the new one to the "Browse" line.
 

@@ -211,6 +211,13 @@ test "weekly results" {
     assert badge(skipped, new) == "➖"
 }
 
+test "projects without a status" {
+    let all: Vec<Topic> = [Topic { title: "T", projects: [project("A", "a"), project("B", "b")] }]
+    let old: Vec<Status> = [Status { url: "a", state: .Failing }]
+    assert list(untested(all, old, checked_with())) == "B\tpackage\tb\t\t\n"
+    assert list(untested(all, old, "another version")) == list(all)
+}
+
 test "removing a project" {
     let text = "[\n    Topic {\n        projects: [\n            Project {\n                url: \"a\"\n            },\n            Project {\n                url: \"b\"\n            },\n        ]\n    },\n    Topic {\n        projects: [\n            Project {\n                url: \"c\"\n            },\n        ]\n    },\n]\n"
     let first = "            Project {\n                url: \"a\"\n            },\n"

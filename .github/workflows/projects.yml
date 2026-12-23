@@ -1,13 +1,17 @@
 name: Projects
 
 # Builds and tests the community projects: those that a pull request adds or
-# changes, and all of them every week. The code runs in a container without
-# network access, in jobs with no secrets and a read-only token.
+# changes, those without a status after a merge, and all of them every week.
+# The code runs in a container without network access, in jobs with no secrets
+# and a read-only token.
 #
 # A new project must pass. One that is already listed only gets a new status,
-# which the weekly run records.
+# which the runs on main record.
 on:
   pull_request:
+  push:
+    branches: [main]
+    paths: [projects.blood]
   schedule:
     - cron: "0 7 * * 1"
   workflow_dispatch:
@@ -50,6 +54,8 @@ jobs:
             git show HEAD^1:projects.blood > projects.blood
             blood run -- list > "$RUNNER_TEMP/old.tsv"
             grep -vxFf "$RUNNER_TEMP/old.tsv" "$RUNNER_TEMP/all.tsv" > "$RUNNER_TEMP/new.tsv" || true
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then
+            blood run -- untested "$BLOOD_VERSION" > "$RUNNER_TEMP/new.tsv"
           fi
           jq -Rnc --rawfile old "$RUNNER_TEMP/old.tsv" '($old | split("\n") | map(split("\t")[2])) as $listed
             | [inputs | split("\t") | {name: .[0], kind: .[1], url: .[2], path: .[3], skip: .[4]} | select(.skip == "") | del(.skip)
@@ -102,7 +108,7 @@ jobs:
 
   record:
     needs: [list, review]
-    if: ${{ !cancelled() && needs.list.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && needs.list.result == 'success' && (github.event_name != 'push' || needs.list.outputs.projects != '[]') && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

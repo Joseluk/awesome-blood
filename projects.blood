@@ -174,6 +174,18 @@ pub fn topics() -> Vec<Topic> {
             emoji: "🌐"
             projects: [
                 Project {
+                    name: "blood-fetch"
+                    url: "https://github.com/jamesward/blood-fetch"
+                    kind: .Package
+                    about: "Fetches untrusted URLs while blocking private addresses, with redirect, size and time limits."
+                },
+                Project {
+                    name: "blood-jwt"
+                    url: "https://github.com/jamesward/blood-jwt"
+                    kind: .Package
+                    about: "Signs and verifies JSON Web Tokens, with RSA and ECDSA keys and remote key sets."
+                },
+                Project {
                     name: "bento-blood"
                     url: "https://github.com/bentonow/bento-blood"
                     kind: .Package
@@ -1036,6 +1048,18 @@ pub fn topics() -> Vec<Topic> {
             emoji: "🤖"
             projects: [
                 Project {
+                    name: "jamesward/blood-mcp"
+                    url: "https://github.com/jamesward/blood-mcp"
+                    kind: .Package
+                    about: "Model Context Protocol servers and clients over stdio and HTTP, with tools derived from Blood services."
+                },
+                Project {
+                    name: "rss2mcp"
+                    url: "https://github.com/jamesward/rss2mcp"
+                    kind: .Program
+                    about: "MCP server that sends agents an event for each new item of an RSS or Atom feed."
+                },
+                Project {
                     name: "bctx"
                     url: "https://github.com/saadel/bctx"
                     kind: .Program
@@ -1149,6 +1173,18 @@ pub fn topics() -> Vec<Topic> {
             title: "Web"
             emoji: "🛒"
             projects: [
+                Project {
+                    name: "blood-feed"
+                    url: "https://github.com/jamesward/blood-feed"
+                    kind: .Package
+                    about: "Reads RSS and Atom feeds into items with plain-text fields."
+                },
+                Project {
+                    name: "blood-html"
+                    url: "https://github.com/jamesward/blood-html"
+                    kind: .Package
+                    about: "Extracts text and tags from HTML, and decodes character references."
+                },
                 Project {
                     name: "artery"
                     url: "https://github.com/DavideCarvalho/artery"

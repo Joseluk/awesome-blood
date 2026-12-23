@@ -103,6 +103,7 @@ No articles, talks or tutorials listed yet. [Add the first one](CONTRIBUTING.md)
 - [btree](https://github.com/ishaan-jindal/btree) - Prints directory trees, a rewrite of GNU tree in pure Blood.
 - [hnsw](https://github.com/superintelligenceco/hnsw) - Pure-Blood SIMD-accelerated HNSW approximate nearest-neighbor vector index with SQ8 quantization.
 - [humanize](https://github.com/infinitytmbots/humanize.blood) - Formats and parses human-readable numbers, sizes and durations, and displays relative times.
+- [mongo](https://github.com/infinitytmbots/mongo.blood) - A MongoDB client for Blood Lang.
 - [uuid](https://github.com/superintelligenceco/uuid) - Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood.
 
 Built something in Blood? [Add it](CONTRIBUTING.md).

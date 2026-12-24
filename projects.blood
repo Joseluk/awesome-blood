@@ -955,6 +955,12 @@ pub fn topics() -> Vec<Topic> {
                     skip: .Some("Needs macOS.")
                 },
                 Project {
+                    name: "blood-webgl"
+                    url: "https://github.com/yusakman/blood-webgl"
+                    kind: .Package
+                    about: "WebGL2 bindings for a Blood 3D scene, with a checked constant table and an in-VM record host that tests call sequences without a browser."
+                },
+                Project {
                     name: "bloodmagic"
                     url: "https://github.com/voidfab/bloodmagic"
                     kind: .Program

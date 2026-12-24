@@ -219,6 +219,12 @@ pub fn topics() -> Vec<Topic> {
                     skip: .Some("Its tests need files from another repository.")
                 },
                 Project {
+                    name: "telegram-bot.blood"
+                    url: "https://github.com/distortriver/telegram-bot.blood"
+                    kind: .Package
+                    about: "Telegram Bot API library with every method and type, long polling, webhooks and file uploads."
+                },
+                Project {
                     name: "temporal-blood"
                     url: "https://github.com/jmeyers35/temporal-blood"
                     kind: .Package

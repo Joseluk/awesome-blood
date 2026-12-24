@@ -77,6 +77,8 @@ Then run `blood run -- write` to update `README.md`, and commit both files.
 
 #### Automated review
 
+People come to this list to play with Blood projects, so what they find must work. That is why these checks are quite opinionated. They are not a security audit.
+
 The `Projects` workflow reviews every community project that a pull request adds or changes, and all of them each Monday. In a Linux container:
 
 - The repository has a README and a `package.blood` or `workspace.blood`.

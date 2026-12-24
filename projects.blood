@@ -978,7 +978,6 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/Joseluk/bgpu"
                     kind: .Package
                     about: "Port of the wgpu graphics API, drawing with Vulkan, Direct3D 12, Metal and OpenGL."
-                    path: .Some("pkg/bgpu")
                     skip: .Some("Needs std.Unsafe, which Blood does not give to fetched packages.")
                 },
                 Project {
@@ -1007,6 +1006,13 @@ pub fn topics() -> Vec<Topic> {
                     kind: .Program
                     about: "Visual library for Apple Silicon, with Metal compute, text, effects and interface controls."
                     skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "bnaga"
+                    url: "https://github.com/Joseluk/bgpu"
+                    kind: .Package
+                    about: "Shader compiler ported from naga, to check and translate WGSL, SPIR-V, GLSL, HLSL and Metal."
+                    path: .Some("pkg/bnaga")
                 },
             ]
         },

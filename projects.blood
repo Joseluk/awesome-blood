@@ -610,6 +610,13 @@ pub fn topics() -> Vec<Topic> {
             emoji: "🎨"
             projects: [
                 Project {
+                    name: "bwl"
+                    url: "https://github.com/ribelo/bwl"
+                    kind: .Package
+                    about: "Wayland wire protocol, XML code generator, compositor core and client library in Blood without libwayland."
+                    skip: .Some("Its live tests need foot and wayland-info.")
+                },
+                Project {
                     name: "napkin"
                     url: "https://github.com/inxilpro/napkin"
                     kind: .Program

@@ -2,7 +2,7 @@
 namespace awesome
 
 /// The Blood version of the last run.
-pub fn checked_with() -> str { "0.0.20" }
+pub fn checked_with() -> str { "0.0.22" }
 
 pub fn statuses() -> Vec<Status> {
     [
@@ -13,7 +13,7 @@ pub fn statuses() -> Vec<Status> {
         Status { name: "blood-exl3", url: "https://github.com/0xZKnw/blood-exl3", state: .Passing },
         Status { name: "blood-generation", url: "https://github.com/0xZKnw/blood-generation", state: .Passing },
         Status { name: "blood-hub", url: "https://github.com/0xZKnw/blood-hub", state: .Passing },
-        Status { name: "blood-jinja", url: "https://github.com/0xZKnw/blood-jinja", state: .Passing },
+        Status { name: "blood-jinja", url: "https://github.com/0xZKnw/blood-jinja", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/81") },
         Status { name: "blood-kv-cache", url: "https://github.com/0xZKnw/blood-kv-cache", state: .Passing },
         Status { name: "blood-llm-api", url: "https://github.com/0xZKnw/blood-llm-api", state: .Passing },
         Status { name: "blood-moe", url: "https://github.com/0xZKnw/blood-moe", state: .Passing },
@@ -35,7 +35,7 @@ pub fn statuses() -> Vec<Status> {
         Status { name: "Bloodcord", url: "https://github.com/Logan9312/Bloodcord", state: .Passing },
         Status { name: "discord.blood", url: "https://github.com/infinitytmbots/discord.blood", state: .Passing },
         Status { name: "postshiba-blood", url: "https://github.com/postshiba/postshiba-blood", state: .Passing },
-        Status { name: "temporal-blood", url: "https://github.com/jmeyers35/temporal-blood", state: .Passing },
+        Status { name: "temporal-blood", url: "https://github.com/jmeyers35/temporal-blood", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/82") },
         Status { name: "blood-mongo", url: "https://github.com/tedin7/blood-mongo", state: .Passing },
         Status { name: "blood-oauth", url: "https://github.com/ericfode/blood-oauth", state: .Passing },
         Status { name: "blood-passkey", url: "https://github.com/ericfode/blood-passkey", state: .Passing },
@@ -71,13 +71,13 @@ pub fn statuses() -> Vec<Status> {
         Status { name: "bloodChef", url: "https://github.com/slfg/bloodChef", state: .Passing },
         Status { name: "BloodLog", url: "https://github.com/0xkernveil/BloodLog", state: .Passing },
         Status { name: "boodle", url: "https://github.com/crqch/boodle", state: .Passing },
-        Status { name: "bsort", url: "https://github.com/smrdotgg/bsort", state: .Passing },
+        Status { name: "bsort", url: "https://github.com/smrdotgg/bsort", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/83") },
         Status { name: "bsv", url: "https://github.com/smrdotgg/bsv", state: .Passing },
         Status { name: "eda", url: "https://github.com/ashaney/eda", state: .Passing },
         Status { name: "FelineStateMachine/bsed", url: "https://github.com/FelineStateMachine/bsed", state: .Passing },
         Status { name: "hemo", url: "https://github.com/G9Pedro/hemo", state: .Passing },
         Status { name: "Pulse", url: "https://github.com/ANSHSINGH050404/Pulse", state: .Passing },
-        Status { name: "sheepit-cli", url: "https://github.com/Microck/sheepit-cli", state: .Passing },
+        Status { name: "sheepit-cli", url: "https://github.com/Microck/sheepit-cli", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/84") },
         Status { name: "smrdotgg/bdiff", url: "https://github.com/smrdotgg/bdiff", state: .Passing },
         Status { name: "smrdotgg/bsed", url: "https://github.com/smrdotgg/bsed", state: .Passing },
         Status { name: "ttb59", url: "https://github.com/nathabonfim59/ttb59", state: .Passing },
@@ -131,7 +131,7 @@ pub fn statuses() -> Vec<Status> {
         Status { name: "snippets", url: "https://github.com/lamg/snippets", state: .Passing },
         Status { name: "stark-blood", url: "https://github.com/starkwm/stark-blood", state: .Passing },
         Status { name: "bloodsweeper", url: "https://github.com/luiscleto/bloodsweeper", state: .Passing },
-        Status { name: "gdblood", url: "https://github.com/Den1zzDev/gdblood", state: .Passing },
+        Status { name: "gdblood", url: "https://github.com/Den1zzDev/gdblood", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/85") },
         Status { name: "marrow", url: "https://github.com/MarrowMC/marrow", state: .Passing },
         Status { name: "birds-rally", url: "https://github.com/TimothyMeadows/birds-rally", state: .Passing },
         Status { name: "blood-of-duty", url: "https://github.com/nearbycoder/blood-of-duty", state: .Passing },
@@ -150,6 +150,7 @@ pub fn statuses() -> Vec<Status> {
         Status { name: "blood-metal", url: "https://github.com/0xZKnw/blood-metal", state: .Passing },
         Status { name: "blood-webgl", url: "https://github.com/yusakman/blood-webgl", state: .Passing },
         Status { name: "bloodmagic", url: "https://github.com/voidfab/bloodmagic", state: .Passing },
+        Status { name: "bnaga", url: "https://github.com/Joseluk/bgpu", state: .Passing },
         Status { name: "bloody-mrkdwn", url: "https://github.com/Mvrxel/bloody-mrkdwn", state: .Passing },
         Status { name: "muninn-vault-lint", url: "https://github.com/raythurman2386/muninn-vault-lint", state: .Passing },
         Status { name: "wikilink", url: "https://github.com/raythurman2386/blood-wikilink", state: .Passing },
@@ -173,7 +174,7 @@ pub fn statuses() -> Vec<Status> {
         Status { name: "odst", url: "https://github.com/jackbisceglia/odst", state: .Passing },
         Status { name: "openrouter-blood-sdk", url: "https://github.com/oieduardorabelo/openrouter-blood-sdk", state: .Passing },
         Status { name: "slb350/sanguine", url: "https://github.com/slb350/sanguine", state: .Passing },
-        Status { name: "type-o", url: "https://github.com/oorestisime/type-o", state: .Passing },
+        Status { name: "type-o", url: "https://github.com/oorestisime/type-o", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/86") },
         Status { name: "bleeding-earcut", url: "https://github.com/lassenordahl/bleeding-earcut", state: .Passing },
         Status { name: "blood-gltf", url: "https://github.com/yusakman/blood-gltf", state: .Passing },
         Status { name: "blood-math3d", url: "https://github.com/yusakman/blood-math3d", state: .Passing },
@@ -183,13 +184,13 @@ pub fn statuses() -> Vec<Status> {
         Status { name: "rhumb-tiler", url: "https://github.com/swork1/rhumb-tiler", state: .Passing },
         Status { name: "blood-feed", url: "https://github.com/jamesward/blood-feed", state: .Passing },
         Status { name: "blood-html", url: "https://github.com/jamesward/blood-html", state: .Passing },
-        Status { name: "artery", url: "https://github.com/DavideCarvalho/artery", state: .Passing },
+        Status { name: "artery", url: "https://github.com/DavideCarvalho/artery", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/87") },
         Status { name: "dreyri", url: "https://github.com/aoprisan/dreyri", state: .Passing },
         Status { name: "blood-shop", url: "https://github.com/mattstyles333/blood-shop", state: .Passing },
         Status { name: "bloodboard", url: "https://github.com/dennist12/bloodboard", state: .Passing },
         Status { name: "bloodmark", url: "https://github.com/farhanmansurii/bloodmark", state: .Passing },
         Status { name: "bloodyapi", url: "https://github.com/onurceri/bloodyapi", state: .Passing },
         Status { name: "hemog", url: "https://github.com/B0redDev/hemog", state: .Passing },
-        Status { name: "keel", url: "https://github.com/404khai/keel", state: .Failing, failures: 1, issue: .Some("https://github.com/rbobillot/awesome-blood/issues/53") },
+        Status { name: "keel", url: "https://github.com/404khai/keel", state: .Passing },
     ]
 }

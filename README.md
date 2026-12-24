@@ -286,6 +286,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[blood-os](https://github.com/jrcichra/blood-os)** | [@jrcichra](https://github.com/jrcichra) | 💻 Small operating system for QEMU, with a shell, a desktop and its own network stack. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/52) |
 | **[claude-clot-engine](https://github.com/TeodorVecerdi/claude-clot-engine)** | [@TeodorVecerdi](https://github.com/TeodorVecerdi) | 💻 Small 3D engine and scene editor that run in the browser without a GPU. | ✅ |
 | **[first-blood](https://github.com/southpolesteve/first-blood)** | [@southpolesteve](https://github.com/southpolesteve) | 💻 Example of Blood compiled to WebAssembly and running on Cloudflare Workers, with a live demo. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/25) |
+| **[hemocharts](https://github.com/fcaravaca/hemocharts)** | [@fcaravaca](https://github.com/fcaravaca) | 📦 Experimental zero-dependency charting library with 28 chart types, spatial hit-testing, themes, SVG output and a WebAssembly playground. | ✅ |
 | **[mandelblood](https://github.com/fbehrens/mandelblood)** | [@fbehrens](https://github.com/fbehrens) | 💻 Deep-zoom Mandelbrot explorer for the browser, with arbitrary-precision math in WebAssembly. | ✅ |
 | **[php-blood](https://github.com/artisan-build/php-blood)** | [@artisan-build](https://github.com/artisan-build) | 💻 Experiment that reproduces the PHP 8.5 value model and runs a small subset of PHP. | ✅ |
 
@@ -325,6 +326,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[blood-views](https://github.com/ericfode/blood-views)** | [@ericfode](https://github.com/ericfode) | 📦 Keeps views over changing data up to date, by updating only the rows that depend on a change. | ✅ |
 | **[bloodbank](https://github.com/consolelabs/bloodbank)** | [@consolelabs](https://github.com/consolelabs) | 💻 Finds Blood libraries on GitHub, and checks that they install and compile. | ✅ |
 | **[bloodver](https://github.com/wezter96/bloodver)** | [@wezter96](https://github.com/wezter96) | 💻 Alpha npm-style semantic versions and ranges for Node.js, with a WebAssembly core. | ✅ |
+| **[blu](https://github.com/cortesi/blu)** | [@cortesi](https://github.com/cortesi) | 📦 An embeddable Luau runtime written in Blood, with a type checker, bytecode compiler and virtual machine. | ➖ |
 | **[blud](https://github.com/2na3k/blud)** | [@2na3k](https://github.com/2na3k) | 💻 Language server for Blood, with clients for VS Code, Zed and Neovim. | ✅ |
 | **[bpip](https://github.com/tryalan-ai/bpip)** | [@tryalan-ai](https://github.com/tryalan-ai) | 💻 Reimplementation of pip that installs Python packages. | ➖ |
 | **[buildpack-blood](https://github.com/jamesward/buildpack-blood)** | [@jamesward](https://github.com/jamesward) | 💻 Heroku buildpack that compiles Blood apps and deploys only the executable. | ➖ |
@@ -358,9 +360,10 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
-| **[bgpu](https://github.com/Joseluk/bgpu/tree/HEAD/pkg/bgpu)** | [@Joseluk](https://github.com/Joseluk) | 📦 Early port of the wgpu graphics API, drawing on Windows with Vulkan and Direct3D 12. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/27) |
+| **[bgpu](https://github.com/Joseluk/bgpu/tree/HEAD/pkg/bgpu)** | [@Joseluk](https://github.com/Joseluk) | 📦 Port of the wgpu graphics API, drawing with Vulkan, Direct3D 12, Metal and OpenGL. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/27) |
 | **[blood-kernels](https://github.com/atbender/blood-kernels)** | [@atbender](https://github.com/atbender) | 📦 Writes NVIDIA GPU kernels in Blood, inspects their PTX and launches them with the CUDA driver API. | ✅ |
 | **[blood-metal](https://github.com/0xZKnw/blood-metal)** | [@0xZKnw](https://github.com/0xZKnw) | 📦 Apple Metal compute bindings for Apple Silicon, with profiling. | ➖ |
+| **[blood-webgl](https://github.com/yusakman/blood-webgl)** | [@yusakman](https://github.com/yusakman) | 📦 WebGL2 bindings for a Blood 3D scene, with a checked constant table and an in-VM record host that tests call sequences without a browser. | ➖ |
 | **[bloodmagic](https://github.com/voidfab/bloodmagic)** | [@voidfab](https://github.com/voidfab) | 💻 Visual library for Apple Silicon, with Metal compute, text, effects and interface controls. | ➖ |
 | **[bnaga](https://github.com/Joseluk/bgpu/tree/HEAD/pkg/bnaga)** | [@Joseluk](https://github.com/Joseluk) | 📦 Shader compiler ported from naga, to check and translate WGSL, SPIR-V, GLSL, HLSL and Metal. | ➖ |
 
@@ -378,6 +381,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
 | **[bleeding-earcut](https://github.com/lassenordahl/bleeding-earcut)** | [@lassenordahl](https://github.com/lassenordahl) | 📦 Cuts flat and 3D polygons into triangles, holes included. | ✅ |
+| **[blood-gltf](https://github.com/yusakman/blood-gltf)** | [@yusakman](https://github.com/yusakman) | 📦 Reads glTF 2.0 / GLB files into meshes, materials, nodes, skins and animation clips, with a vertex stream ready for a renderer. | ➖ |
 | **[blood-math3d](https://github.com/yusakman/blood-math3d)** | [@yusakman](https://github.com/yusakman) | 📦 Column-major matrices, vectors, quaternions and a spherical camera rig for 3D math, with no dependencies. | ✅ |
 | **[bloodsheds](https://github.com/raythurman2386/bloodsheds)** | [@raythurman2386](https://github.com/raythurman2386) | 📦 Computes water flow, catchments and river networks from elevation data, as a port of pysheds. | ✅ |
 | **[bloodvh](https://github.com/lassenordahl/bloodvh)** | [@lassenordahl](https://github.com/lassenordahl) | 📦 Raycasts, closest points and collision tests for triangle meshes. | ✅ |

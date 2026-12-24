@@ -968,6 +968,13 @@ pub fn topics() -> Vec<Topic> {
                     about: "Visual library for Apple Silicon, with Metal compute, text, effects and interface controls."
                     skip: .Some("Needs macOS.")
                 },
+                Project {
+                    name: "bnaga"
+                    url: "https://github.com/Joseluk/bgpu"
+                    kind: .Package
+                    about: "Shader compiler ported from naga, to check and translate WGSL, SPIR-V, GLSL, HLSL and Metal."
+                    path: .Some("pkg/bnaga")
+                },
             ]
         },
         Topic {

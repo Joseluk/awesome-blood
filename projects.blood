@@ -1164,6 +1164,12 @@ pub fn topics() -> Vec<Topic> {
                     about: "Cuts flat and 3D polygons into triangles, holes included."
                 },
                 Project {
+                    name: "blood-gltf"
+                    url: "https://github.com/yusakman/blood-gltf"
+                    kind: .Package
+                    about: "Reads glTF 2.0 / GLB files into meshes, materials, nodes, skins and animation clips, with a vertex stream ready for a renderer."
+                },
+                Project {
                     name: "blood-math3d"
                     url: "https://github.com/yusakman/blood-math3d"
                     kind: .Package

@@ -1070,6 +1070,12 @@ pub fn topics() -> Vec<Topic> {
                     about: "Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood."
                 },
                 Project {
+                    name: "blood-brotli"
+                    url: "https://github.com/arch-fan/blood-brotli"
+                    kind: .Package
+                    about: "Brotli encoder with levels 0 to 11, streams and dictionaries, also usable as a C library."
+                },
+                Project {
                     name: "blood-nfd"
                     url: "https://github.com/tedin7/blood-nfd"
                     kind: .Package

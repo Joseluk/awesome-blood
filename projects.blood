@@ -1131,7 +1131,7 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/oieduardorabelo/bloodgraph"
                     kind: .Package
                     about: "Early workflow runtime inspired by LangGraph that saves every step to survive crashes."
-                    path: .Some("pkg/blood_graph")
+                    path: .Some("pkg/bloodgraph")
                 },
                 Project {
                     name: "mcp-blood"

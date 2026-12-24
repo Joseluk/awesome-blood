@@ -86,7 +86,9 @@ jobs:
           URL: ${{ matrix.project.url }}
           DIR: ${{ matrix.project.path }}
         run: |
+          # Docker opens the ports below 1024 to everyone: the sysctl closes them, as on a usual Linux.
           docker run --detach --name review --init --cap-drop ALL --security-opt no-new-privileges \
+            --sysctl net.ipv4.ip_unprivileged_port_start=1024 \
             --memory 12g --pids-limit 4096 --env KIND --env URL --env DIR review sleep infinity
           docker exec review review download
       # record.sh counts a failure of this step and the next two against the project.

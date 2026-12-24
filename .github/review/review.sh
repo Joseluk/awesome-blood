@@ -24,13 +24,15 @@ download() {
 }
 
 # Prints the Blood version of a program: its `toolchain`, or else the one in its lock file.
+# There, the packages that come with Blood have its version.
 own_version() {
   local number='[0-9]+\.[0-9]+\.[0-9]+' found
   found=$(cat "$project/package.blood" "$project/workspace.blood" "$root/workspace.blood" "$root/package.blood" 2> /dev/null |
     sed -nE "s/^([^\/]*[ {,])?toolchain: *\"($number)\".*$/\2/p" | head -n 1) || true
   if [ -z "$found" ]; then
     found=$(cat "$project/package.lock" "$root/package.lock" 2> /dev/null |
-      sed -nE "s/^.*refs\/tags\/v($number)[^0-9.].*$/\1/p" | sort -V | tail -n 1) || true
+      awk '/LockedDep/ { blood = 0 } /url: "https:\/\/github.com\/anomalyco\/blood(\.git)?"/ { blood = 1 } blood && /ref:/' |
+      sed -nE "s/^.*refs\/tags\/v($number)\".*$/\1/p" | sort -V | tail -n 1) || true
   fi
   echo "${found:-$BLOOD_VERSION}"
 }

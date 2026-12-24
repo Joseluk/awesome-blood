@@ -80,7 +80,7 @@ while IFS=$'\t' read -r name url skip; do
         else
           log=$(jq -r --arg name "$name" '[.[] | select(.name == $name)][0].html_url' "$work/jobs.json")
           body "$name" "$url" "the step \"${result#fail: }\" of its weekly check fails" \
-            "See the [log]($log). After five failed weekly checks in a row, the project is removed from the list." > "$work/body.md"
+            "See the [log]($log). Packages are tested with Blood $BLOOD_VERSION, and programs with the \`toolchain\` of their \`package.blood\` or \`workspace.blood\`, or else the version in their \`package.lock\`. After five failed weekly checks in a row, the project is removed from the list." > "$work/body.md"
         fi
         link=$(gh issue create --repo "$repo" --title "$name: the weekly checks fail" --label project-status --body-file "$work/body.md" < /dev/null)
       fi

@@ -150,6 +150,8 @@ Made by the community, not by the Blood team. Built something in Blood? [Add it]
 📦 **Package:** add it to your project, with the command in its README.<br>
 💻 **Program:** install it and run it.
 
+Blood is very new: until it is stable, each new version can break existing code. So packages must work with its [latest version](CONTRIBUTING.md#automated-review), and programs with the version they were made for.
+
 The status is [checked every week](CONTRIBUTING.md#automated-review):
 
 ✅ **Passing:** it builds, and its tests pass.<br>

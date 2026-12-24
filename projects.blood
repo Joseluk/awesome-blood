@@ -1101,6 +1101,13 @@ pub fn topics() -> Vec<Topic> {
             emoji: "🤖"
             projects: [
                 Project {
+                    name: "argos"
+                    url: "https://github.com/ribelo/argos"
+                    kind: .Program
+                    about: "Headless virtual Wayland window manager for AI agents, with per-window capture, direct input, human handoff and recording."
+                    skip: .Some("Its live tests need foot, Chrome, D-Bus and ffmpeg.")
+                },
+                Project {
                     name: "jamesward/blood-mcp"
                     url: "https://github.com/jamesward/blood-mcp"
                     kind: .Package

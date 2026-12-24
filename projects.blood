@@ -199,6 +199,12 @@ pub fn topics() -> Vec<Topic> {
                     path: .Some("pkg/rdp")
                 },
                 Project {
+                    name: "Bloodcord"
+                    url: "https://github.com/Logan9312/Bloodcord"
+                    kind: .Package
+                    about: "Discord bot library with typed slash commands, buttons and modals, automatic rate limiting and sharding, and an optional server cache."
+                },
+                Project {
                     name: "discord.blood"
                     url: "https://github.com/infinitytmbots/discord.blood"
                     kind: .Package

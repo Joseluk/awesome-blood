@@ -978,7 +978,6 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/Joseluk/bgpu"
                     kind: .Package
                     about: "Port of the wgpu graphics API, drawing with Vulkan, Direct3D 12, Metal and OpenGL."
-                    path: .Some("pkg/bgpu")
                     skip: .Some("Needs std.Unsafe, which Blood does not give to fetched packages.")
                 },
                 Project {

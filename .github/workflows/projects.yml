@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  BLOOD_VERSION: 0.0.20 # Keep in step with `toolchain` in package.blood.
+  BLOOD_VERSION: 0.0.22 # Keep in step with `toolchain` in package.blood.
   BLOOD_CPU: generic # Works around https://github.com/anomalyco/blood/issues/82.
 
 jobs:

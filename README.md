@@ -150,9 +150,13 @@ Made by the community, not by the Blood team. Built something in Blood? [Add it]
 📦 **Package:** add it to your project, with the command in its README.<br>
 💻 **Program:** install it and run it.
 
-Blood is very new: until it is stable, each new version can break existing code. So packages must work with its [latest version](CONTRIBUTING.md#automated-review), and programs with the version they were made for.
+**This list is made for you, who want to play with Blood projects: what you find here should work.** That is why our [automated checks](CONTRIBUTING.md#automated-review) are quite opinionated:
 
-The status is [checked every week](CONTRIBUTING.md#automated-review):
+**Working:** every project we can test must build and pass its tests before it is added, and is tested again every week. One that keeps failing is removed.<br>
+**Up to date:** Blood is very new, and until it is stable, each new version can break existing code. So packages must work with its latest version, and programs with the version they were made for.<br>
+**Safety:** we test projects in an isolated container, but we do not audit their code. Have a look at a project before you run it.
+
+The status shows the latest result:
 
 ✅ **Passing:** it builds, and its tests pass.<br>
 ⚠️ **Failing:** its issue has the details, and the number of failures in a row. It is removed after five.<br>

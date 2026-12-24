@@ -199,6 +199,12 @@ pub fn topics() -> Vec<Topic> {
                     path: .Some("pkg/rdp")
                 },
                 Project {
+                    name: "Bloodcord"
+                    url: "https://github.com/Logan9312/Bloodcord"
+                    kind: .Package
+                    about: "Discord bot library with typed slash commands, buttons and modals, automatic rate limiting and sharding, and an optional server cache."
+                },
+                Project {
                     name: "discord.blood"
                     url: "https://github.com/infinitytmbots/discord.blood"
                     kind: .Package
@@ -949,6 +955,12 @@ pub fn topics() -> Vec<Topic> {
                     about: "Game engine for large 3D scenes, on Metal and Vulkan."
                     skip: .Some("Needs Vulkan.")
                 },
+                Project {
+                    name: "santa-vs-everybody"
+                    url: "https://github.com/nathanqueme/santa-vs-everybody"
+                    kind: .Program
+                    about: "3D boxing game where Santa fights elves, a reindeer and two kids, playable in the browser."
+                },
             ]
         },
         Topic {
@@ -1232,6 +1244,13 @@ pub fn topics() -> Vec<Topic> {
                     kind: .Package
                     about: "Web framework with an ORM, sessions, permissions, payments, workflows and a CMS."
                     path: .Some("packages/artery-app")
+                },
+                Project {
+                    name: "dreyri"
+                    url: "https://github.com/aoprisan/dreyri"
+                    kind: .Package
+                    about: "Experimental framework for live web apps in the style of Elm, run on the server and kept in sync in every open tab."
+                    path: .Some("dreyri")
                 },
                 Project {
                     name: "blood-shop"

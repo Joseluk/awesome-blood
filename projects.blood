@@ -359,6 +359,12 @@ pub fn topics() -> Vec<Topic> {
             emoji: "📟"
             projects: [
                 Project {
+                    name: "undermind"
+                    url: "https://github.com/eznix86/undermind"
+                    kind: .Program
+                    about: "Process manager that runs a Procfile and cron jobs, and reaps zombies as PID 1 in containers."
+                },
+                Project {
                     name: "bless"
                     url: "https://github.com/hyein-cbio/bless"
                     kind: .Program

@@ -214,6 +214,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[blood-passkey](https://github.com/ericfode/blood-passkey)** | [@ericfode](https://github.com/ericfode) | 📦 Checks passkey registrations and sign-ins (WebAuthn level 3). | ✅ |
 | **[blood-snmp](https://github.com/wmclendon/blood-snmp)** | [@wmclendon](https://github.com/wmclendon) | 📦 Read-only SNMP v2c and v3 client library with a small command-line tool, with unaudited cryptography. | ✅ |
 | **[blood-spacemolt](https://github.com/ericfode/blood-spacemolt)** | [@ericfode](https://github.com/ericfode) | 📦 Typed messages for the WebSocket API of the game SpaceMolt, with a fake game to test against. | ✅ |
+| **[Bloodcord](https://github.com/Logan9312/Bloodcord)** | [@Logan9312](https://github.com/Logan9312) | 📦 Discord bot library with typed slash commands, buttons and modals, automatic rate limiting and sharding, and an optional server cache. | ✅ |
 | **[bloodrdp](https://github.com/orkuhh/bloodrdp)** | [@orkuhh](https://github.com/orkuhh) | 📦 Early Remote Desktop Protocol client library, with unaudited cryptography. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/23) |
 | **[discord.blood](https://github.com/infinitytmbots/discord.blood)** | [@infinitytmbots](https://github.com/infinitytmbots) | 📦 Discord bot library with typed gateway events, slash commands, automatic sharding and optional Redis support. | ✅ |
 | **[hemogram](https://github.com/AmanoTeam/hemogram)** | [@AmanoTeam](https://github.com/AmanoTeam) | 📦 Experimental Telegram client library (MTProto 2.0), with unaudited cryptography. | ✅ |
@@ -354,16 +355,17 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[marrow](https://github.com/MarrowMC/marrow)** | [@MarrowMC](https://github.com/MarrowMC) | 💻 Minecraft mod loader that attaches to the unmodified game and runs sandboxed mods. | ➖ |
 | **[only-blood](https://github.com/nearbycoder/only-blood)** | [@nearbycoder](https://github.com/nearbycoder) | 💻 Climbing game in a generated body that fills with blood, for the browser. | ✅ |
 | **[playdate-blood](https://github.com/kubukoz/playdate-blood)** | [@kubukoz](https://github.com/kubukoz) | 📦 Library and build script to write games for the Playdate console. | ➖ |
+| **[santa-vs-everybody](https://github.com/nathanqueme/santa-vs-everybody)** | [@nathanqueme](https://github.com/nathanqueme) | 💻 3D boxing game where Santa fights elves, a reindeer and two kids, playable in the browser. | ✅ |
 | **[vein](https://github.com/michaelignat/vein)** | [@michaelignat](https://github.com/michaelignat) | 💻 Game engine for large 3D scenes, on Metal and Vulkan. | ➖ |
 
 ### ⚡ GPU
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
-| **[bgpu](https://github.com/Joseluk/bgpu/tree/HEAD/pkg/bgpu)** | [@Joseluk](https://github.com/Joseluk) | 📦 Port of the wgpu graphics API, drawing with Vulkan, Direct3D 12, Metal and OpenGL. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/27) |
+| **[bgpu](https://github.com/Joseluk/bgpu/tree/HEAD/pkg/bgpu)** | [@Joseluk](https://github.com/Joseluk) | 📦 Port of the wgpu graphics API, drawing with Vulkan, Direct3D 12, Metal and OpenGL. | ➖ |
 | **[blood-kernels](https://github.com/atbender/blood-kernels)** | [@atbender](https://github.com/atbender) | 📦 Writes NVIDIA GPU kernels in Blood, inspects their PTX and launches them with the CUDA driver API. | ✅ |
 | **[blood-metal](https://github.com/0xZKnw/blood-metal)** | [@0xZKnw](https://github.com/0xZKnw) | 📦 Apple Metal compute bindings for Apple Silicon, with profiling. | ➖ |
-| **[blood-webgl](https://github.com/yusakman/blood-webgl)** | [@yusakman](https://github.com/yusakman) | 📦 WebGL2 bindings for a Blood 3D scene, with a checked constant table and an in-VM record host that tests call sequences without a browser. | ➖ |
+| **[blood-webgl](https://github.com/yusakman/blood-webgl)** | [@yusakman](https://github.com/yusakman) | 📦 WebGL2 bindings for a Blood 3D scene, with a checked constant table and an in-VM record host that tests call sequences without a browser. | ✅ |
 | **[bloodmagic](https://github.com/voidfab/bloodmagic)** | [@voidfab](https://github.com/voidfab) | 💻 Visual library for Apple Silicon, with Metal compute, text, effects and interface controls. | ➖ |
 | **[bnaga](https://github.com/Joseluk/bgpu/tree/HEAD/pkg/bnaga)** | [@Joseluk](https://github.com/Joseluk) | 📦 Shader compiler ported from naga, to check and translate WGSL, SPIR-V, GLSL, HLSL and Metal. | ➖ |
 
@@ -381,7 +383,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
 | **[bleeding-earcut](https://github.com/lassenordahl/bleeding-earcut)** | [@lassenordahl](https://github.com/lassenordahl) | 📦 Cuts flat and 3D polygons into triangles, holes included. | ✅ |
-| **[blood-gltf](https://github.com/yusakman/blood-gltf)** | [@yusakman](https://github.com/yusakman) | 📦 Reads glTF 2.0 / GLB files into meshes, materials, nodes, skins and animation clips, with a vertex stream ready for a renderer. | ➖ |
+| **[blood-gltf](https://github.com/yusakman/blood-gltf)** | [@yusakman](https://github.com/yusakman) | 📦 Reads glTF 2.0 / GLB files into meshes, materials, nodes, skins and animation clips, with a vertex stream ready for a renderer. | ✅ |
 | **[blood-math3d](https://github.com/yusakman/blood-math3d)** | [@yusakman](https://github.com/yusakman) | 📦 Column-major matrices, vectors, quaternions and a spherical camera rig for 3D math, with no dependencies. | ✅ |
 | **[bloodsheds](https://github.com/raythurman2386/bloodsheds)** | [@raythurman2386](https://github.com/raythurman2386) | 📦 Computes water flow, catchments and river networks from elevation data, as a port of pysheds. | ✅ |
 | **[bloodvh](https://github.com/lassenordahl/bloodvh)** | [@lassenordahl](https://github.com/lassenordahl) | 📦 Raycasts, closest points and collision tests for triangle meshes. | ✅ |
@@ -411,6 +413,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[bloodboard](https://github.com/dennist12/bloodboard)** | [@dennist12](https://github.com/dennist12) | 💻 Small kanban board with server-rendered pages and SQLite. | ✅ |
 | **[bloodmark](https://github.com/farhanmansurii/bloodmark)** | [@farhanmansurii](https://github.com/farhanmansurii) | 💻 Page editor SDK that draws JSON documents to PDF and to an HTML canvas. | ✅ |
 | **[bloodyapi](https://github.com/onurceri/bloodyapi)** | [@onurceri](https://github.com/onurceri) | 📦 Early API framework where the signature of a function defines its route and its checks. | ✅ |
+| **[dreyri](https://github.com/aoprisan/dreyri)** | [@aoprisan](https://github.com/aoprisan) | 📦 Experimental framework for live web apps in the style of Elm, run on the server and kept in sync in every open tab. | ✅ |
 | **[hemog](https://github.com/B0redDev/hemog)** | [@B0redDev](https://github.com/B0redDev) | 💻 Draws social cards from a title and photos, for sites in PHP, Python or JavaScript. | ✅ |
 | **[keel](https://github.com/404khai/keel)** | [@404khai](https://github.com/404khai) | 💻 Platform for back-office web apps that compile to one program, with SQLite and PDF included. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/53) |
 

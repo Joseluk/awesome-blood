@@ -105,7 +105,7 @@ Blood has no coverage tool yet, so test coverage is not measured.
 
 1. Fork the repository and create a branch.
 2. Add one resource per pull request.
-3. Run `blood run` from the root of the repository to check the list. It needs [Blood](https://github.com/anomalyco/blood#readme) 0.0.20. If you cannot install it, say so in the pull request: a maintainer will update `README.md` for you.
+3. Run `blood run` from the root of the repository to check the list. It needs [Blood](https://github.com/anomalyco/blood#readme) 0.0.22. If you cannot install it, say so in the pull request: a maintainer will update `README.md` for you.
 4. Open the pull request with a title such as `Add bfoo`, and say why it belongs here.
 
 To report a dead or outdated link, open an issue.

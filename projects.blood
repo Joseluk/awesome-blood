@@ -584,6 +584,13 @@ pub fn topics() -> Vec<Topic> {
                     kind: .Program
                     about: "Small 3D engine and scene editor that run in the browser without a GPU."
                 },
+                Project {
+                    name: "hemocharts"
+                    url: "https://github.com/fcaravaca/hemocharts"
+                    kind: .Package
+                    about: "Experimental zero-dependency charting library with 28 chart types, spatial hit-testing, themes, SVG output and a WebAssembly playground."
+                    path: .Some("packages/core")
+                },
             ]
         },
         Topic {

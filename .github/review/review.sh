@@ -2,12 +2,17 @@
 # Reviews one community project, inside the container of the Projects workflow.
 # Only `download` and `fetch` have network access: they run nothing from the project.
 #
+# A package is tested with BLOOD_VERSION, because people add it to new projects. A program
+# is tested with its own version, which `fetch` installs.
+#
 # KIND, URL and DIR (the folder of the package) come from projects.blood.
 set -euo pipefail
 
 root="$HOME/project"
 project="$root/${DIR:-.}"
 app="$HOME/reviewapp"
+version=$(cat "$HOME/version" 2> /dev/null || echo "$BLOOD_VERSION")
+PATH="$HOME/.blood/toolchains/v$version:$PATH"
 
 fail() {
   echo "error: $*" >&2
@@ -18,11 +23,37 @@ download() {
   git clone --quiet --depth 1 --recurse-submodules --shallow-submodules -- "$URL" "$root"
 }
 
+# Prints the Blood version of a program: its `toolchain`, or else the one in its lock file.
+# There, the packages that come with Blood have its version.
+own_version() {
+  local number='[0-9]+\.[0-9]+\.[0-9]+' found
+  found=$(cat "$project/package.blood" "$project/workspace.blood" "$root/workspace.blood" "$root/package.blood" 2> /dev/null |
+    sed -nE "s/^([^\/]*[ {,])?toolchain: *\"($number)\".*$/\2/p" | head -n 1) || true
+  if [ -z "$found" ]; then
+    found=$(cat "$project/package.lock" "$root/package.lock" 2> /dev/null |
+      awk '/LockedDep/ { blood = 0 } /url: "https:\/\/github.com\/anomalyco\/blood(\.git)?"/ { blood = 1 } blood && /ref:/' |
+      sed -nE "s/^.*refs\/tags\/v($number)\".*$/\1/p" | sort -V | tail -n 1) || true
+  fi
+  echo "${found:-$BLOOD_VERSION}"
+}
+
+use_own_version() {
+  version=$(own_version)
+  if [ "$version" != "$BLOOD_VERSION" ]; then
+    blood toolchain install "$version" || { sleep 10 && blood toolchain install "$version"; } ||
+      fail "Blood $version, which the project asks for, cannot be installed"
+    PATH="$HOME/.blood/toolchains/v$version:$PATH"
+  fi
+  echo "$version" > "$HOME/version"
+}
+
 fetch() {
   [ -n "$(find "$root" -maxdepth 1 -iname 'readme*')" ] || fail "the repository has no README"
   cd "$project"
   [ -f package.blood ] || [ -f workspace.blood ] ||
     fail "no package.blood or workspace.blood in '${DIR:-/}': set 'path' in projects.blood"
+  if [ "$KIND" = program ]; then use_own_version; fi
+  echo "Testing with $(blood --version)"
   # Projects without dependencies often have no lock file.
   blood pkg fetch || blood pkg lock || { sleep 10 && blood pkg lock; }
   if [ "$KIND" = package ]; then new_app; fi

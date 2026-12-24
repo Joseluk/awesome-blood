@@ -77,12 +77,19 @@ Then run `blood run -- write` to update `README.md`, and commit both files.
 
 #### Automated review
 
-The `Projects` workflow reviews every community project that a pull request adds or changes, and all of them each Monday. In a Linux container, with the Blood version above:
+People come to this list to play with Blood projects, so what they find must work. That is why these checks are quite opinionated. They are not a security audit.
+
+The `Projects` workflow reviews every community project that a pull request adds or changes, and all of them each Monday. In a Linux container:
 
 - The repository has a README and a `package.blood` or `workspace.blood`.
 - `blood check` passes. `blood test` finds at least one test, and all of them pass without network access.
 - A package also compiles as a dependency of a new, empty app.
 - Each package in `examples/` runs without an error. This one is only a warning, as many examples need a server, a GPU or arguments.
+
+Until Blood is stable, each new version can break existing code. So the Blood version depends on the kind of project:
+
+- **A package** must work with the latest version that this list uses, now 0.0.22, because people add it to new projects.
+- **A program** is tested with its own version: the `toolchain` of its `package.blood` or `workspace.blood`, or else the version in its `package.lock`. Without either, it is tested like a package.
 
 A new project must pass before it is merged. Its status appears a few minutes after the merge, once the workflow has tested it again on `main`. Then the weekly run updates the "Status" column:
 
@@ -93,7 +100,7 @@ A new project must pass before it is merged. Its status appears a few minutes af
 | 🗄️ | Its repository is archived. | A maintainer removes the project. |
 | ➖ | It is not tested: its `skip` says why. Or its first results are not recorded yet. | |
 
-A success resets the count and closes the issue. A new Blood version also resets the counts. A failed download is not counted. A removed project can come back with a new pull request.
+A success resets the count and closes the issue. A new Blood version in this list also resets the counts. A failed download is not counted. A removed project can come back with a new pull request.
 
 Maintainers: the weekly run merges the new statuses itself. To remove a project, it posts a link in the issue of the project, which opens the pull request. A run started by a merge or by hand updates the statuses, but does not add to the count.
 

@@ -955,6 +955,12 @@ pub fn topics() -> Vec<Topic> {
                     about: "Game engine for large 3D scenes, on Metal and Vulkan."
                     skip: .Some("Needs Vulkan.")
                 },
+                Project {
+                    name: "santa-vs-everybody"
+                    url: "https://github.com/nathanqueme/santa-vs-everybody"
+                    kind: .Program
+                    about: "3D boxing game where Santa fights elves, a reindeer and two kids, playable in the browser."
+                },
             ]
         },
         Topic {

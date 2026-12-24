@@ -1206,6 +1206,13 @@ pub fn topics() -> Vec<Topic> {
                     path: .Some("packages/artery-app")
                 },
                 Project {
+                    name: "dreyri"
+                    url: "https://github.com/aoprisan/dreyri"
+                    kind: .Package
+                    about: "Experimental framework for live web apps in the style of Elm, run on the server and kept in sync in every open tab."
+                    path: .Some("dreyri")
+                },
+                Project {
                     name: "blood-shop"
                     url: "https://github.com/mattstyles333/blood-shop"
                     kind: .Program

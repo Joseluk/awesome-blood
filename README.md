@@ -268,6 +268,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[smrdotgg/bdiff](https://github.com/smrdotgg/bdiff)** | [@smrdotgg](https://github.com/smrdotgg) | 💻 Rewrite of GNU diff with the same options and output formats. | ✅ |
 | **[smrdotgg/bsed](https://github.com/smrdotgg/bsed)** | [@smrdotgg](https://github.com/smrdotgg) | 💻 Rewrite of GNU sed 4.9 with the same options and output. | ✅ |
 | **[ttb59](https://github.com/nathabonfim59/ttb59)** | [@nathabonfim59](https://github.com/nathabonfim59) | 💻 Early terminal workbench whose shells keep running when its window closes. | ✅ |
+| **[undermind](https://github.com/eznix86/undermind)** | [@eznix86](https://github.com/eznix86) | 💻 Process manager that runs a Procfile and cron jobs, and reaps zombies as PID 1 in containers. | ✅ |
 
 ### 💾 Databases
 

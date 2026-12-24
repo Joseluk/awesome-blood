@@ -584,6 +584,13 @@ pub fn topics() -> Vec<Topic> {
                     kind: .Program
                     about: "Small 3D engine and scene editor that run in the browser without a GPU."
                 },
+                Project {
+                    name: "hemocharts"
+                    url: "https://github.com/fcaravaca/hemocharts"
+                    kind: .Package
+                    about: "Experimental zero-dependency charting library with 28 chart types, spatial hit-testing, themes, SVG output and a WebAssembly playground."
+                    path: .Some("packages/core")
+                },
             ]
         },
         Topic {
@@ -796,6 +803,14 @@ pub fn topics() -> Vec<Topic> {
                     path: .Some("core")
                 },
                 Project {
+                    name: "blu"
+                    url: "https://github.com/cortesi/blu"
+                    path: .Some("blu/host")
+                    kind: .Package
+                    about: "An embeddable Luau runtime written in Blood, with a type checker, bytecode compiler and virtual machine."
+                    skip: .Some("Run ./check.sh at the repository root to generate fixtures and run the workspace tests.")
+                },
+                Project {
                     name: "blud"
                     url: "https://github.com/2na3k/blud"
                     kind: .Program
@@ -950,8 +965,9 @@ pub fn topics() -> Vec<Topic> {
                     name: "bgpu"
                     url: "https://github.com/Joseluk/bgpu"
                     kind: .Package
-                    about: "Early port of the wgpu graphics API, drawing on Windows with Vulkan and Direct3D 12."
+                    about: "Port of the wgpu graphics API, drawing with Vulkan, Direct3D 12, Metal and OpenGL."
                     path: .Some("pkg/bgpu")
+                    skip: .Some("Needs std.Unsafe, which Blood does not give to fetched packages.")
                 },
                 Project {
                     name: "blood-kernels"
@@ -966,6 +982,12 @@ pub fn topics() -> Vec<Topic> {
                     kind: .Package
                     about: "Apple Metal compute bindings for Apple Silicon, with profiling."
                     skip: .Some("Needs macOS.")
+                },
+                Project {
+                    name: "blood-webgl"
+                    url: "https://github.com/yusakman/blood-webgl"
+                    kind: .Package
+                    about: "WebGL2 bindings for a Blood 3D scene, with a checked constant table and an in-VM record host that tests call sequences without a browser."
                 },
                 Project {
                     name: "bloodmagic"
@@ -1155,6 +1177,12 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/lassenordahl/bleeding-earcut"
                     kind: .Package
                     about: "Cuts flat and 3D polygons into triangles, holes included."
+                },
+                Project {
+                    name: "blood-gltf"
+                    url: "https://github.com/yusakman/blood-gltf"
+                    kind: .Package
+                    about: "Reads glTF 2.0 / GLB files into meshes, materials, nodes, skins and animation clips, with a vertex stream ready for a renderer."
                 },
                 Project {
                     name: "blood-math3d"

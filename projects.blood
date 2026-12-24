@@ -1298,6 +1298,12 @@ pub fn topics() -> Vec<Topic> {
                     path: .Some("engine")
                 },
                 Project {
+                    name: "html-sanitizer.blood"
+                    url: "https://github.com/distortriver/html-sanitizer.blood"
+                    kind: .Package
+                    about: "Cleans untrusted HTML against an allowlist to prevent XSS."
+                },
+                Project {
                     name: "keel"
                     url: "https://github.com/404khai/keel"
                     kind: .Program

@@ -214,7 +214,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[blood-passkey](https://github.com/ericfode/blood-passkey)** | [@ericfode](https://github.com/ericfode) | 📦 Checks passkey registrations and sign-ins (WebAuthn level 3). | ✅ |
 | **[blood-snmp](https://github.com/wmclendon/blood-snmp)** | [@wmclendon](https://github.com/wmclendon) | 📦 Read-only SNMP v2c and v3 client library with a small command-line tool, with unaudited cryptography. | ✅ |
 | **[blood-spacemolt](https://github.com/ericfode/blood-spacemolt)** | [@ericfode](https://github.com/ericfode) | 📦 Typed messages for the WebSocket API of the game SpaceMolt, with a fake game to test against. | ✅ |
-| **[Bloodcord](https://github.com/Logan9312/Bloodcord)** | [@Logan9312](https://github.com/Logan9312) | 📦 Discord bot library with typed slash commands, buttons and modals, automatic rate limiting and sharding, and an optional server cache. | ➖ |
+| **[Bloodcord](https://github.com/Logan9312/Bloodcord)** | [@Logan9312](https://github.com/Logan9312) | 📦 Discord bot library with typed slash commands, buttons and modals, automatic rate limiting and sharding, and an optional server cache. | ✅ |
 | **[bloodrdp](https://github.com/orkuhh/bloodrdp)** | [@orkuhh](https://github.com/orkuhh) | 📦 Early Remote Desktop Protocol client library, with unaudited cryptography. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/23) |
 | **[discord.blood](https://github.com/infinitytmbots/discord.blood)** | [@infinitytmbots](https://github.com/infinitytmbots) | 📦 Discord bot library with typed gateway events, slash commands, automatic sharding and optional Redis support. | ✅ |
 | **[hemogram](https://github.com/AmanoTeam/hemogram)** | [@AmanoTeam](https://github.com/AmanoTeam) | 📦 Experimental Telegram client library (MTProto 2.0), with unaudited cryptography. | ✅ |
@@ -268,6 +268,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[smrdotgg/bdiff](https://github.com/smrdotgg/bdiff)** | [@smrdotgg](https://github.com/smrdotgg) | 💻 Rewrite of GNU diff with the same options and output formats. | ✅ |
 | **[smrdotgg/bsed](https://github.com/smrdotgg/bsed)** | [@smrdotgg](https://github.com/smrdotgg) | 💻 Rewrite of GNU sed 4.9 with the same options and output. | ✅ |
 | **[ttb59](https://github.com/nathabonfim59/ttb59)** | [@nathabonfim59](https://github.com/nathabonfim59) | 💻 Early terminal workbench whose shells keep running when its window closes. | ✅ |
+| **[undermind](https://github.com/eznix86/undermind)** | [@eznix86](https://github.com/eznix86) | 💻 Process manager that runs a Procfile and cron jobs, and reaps zombies as PID 1 in containers. | ✅ |
 
 ### 💾 Databases
 
@@ -355,7 +356,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[marrow](https://github.com/MarrowMC/marrow)** | [@MarrowMC](https://github.com/MarrowMC) | 💻 Minecraft mod loader that attaches to the unmodified game and runs sandboxed mods. | ➖ |
 | **[only-blood](https://github.com/nearbycoder/only-blood)** | [@nearbycoder](https://github.com/nearbycoder) | 💻 Climbing game in a generated body that fills with blood, for the browser. | ✅ |
 | **[playdate-blood](https://github.com/kubukoz/playdate-blood)** | [@kubukoz](https://github.com/kubukoz) | 📦 Library and build script to write games for the Playdate console. | ➖ |
-| **[santa-vs-everybody](https://github.com/nathanqueme/santa-vs-everybody)** | [@nathanqueme](https://github.com/nathanqueme) | 💻 3D boxing game where Santa fights elves, a reindeer and two kids, playable in the browser. | ➖ |
+| **[santa-vs-everybody](https://github.com/nathanqueme/santa-vs-everybody)** | [@nathanqueme](https://github.com/nathanqueme) | 💻 3D boxing game where Santa fights elves, a reindeer and two kids, playable in the browser. | ✅ |
 | **[vein](https://github.com/michaelignat/vein)** | [@michaelignat](https://github.com/michaelignat) | 💻 Game engine for large 3D scenes, on Metal and Vulkan. | ➖ |
 
 ### ⚡ GPU
@@ -412,7 +413,7 @@ The status is [checked every week](CONTRIBUTING.md#automated-review):
 | **[bloodboard](https://github.com/dennist12/bloodboard)** | [@dennist12](https://github.com/dennist12) | 💻 Small kanban board with server-rendered pages and SQLite. | ✅ |
 | **[bloodmark](https://github.com/farhanmansurii/bloodmark)** | [@farhanmansurii](https://github.com/farhanmansurii) | 💻 Page editor SDK that draws JSON documents to PDF and to an HTML canvas. | ✅ |
 | **[bloodyapi](https://github.com/onurceri/bloodyapi)** | [@onurceri](https://github.com/onurceri) | 📦 Early API framework where the signature of a function defines its route and its checks. | ✅ |
-| **[dreyri](https://github.com/aoprisan/dreyri)** | [@aoprisan](https://github.com/aoprisan) | 📦 Experimental framework for live web apps in the style of Elm, run on the server and kept in sync in every open tab. | ➖ |
+| **[dreyri](https://github.com/aoprisan/dreyri)** | [@aoprisan](https://github.com/aoprisan) | 📦 Experimental framework for live web apps in the style of Elm, run on the server and kept in sync in every open tab. | ✅ |
 | **[hemog](https://github.com/B0redDev/hemog)** | [@B0redDev](https://github.com/B0redDev) | 💻 Draws social cards from a title and photos, for sites in PHP, Python or JavaScript. | ✅ |
 | **[keel](https://github.com/404khai/keel)** | [@404khai](https://github.com/404khai) | 💻 Platform for back-office web apps that compile to one program, with SQLite and PDF included. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/53) |
 

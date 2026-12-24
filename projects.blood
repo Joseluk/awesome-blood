@@ -365,6 +365,12 @@ pub fn topics() -> Vec<Topic> {
             emoji: "📟"
             projects: [
                 Project {
+                    name: "undermind"
+                    url: "https://github.com/eznix86/undermind"
+                    kind: .Program
+                    about: "Process manager that runs a Procfile and cron jobs, and reaps zombies as PID 1 in containers."
+                },
+                Project {
                     name: "bless"
                     url: "https://github.com/hyein-cbio/bless"
                     kind: .Program
@@ -1131,7 +1137,7 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/oieduardorabelo/bloodgraph"
                     kind: .Package
                     about: "Early workflow runtime inspired by LangGraph that saves every step to survive crashes."
-                    path: .Some("pkg/blood_graph")
+                    path: .Some("pkg/bloodgraph")
                 },
                 Project {
                     name: "mcp-blood"

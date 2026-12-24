@@ -1057,6 +1057,12 @@ pub fn topics() -> Vec<Topic> {
                     about: "Formats and parses human-readable numbers, sizes and durations, and displays relative times."
                 },
                 Project {
+                    name: "libphonenumber.blood"
+                    url: "https://github.com/distortriver/libphonenumber.blood"
+                    kind: .Package
+                    about: "Port of Google's libphonenumber that parses, validates and formats phone numbers of every country."
+                },
+                Project {
                     name: "uap-blood"
                     url: "https://github.com/Siemko/uap-blood"
                     kind: .Package

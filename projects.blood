@@ -635,13 +635,6 @@ pub fn topics() -> Vec<Topic> {
                     about: "Mutes every microphone of a Mac when you squeeze the stem of your AirPods."
                 },
                 Project {
-                    name: "senn-waybar"
-                    url: "https://github.com/binoverfl0w/senn-waybar"
-                    kind: .Program
-                    about: "Unofficial Waybar module for Sennheiser MOMENTUM 5 headphones, with battery level and a control popup."
-                    skip: .Some("Its tests need sennctl.")
-                },
-                Project {
                     name: "vixen"
                     url: "https://github.com/adonm/vixen"
                     kind: .Program

@@ -1021,6 +1021,12 @@ pub fn topics() -> Vec<Topic> {
             emoji: "📝"
             projects: [
                 Project {
+                    name: "blood-lychee"
+                    url: "https://github.com/yuseferi/blood-lychee"
+                    kind: .Program
+                    about: "Finds broken links between files and headings in Markdown, without using the network."
+                },
+                Project {
                     name: "bloody-mrkdwn"
                     url: "https://github.com/Mvrxel/bloody-mrkdwn"
                     kind: .Program

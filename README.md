@@ -308,6 +308,7 @@ The status shows the latest result:
 | **[bloodfin](https://github.com/yannkb/bloodfin)** | [@yannkb](https://github.com/yannkb) | 💻 Unofficial macOS client for Jellyfin media servers. | ➖ |
 | **[bloodliner](https://github.com/saiashirwad/bloodliner)** | [@saiashirwad](https://github.com/saiashirwad) | 💻 Outliner for Mac that keeps notes as Markdown files. | ➖ |
 | **[BloodyRAR](https://github.com/t12lve/BloodyRAR)** | [@t12lve](https://github.com/t12lve) | 💻 Archive manager for Windows that opens and extracts ZIP, RAR, 7Z and TAR files. | ✅ |
+| **[bwl](https://github.com/ribelo/bwl)** | [@ribelo](https://github.com/ribelo) | 📦 Wayland wire protocol, XML code generator, compositor core and client library in Blood without libwayland. | ➖ |
 | **[cartan](https://github.com/adokce/cartan)** | [@adokce](https://github.com/adokce) | 💻 Shows how a driver of your size fits in a car, in 3D in the browser. | ✅ |
 | **[CatsCompagnon](https://github.com/zHaytam/CatsCompagnon)** | [@zHaytam](https://github.com/zHaytam) | 💻 Two pixel-art cats that live on the Windows 11 taskbar. | ✅ |
 | **[Chum](https://github.com/xxxoooxoxo/Chum)** | [@xxxoooxoxo](https://github.com/xxxoooxoxo) | 💻 Small Markdown notes window that floats over other macOS apps. | ➖ |

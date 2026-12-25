@@ -736,6 +736,12 @@ pub fn topics() -> Vec<Topic> {
             emoji: "🔧"
             projects: [
                 Project {
+                    name: "blood-repocheck"
+                    url: "https://github.com/yuseferi/blood-repocheck"
+                    kind: .Program
+                    about: "Checks workflows, Dockerfiles and Markdown links of a repository in one run."
+                },
+                Project {
                     name: "blood-testcontainers"
                     url: "https://github.com/jamesward/blood-testcontainers"
                     kind: .Package

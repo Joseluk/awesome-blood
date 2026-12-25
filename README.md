@@ -401,6 +401,7 @@ The status shows the latest result:
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
+| **[blood-brotli](https://github.com/arch-fan/blood-brotli)** | [@arch-fan](https://github.com/arch-fan) | 📦 Brotli encoder with levels 0 to 11, streams and dictionaries, also usable as a C library. | ➖ |
 | **[blood-nfd](https://github.com/tedin7/blood-nfd)** | [@tedin7](https://github.com/tedin7) | 📦 Normalizes Unicode text to NFD, and folds it for searches that ignore case and accents. | ✅ |
 | **[blutwurst](https://github.com/fnumatic/blutwurst)** | [@fnumatic](https://github.com/fnumatic) | 📦 Parses and writes KDL v2 documents. | ✅ |
 | **[humanize](https://github.com/infinitytmbots/humanize.blood)** | [@infinitytmbots](https://github.com/infinitytmbots) | 📦 Formats and parses human-readable numbers, sizes and durations, and displays relative times. | ✅ |

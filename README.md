@@ -321,7 +321,6 @@ The status shows the latest result:
 | **[pdfeditor-macos](https://github.com/danxvv/pdfeditor-macos)** | [@danxvv](https://github.com/danxvv) | 💻 Edits, adds, moves and deletes the text of PDF files on a Mac. | ➖ |
 | **[pipedown](https://github.com/saeedvaziry/pipedown)** | [@saeedvaziry](https://github.com/saeedvaziry) | 💻 Mutes every microphone of a Mac when you squeeze the stem of your AirPods. | ✅ |
 | **[Platelet](https://github.com/markshenouda/Platelet)** | [@markshenouda](https://github.com/markshenouda) | 💻 Controls a Mac by voice, with local speech recognition and planning. | ➖ |
-| **[senn-waybar](https://github.com/binoverfl0w/senn-waybar)** | [@binoverfl0w](https://github.com/binoverfl0w) | 💻 Unofficial Waybar module for Sennheiser MOMENTUM 5 headphones, with battery level and a control popup. | ➖ |
 | **[transfuse](https://github.com/atlesque/transfuse)** | [@atlesque](https://github.com/atlesque) | 💻 Converts images, data and other files locally, in the browser, as an app or on the command line. | ✅ |
 | **[vamprland](https://github.com/lutvzn/vamprland)** | [@lutvzn](https://github.com/lutvzn) | 💻 Wayland compositor that places windows in columns on a scrolling strip. | ✅ |
 | **[vixen](https://github.com/adonm/vixen)** | [@adonm](https://github.com/adonm) | 💻 Minimal web browser with its own HTML, CSS and JavaScript engines. | ✅ |

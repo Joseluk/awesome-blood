@@ -24,7 +24,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  BLOOD_VERSION: 0.0.22 # Keep in step with `toolchain` in package.blood.
   BLOOD_CPU: generic # Works around https://github.com/anomalyco/blood/issues/82.
 
 jobs:
@@ -33,11 +32,18 @@ jobs:
     timeout-minutes: 10
     outputs:
       projects: ${{ steps.list.outputs.projects }}
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 2
           persist-credentials: false
+      - name: Read the Blood version
+        id: version
+        run: |
+          version=$(.github/blood-version.sh)
+          echo "BLOOD_VERSION=$version" >> "$GITHUB_ENV"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Install Blood
         run: |
           curl -fsSLo "$RUNNER_TEMP/install.sh" "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD_VERSION/tools/install/install.sh"
@@ -70,6 +76,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     continue-on-error: ${{ matrix.project.listed }}
+    env:
+      BLOOD_VERSION: ${{ needs.list.outputs.version }}
     strategy:
       fail-fast: false
       matrix:
@@ -119,6 +127,8 @@ jobs:
       issues: write
       pull-requests: write
       statuses: write
+    env:
+      BLOOD_VERSION: ${{ needs.list.outputs.version }}
     steps:
       - uses: actions/checkout@v7
         with:

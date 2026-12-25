@@ -1,0 +1,29 @@
+name: Blood
+
+# Twice a day, opens a pull request when there is a new version of Blood.
+on:
+  schedule:
+    - cron: "23 5,17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blood
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Look for a new version
+        run: .github/update-blood.sh
+        env:
+          GH_TOKEN: ${{ github.token }}

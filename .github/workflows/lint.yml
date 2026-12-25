@@ -6,6 +6,7 @@ on:
   pull_request:
   schedule:
     - cron: "0 6 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,10 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      BLOOD_VERSION: 0.0.22 # Keep in step with `toolchain` in package.blood.
       BLOOD_CPU: generic # Works around https://github.com/anomalyco/blood/issues/82.
     steps:
       - uses: actions/checkout@v4
+      - name: Read the Blood version
+        run: echo "BLOOD_VERSION=$(.github/blood-version.sh)" >> "$GITHUB_ENV"
       - name: Install Blood
         run: |
           curl -fsSLo "$RUNNER_TEMP/install.sh" "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD_VERSION/tools/install/install.sh"

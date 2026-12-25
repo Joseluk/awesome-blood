@@ -88,7 +88,7 @@ The `Projects` workflow reviews every community project that a pull request adds
 
 Until Blood is stable, each new version can break existing code. So the Blood version depends on the kind of project:
 
-- **A package** must work with the latest version that this list uses, now 0.0.22, because people add it to new projects.
+- **A package** must work with the latest version that this list uses, now 0.0.23, because people add it to new projects.
 - **A program** is tested with its own version: the `toolchain` of its `package.blood` or `workspace.blood`, or else the version in its `package.lock`. Without either, it is tested like a package.
 
 A new project must pass before it is merged. Its status appears a few minutes after the merge, once the workflow has tested it again on `main`. Then the weekly run updates the "Status" column:
@@ -102,6 +102,8 @@ A new project must pass before it is merged. Its status appears a few minutes af
 
 A success resets the count and closes the issue. A new Blood version in this list also resets the counts. A failed download is not counted. A removed project can come back with a new pull request.
 
+Maintainers: twice a day, the `Blood` workflow looks for a new Blood version, and opens a pull request that tests the whole list with it. Merge it to move the list to that version, or close it to skip the version.
+
 Maintainers: the weekly run merges the new statuses itself. To remove a project, it posts a link in the issue of the project, which opens the pull request. A run started by a merge or by hand updates the statuses, but does not add to the count.
 
 If your project cannot be tested this way, say why with `skip: .Some("Needs macOS.")`. A maintainer then tries it by hand. Do not use it to hide a failure.
@@ -112,7 +114,7 @@ Blood has no coverage tool yet, so test coverage is not measured.
 
 1. Fork the repository and create a branch.
 2. Add one resource per pull request.
-3. Run `blood run` from the root of the repository to check the list. It needs [Blood](https://github.com/anomalyco/blood#readme) 0.0.22. If you cannot install it, say so in the pull request: a maintainer will update `README.md` for you.
+3. Run `blood run` from the root of the repository to check the list. It needs [Blood](https://github.com/anomalyco/blood#readme) 0.0.23. If you cannot install it, say so in the pull request: a maintainer will update `README.md` for you.
 4. Open the pull request with a title such as `Add bfoo`, and say why it belongs here.
 
 To report a dead or outdated link, open an issue.

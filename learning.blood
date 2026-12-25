@@ -31,5 +31,11 @@ pub fn resources() -> Vec<Resource> {
             kind: .Tutorial
             about: "Small exercises checked by the compiler as you edit, inspired by Rustlings."
         },
+        Resource {
+            title: "Bloodlings"
+            url: "https://bloodlings.dev"
+            kind: .Tutorial
+            about: "Sixty-nine small broken programs to fix, from the basics to whole projects, modeled on Ziglings and Rustlings."
+        },
     ]
 }

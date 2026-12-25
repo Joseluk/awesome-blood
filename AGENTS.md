@@ -17,6 +17,7 @@ Instructions for coding agents (Claude Code, Codex, Cursor and others) working o
 | `checker/` | Checks the list and generates the community projects, written in Blood |
 | `status.blood` | The results of the weekly checks: generated, do not edit it |
 | `.github/review/` | What the `Projects` workflow uses to build and test community projects, and to record the results |
+| `.github/update-blood.sh` | What the `Blood` workflow uses to propose a new Blood version, which is only set in `package.blood` |
 | `.agents/skills/` | Task procedures: `add-entry`, `review-entry` |
 | `.claude/agents/` | The `entry-reviewer` subagent |
 

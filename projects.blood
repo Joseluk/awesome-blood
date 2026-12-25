@@ -768,6 +768,12 @@ pub fn topics() -> Vec<Topic> {
                     about: "Starts Docker containers for tests, waits until they are ready and removes them afterwards."
                 },
                 Project {
+                    name: "blood-actionlint"
+                    url: "https://github.com/yuseferi/blood-actionlint"
+                    kind: .Program
+                    about: "Checks GitHub Actions workflow files, with actionlint's messages."
+                },
+                Project {
                     name: "buildpack-blood"
                     url: "https://github.com/jamesward/buildpack-blood"
                     kind: .Program

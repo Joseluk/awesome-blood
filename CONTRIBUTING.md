@@ -102,6 +102,8 @@ A new project must pass before it is merged. Its status appears a few minutes af
 
 A success resets the count and closes the issue. A new Blood version in this list also resets the counts. A failed download is not counted. A removed project can come back with a new pull request.
 
+Maintainers: twice a day, the `Blood` workflow looks for a new Blood version, and opens a pull request that tests the whole list with it. Merge it to move the list to that version, or close it to skip the version.
+
 Maintainers: the weekly run merges the new statuses itself. To remove a project, it posts a link in the issue of the project, which opens the pull request. A run started by a merge or by hand updates the statuses, but does not add to the count.
 
 If your project cannot be tested this way, say why with `skip: .Some("Needs macOS.")`. A maintainer then tries it by hand. Do not use it to hide a failure.

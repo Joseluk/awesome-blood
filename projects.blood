@@ -729,6 +729,13 @@ pub fn topics() -> Vec<Topic> {
                     kind: .Program
                     about: "Wayland compositor that places windows in columns on a scrolling strip."
                 },
+                Project {
+                    name: "whats-filling-my-mac"
+                    url: "https://github.com/shivkodam/whats-filling-my-mac"
+                    kind: .Program
+                    about: "Shows what's filling up your Mac, explained in plain words, and can't delete anything."
+                    skip: .Some("Needs macOS.")
+                },
             ]
         },
         Topic {

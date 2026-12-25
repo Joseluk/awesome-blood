@@ -1242,6 +1242,13 @@ pub fn topics() -> Vec<Topic> {
                     path: .Some("pkg/bloodgraph")
                 },
                 Project {
+                    name: "bloody-agents"
+                    url: "https://github.com/hlix-ai/bloody-agents"
+                    kind: .Package
+                    about: "Blood-native framework for durable agents, workflows and graphs that runs the same code natively and on Cloudflare Workers, Vercel, Netlify and Deno."
+                    path: .Some("packages/core")
+                },
+                Project {
                     name: "mcp-blood"
                     url: "https://github.com/phil65/mcp-blood"
                     kind: .Package

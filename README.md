@@ -342,7 +342,7 @@ The status shows the latest result:
 | **[blood-testcontainers](https://github.com/jamesward/blood-testcontainers)** | [@jamesward](https://github.com/jamesward) | 📦 Starts Docker containers for tests, waits until they are ready and removes them afterwards. | ✅ |
 | **[blood-touch-id](https://github.com/burakbuilds/blood-touch-id)** | [@burakbuilds](https://github.com/burakbuilds) | 📦 Asks for Touch ID in macOS programs. | ➖ |
 | **[blood-views](https://github.com/ericfode/blood-views)** | [@ericfode](https://github.com/ericfode) | 📦 Keeps views over changing data up to date, by updating only the rows that depend on a change. | ✅ |
-| **[blood-watchexec](https://github.com/yuseferi/blood-watchexec)** | [@yuseferi](https://github.com/yuseferi) | 💻 Runs a command again whenever files change, and restarts servers. | ➖ |
+| **[blood-watchexec](https://github.com/yuseferi/blood-watchexec)** | [@yuseferi](https://github.com/yuseferi) | 💻 Runs a command again whenever files change, and restarts servers. | ✅ |
 | **[bloodbank](https://github.com/consolelabs/bloodbank)** | [@consolelabs](https://github.com/consolelabs) | 💻 Finds Blood libraries on GitHub, and checks that they install and compile. | ✅ |
 | **[bloodver](https://github.com/wezter96/bloodver)** | [@wezter96](https://github.com/wezter96) | 💻 Alpha npm-style semantic versions and ranges for Node.js, with a WebAssembly core. | ✅ |
 | **[blu](https://github.com/cortesi/blu)** | [@cortesi](https://github.com/cortesi) | 📦 An embeddable Luau runtime written in Blood, with a type checker, bytecode compiler and virtual machine. | ➖ |

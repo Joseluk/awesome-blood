@@ -326,6 +326,7 @@ The status shows the latest result:
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
 | **[bleet](https://github.com/maria-rcks/bleet)** | [@maria-rcks](https://github.com/maria-rcks) | 💻 Early tool that runs a job on whichever of your machines has room. | ✅ |
+| **[blood-actionlint](https://github.com/yuseferi/blood-actionlint)** | [@yuseferi](https://github.com/yuseferi) | 💻 Checks GitHub Actions workflow files, with actionlint's messages. | ➖ |
 | **[blood-flake](https://github.com/itsethandev/blood-flake)** | [@itsethandev](https://github.com/itsethandev) | 💻 Nix flake that packages the Blood compiler and standard library for x86-64 Linux. | ➖ |
 | **[blood-jmeter-poc](https://github.com/QAInsights/blood-jmeter-poc)** | [@QAInsights](https://github.com/QAInsights) | 💻 Proof of concept that runs Apache JMeter load-test plans and writes JTL results. | ✅ |
 | **[blood-repl](https://github.com/MoviaQ/blood-repl)** | [@MoviaQ](https://github.com/MoviaQ) | 💻 Interactive REPL for Blood that evaluates expressions, lets and top-level items through `blood run`. | ➖ |

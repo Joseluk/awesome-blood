@@ -736,6 +736,12 @@ pub fn topics() -> Vec<Topic> {
             emoji: "🔧"
             projects: [
                 Project {
+                    name: "blood-actionlint"
+                    url: "https://github.com/yuseferi/blood-actionlint"
+                    kind: .Program
+                    about: "Checks GitHub Actions workflow files, with actionlint's messages."
+                },
+                Project {
                     name: "blood-testcontainers"
                     url: "https://github.com/jamesward/blood-testcontainers"
                     kind: .Package

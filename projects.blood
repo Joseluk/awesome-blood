@@ -736,6 +736,12 @@ pub fn topics() -> Vec<Topic> {
             emoji: "🔧"
             projects: [
                 Project {
+                    name: "blood-watchexec"
+                    url: "https://github.com/yuseferi/blood-watchexec"
+                    kind: .Program
+                    about: "Runs a command again whenever files change, and restarts servers."
+                },
+                Project {
                     name: "blood-testcontainers"
                     url: "https://github.com/jamesward/blood-testcontainers"
                     kind: .Package

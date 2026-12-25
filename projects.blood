@@ -711,6 +711,13 @@ pub fn topics() -> Vec<Topic> {
                     skip: .Some("Needs GTK 4.")
                 },
                 Project {
+                    name: "omashop"
+                    url: "https://github.com/ferdousbhai/omashop"
+                    kind: .Program
+                    about: "Native shopping app and CLI for Linux (Vulkan) and macOS (Metal) with curated animal-free picks, clipboard visual search across Shopify Global Catalog, and local price-drop alerts."
+                    skip: .Some("Needs libcurl, Wayland, and FreeType development headers (VM tests run via ./bin/test).")
+                },
+                Project {
                     name: "opah"
                     url: "https://github.com/regueiroangel/opah"
                     kind: .Program

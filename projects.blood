@@ -239,6 +239,13 @@ pub fn topics() -> Vec<Topic> {
                     path: .Some("mongo")
                 },
                 Project {
+                    name: "blood-oath"
+                    url: "https://github.com/baronunread/blood-oath"
+                    kind: .Package
+                    about: "Early accounts and sign-in for apps, with passwords, sessions and GitHub sign-in in SQLite or PostgreSQL, with unaudited cryptography."
+                    path: .Some("oath")
+                },
+                Project {
                     name: "blood-oauth"
                     url: "https://github.com/ericfode/blood-oauth"
                     kind: .Package

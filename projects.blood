@@ -769,10 +769,11 @@ pub fn topics() -> Vec<Topic> {
                     about: "Finds common mistakes in Dockerfiles, using hadolint's rule codes."
                 },
                 Project {
-                    name: "blood-contrib"
+                    name: "dockerfile"
                     url: "https://github.com/yuseferi/blood-contrib"
                     kind: .Package
-                    about: "Community packages for Blood in one repository that takes pull requests."
+                    about: "Reads Dockerfiles into their instructions."
+                    path: .Some("packages/dockerfile")
                 },
                 Project {
                     name: "blood-testcontainers"

@@ -933,6 +933,13 @@ pub fn topics() -> Vec<Topic> {
                     skip: .Some("Needs SDL3.")
                 },
                 Project {
+                    name: "blood2d"
+                    url: "https://github.com/sapatevaibhav/blood2D"
+                    kind: .Package
+                    about: "Code-first 2D game framework for Android with Aseprite decoding, sprite batching, SDF text, saves, Vulkan/GLES 3.0 rendering, and AAudio sound."
+                    path: .Some("blood2d")
+                },
+                Project {
                     name: "bloody"
                     url: "https://github.com/devteapot/bloody"
                     kind: .Program

@@ -219,6 +219,12 @@ pub fn topics() -> Vec<Topic> {
                     skip: .Some("Its tests need files from another repository.")
                 },
                 Project {
+                    name: "telegram-bot.blood"
+                    url: "https://github.com/distortriver/telegram-bot.blood"
+                    kind: .Package
+                    about: "Telegram Bot API library with every method and type, long polling, webhooks and file uploads."
+                },
+                Project {
                     name: "temporal-blood"
                     url: "https://github.com/jmeyers35/temporal-blood"
                     kind: .Package
@@ -736,10 +742,10 @@ pub fn topics() -> Vec<Topic> {
             emoji: "🔧"
             projects: [
                 Project {
-                    name: "blood-repocheck"
-                    url: "https://github.com/yuseferi/blood-repocheck"
+                    name: "blood-hadolint"
+                    url: "https://github.com/yuseferi/blood-hadolint"
                     kind: .Program
-                    about: "Checks workflows, Dockerfiles and Markdown links of a repository in one run."
+                    about: "Finds common mistakes in Dockerfiles, using hadolint's rule codes."
                 },
                 Project {
                     name: "blood-testcontainers"
@@ -766,6 +772,18 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/QAInsights/blood-jmeter-poc"
                     kind: .Program
                     about: "Proof of concept that runs Apache JMeter load-test plans and writes JTL results."
+                },
+                Project {
+                    name: "blood-load"
+                    url: "https://github.com/yuseferi/blood-load"
+                    kind: .Program
+                    about: "Load-tests an HTTP server and reports requests per second, latency percentiles and errors."
+                },
+                Project {
+                    name: "blood-repocheck"
+                    url: "https://github.com/yuseferi/blood-repocheck"
+                    kind: .Program
+                    about: "Checks workflows, Dockerfiles and Markdown links of a repository in one run."
                 },
                 Project {
                     name: "blood-repl"
@@ -921,6 +939,13 @@ pub fn topics() -> Vec<Topic> {
                     skip: .Some("Needs SDL3.")
                 },
                 Project {
+                    name: "blood2d"
+                    url: "https://github.com/sapatevaibhav/blood2D"
+                    kind: .Package
+                    about: "Code-first 2D game framework for Android with Aseprite decoding, sprite batching, SDF text, saves, Vulkan/GLES 3.0 rendering, and AAudio sound."
+                    path: .Some("blood2d")
+                },
+                Project {
                     name: "bloody"
                     url: "https://github.com/devteapot/bloody"
                     kind: .Program
@@ -1027,6 +1052,12 @@ pub fn topics() -> Vec<Topic> {
             emoji: "📝"
             projects: [
                 Project {
+                    name: "blood-lychee"
+                    url: "https://github.com/yuseferi/blood-lychee"
+                    kind: .Program
+                    about: "Finds broken links between files and headings in Markdown, without using the network."
+                },
+                Project {
                     name: "bloody-mrkdwn"
                     url: "https://github.com/Mvrxel/bloody-mrkdwn"
                     kind: .Program
@@ -1063,6 +1094,12 @@ pub fn topics() -> Vec<Topic> {
                     about: "Formats and parses human-readable numbers, sizes and durations, and displays relative times."
                 },
                 Project {
+                    name: "libphonenumber.blood"
+                    url: "https://github.com/distortriver/libphonenumber.blood"
+                    kind: .Package
+                    about: "Port of Google's libphonenumber that parses, validates and formats phone numbers of every country."
+                },
+                Project {
                     name: "uap-blood"
                     url: "https://github.com/Siemko/uap-blood"
                     kind: .Package
@@ -1074,6 +1111,12 @@ pub fn topics() -> Vec<Topic> {
                     url: "https://github.com/superintelligenceco/uuid"
                     kind: .Package
                     about: "Zero-allocation RFC 9562 UUID (v4/v5/v7), ULID, and NanoID library for Blood."
+                },
+                Project {
+                    name: "blood-brotli"
+                    url: "https://github.com/arch-fan/blood-brotli"
+                    kind: .Package
+                    about: "Brotli encoder with levels 0 to 11, streams and dictionaries, also usable as a C library."
                 },
                 Project {
                     name: "blood-nfd"
@@ -1245,6 +1288,12 @@ pub fn topics() -> Vec<Topic> {
             emoji: "🛒"
             projects: [
                 Project {
+                    name: "BloodMesh"
+                    url: "https://github.com/saahiyo/BloodMesh"
+                    kind: .Program
+                    about: "Rebuilds photos from geometric shapes in the browser and exports the result as SVG."
+                },
+                Project {
                     name: "blood-feed"
                     url: "https://github.com/jamesward/blood-feed"
                     kind: .Package
@@ -1302,6 +1351,12 @@ pub fn topics() -> Vec<Topic> {
                     kind: .Program
                     about: "Draws social cards from a title and photos, for sites in PHP, Python or JavaScript."
                     path: .Some("engine")
+                },
+                Project {
+                    name: "html-sanitizer.blood"
+                    url: "https://github.com/distortriver/html-sanitizer.blood"
+                    kind: .Package
+                    about: "Cleans untrusted HTML against an allowlist to prevent XSS."
                 },
                 Project {
                     name: "keel"

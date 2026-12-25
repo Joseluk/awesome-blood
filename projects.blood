@@ -1239,6 +1239,12 @@ pub fn topics() -> Vec<Topic> {
             emoji: "🛒"
             projects: [
                 Project {
+                    name: "BloodMesh"
+                    url: "https://github.com/saahiyo/BloodMesh"
+                    kind: .Program
+                    about: "Rebuilds photos from geometric shapes in the browser and exports the result as SVG."
+                },
+                Project {
                     name: "blood-feed"
                     url: "https://github.com/jamesward/blood-feed"
                     kind: .Package

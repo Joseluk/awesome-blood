@@ -800,6 +800,12 @@ pub fn topics() -> Vec<Topic> {
                     about: "Load-tests an HTTP server and reports requests per second, latency percentiles and errors."
                 },
                 Project {
+                    name: "blood-repocheck"
+                    url: "https://github.com/yuseferi/blood-repocheck"
+                    kind: .Program
+                    about: "Checks workflows, Dockerfiles and Markdown links of a repository in one run."
+                },
+                Project {
                     name: "blood-repl"
                     url: "https://github.com/MoviaQ/blood-repl"
                     kind: .Program

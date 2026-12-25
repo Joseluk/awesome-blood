@@ -742,6 +742,12 @@ pub fn topics() -> Vec<Topic> {
             emoji: "🔧"
             projects: [
                 Project {
+                    name: "blood-hadolint"
+                    url: "https://github.com/yuseferi/blood-hadolint"
+                    kind: .Program
+                    about: "Finds common mistakes in Dockerfiles, using hadolint's rule codes."
+                },
+                Project {
                     name: "blood-testcontainers"
                     url: "https://github.com/jamesward/blood-testcontainers"
                     kind: .Package

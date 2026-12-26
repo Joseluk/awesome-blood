@@ -174,15 +174,15 @@ The status shows the latest result:
 | **[blood-mcp](https://github.com/ericfode/blood-mcp)** | [@ericfode](https://github.com/ericfode) | 📦 Model Context Protocol servers and clients over HTTP, with input schemas made from Blood types. | ✅ |
 | **[bloodborne](https://github.com/sxnzs/bloodborne)** | [@sxnzs](https://github.com/sxnzs) | 💻 Terminal coding agent, ported from Pi and compatible with its profiles and sessions. | ✅ |
 | **[bloodgraph](https://github.com/oieduardorabelo/bloodgraph)** | [@oieduardorabelo](https://github.com/oieduardorabelo) | 📦 Early workflow runtime inspired by LangGraph that saves every step to survive crashes. | ✅ |
-| **[bloody-agents](https://github.com/hlix-ai/bloody-agents)** | [@hlix-ai](https://github.com/hlix-ai) | 📦 Blood-native framework for durable agents, workflows and graphs that runs the same code natively and on Cloudflare Workers, Vercel, Netlify and Deno. | ➖ |
+| **[bloody-agents](https://github.com/hlix-ai/bloody-agents)** | [@hlix-ai](https://github.com/hlix-ai) | 📦 Blood-native framework for durable agents, workflows and graphs that runs the same code natively and on Cloudflare Workers, Vercel, Netlify and Deno. | ✅ |
 | **[jamesward/blood-mcp](https://github.com/jamesward/blood-mcp)** | [@jamesward](https://github.com/jamesward) | 📦 Model Context Protocol servers and clients over stdio and HTTP, with the Tasks, Skills and MCP Apps extensions and authorization. | ✅ |
 | **[mcp-blood](https://github.com/phil65/mcp-blood)** | [@phil65](https://github.com/phil65) | 📦 Experimental Model Context Protocol servers and clients, over stdio and HTTP. | ✅ |
-| **[mcp-blood-sdk](https://github.com/reality-tunnel/mcp-blood-sdk)** | [@reality-tunnel](https://github.com/reality-tunnel) | 📦 Model Context Protocol SDK for servers and clients, with the Tasks and Events extensions and OAuth. | ✅ |
+| **[mcp-blood-sdk](https://github.com/reality-tunnel/mcp-blood-sdk)** | [@reality-tunnel](https://github.com/reality-tunnel) | 📦 Model Context Protocol SDK for servers and clients, with the Tasks and Events extensions and OAuth. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/121) |
 | **[odst](https://github.com/jackbisceglia/odst)** | [@jackbisceglia](https://github.com/jackbisceglia) | 💻 Early engine that runs coding agent sessions and lets you follow them from several clients. | ✅ |
 | **[openrouter-blood-sdk](https://github.com/oieduardorabelo/openrouter-blood-sdk)** | [@oieduardorabelo](https://github.com/oieduardorabelo) | 📦 Unofficial OpenRouter SDK, from chat and streaming to embeddings, images and audio. | ✅ |
 | **[rss2mcp](https://github.com/jamesward/rss2mcp)** | [@jamesward](https://github.com/jamesward) | 💻 MCP server that sends agents an event for each new item of an RSS or Atom feed. | ✅ |
 | **[slb350/sanguine](https://github.com/slb350/sanguine)** | [@slb350](https://github.com/slb350) | 💻 Extensible coding agent for the terminal. | ➖ |
-| **[type-o](https://github.com/oorestisime/type-o)** | [@oorestisime](https://github.com/oorestisime) | 📦 Early library to call AI models from several providers through one interface, with tools and typed answers. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/86) |
+| **[type-o](https://github.com/oorestisime/type-o)** | [@oorestisime](https://github.com/oorestisime) | 📦 Early library to call AI models from several providers through one interface, with tools and typed answers. | ✅ |
 
 ### 🧠 AI and search
 
@@ -193,7 +193,7 @@ The status shows the latest result:
 | **[blood-exl3](https://github.com/0xZKnw/blood-exl3)** | [@0xZKnw](https://github.com/0xZKnw) | 📦 Experimental EXL3 quantized matrix operations on Apple Metal. | ➖ |
 | **[blood-generation](https://github.com/0xZKnw/blood-generation)** | [@0xZKnw](https://github.com/0xZKnw) | 📦 Token budgets, cancellation and stop sequences for text generation, whatever the model. | ✅ |
 | **[blood-hub](https://github.com/0xZKnw/blood-hub)** | [@0xZKnw](https://github.com/0xZKnw) | 📦 Early read-only client toolkit for the Hugging Face Hub, with metadata, download plans and resumable ranges. | ✅ |
-| **[blood-jinja](https://github.com/0xZKnw/blood-jinja)** | [@0xZKnw](https://github.com/0xZKnw) | 📦 Renders text templates in a subset of Jinja from JSON data. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/81) |
+| **[blood-jinja](https://github.com/0xZKnw/blood-jinja)** | [@0xZKnw](https://github.com/0xZKnw) | 📦 Renders text templates in a subset of Jinja from JSON data. | ✅ |
 | **[blood-kv-cache](https://github.com/0xZKnw/blood-kv-cache)** | [@0xZKnw](https://github.com/0xZKnw) | 📦 Paged key-value cache for language models, with prefix sharing, snapshots and optional quantization. | ✅ |
 | **[blood-llm-api](https://github.com/0xZKnw/blood-llm-api)** | [@0xZKnw](https://github.com/0xZKnw) | 📦 Parses and writes the OpenAI Chat Completions format for servers, streaming included. | ✅ |
 | **[blood-moe](https://github.com/0xZKnw/blood-moe)** | [@0xZKnw](https://github.com/0xZKnw) | 📦 Mixture-of-experts routing and dispatch on the CPU. | ✅ |
@@ -225,14 +225,14 @@ The status shows the latest result:
 | **[blood-snmp](https://github.com/wmclendon/blood-snmp)** | [@wmclendon](https://github.com/wmclendon) | 📦 Read-only SNMP v2c and v3 client library with a small command-line tool, with unaudited cryptography. | ✅ |
 | **[blood-spacemolt](https://github.com/ericfode/blood-spacemolt)** | [@ericfode](https://github.com/ericfode) | 📦 Typed messages for the WebSocket API of the game SpaceMolt, with a fake game to test against. | ✅ |
 | **[Bloodcord](https://github.com/Logan9312/Bloodcord)** | [@Logan9312](https://github.com/Logan9312) | 📦 Discord bot library with typed slash commands, buttons and modals, automatic rate limiting and sharding, and an optional server cache. | ✅ |
-| **[bloodrdp](https://github.com/orkuhh/bloodrdp)** | [@orkuhh](https://github.com/orkuhh) | 📦 Early Remote Desktop Protocol client library, with unaudited cryptography. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/23) |
+| **[bloodrdp](https://github.com/orkuhh/bloodrdp)** | [@orkuhh](https://github.com/orkuhh) | 📦 Early Remote Desktop Protocol client library, with unaudited cryptography. | ✅ |
 | **[discord.blood](https://github.com/infinitytmbots/discord.blood)** | [@infinitytmbots](https://github.com/infinitytmbots) | 📦 Discord bot library with typed gateway events, slash commands, automatic sharding and optional Redis support. | ✅ |
 | **[hemogram](https://github.com/AmanoTeam/hemogram)** | [@AmanoTeam](https://github.com/AmanoTeam) | 📦 Experimental Telegram client library (MTProto 2.0), with unaudited cryptography. | ✅ |
 | **[inboxjot-blood](https://github.com/inboxjot/inboxjot-blood)** | [@inboxjot](https://github.com/inboxjot) | 📦 Experimental official SDK for the Inboxjot email API. | ✅ |
 | **[JakubSokolowski/sanguine](https://github.com/JakubSokolowski/sanguine)** | [@JakubSokolowski](https://github.com/JakubSokolowski) | 💻 Distributed S3-compatible object store built on Raft, with deterministic simulation tests. | ✅ |
 | **[postshiba-blood](https://github.com/postshiba/postshiba-blood)** | [@postshiba](https://github.com/postshiba) | 📦 Experimental client for the PostShiba email API, with stubs to test sends offline. | ➖ |
 | **[telegram-bot.blood](https://github.com/distortriver/telegram-bot.blood)** | [@distortriver](https://github.com/distortriver) | 📦 Telegram Bot API library with every method and type, long polling, webhooks and file uploads. | ✅ |
-| **[temporal-blood](https://github.com/jmeyers35/temporal-blood)** | [@jmeyers35](https://github.com/jmeyers35) | 📦 Experimental Temporal SDK that runs workflows written in Blood over gRPC. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/82) |
+| **[temporal-blood](https://github.com/jmeyers35/temporal-blood)** | [@jmeyers35](https://github.com/jmeyers35) | 📦 Experimental Temporal SDK that runs workflows written in Blood over gRPC. | ✅ |
 
 ### 🎬 Audio and video
 
@@ -274,7 +274,7 @@ The status shows the latest result:
 | **[FelineStateMachine/bsed](https://github.com/FelineStateMachine/bsed)** | [@FelineStateMachine](https://github.com/FelineStateMachine) | 💻 Streaming sed that follows POSIX, with modes for GNU and macOS scripts. | ✅ |
 | **[hemo](https://github.com/G9Pedro/hemo)** | [@G9Pedro](https://github.com/G9Pedro) | 💻 Small Windows tools to edit files, take screenshots and inspect processes. | ✅ |
 | **[Pulse](https://github.com/ANSHSINGH050404/Pulse)** | [@ANSHSINGH050404](https://github.com/ANSHSINGH050404) | 💻 System monitor for Linux, with CPU, memory, network, GPU and processes. | ✅ |
-| **[sennctl](https://github.com/binoverfl0w/sennctl)** | [@binoverfl0w](https://github.com/binoverfl0w) | 💻 Unofficial Linux control of Sennheiser MOMENTUM 5 headphones, from noise control to equalizer. | ✅ |
+| **[sennctl](https://github.com/binoverfl0w/sennctl)** | [@binoverfl0w](https://github.com/binoverfl0w) | 💻 Unofficial Linux control of Sennheiser MOMENTUM 5 headphones, from noise control to equalizer. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/118) |
 | **[sheepit-cli](https://github.com/Microck/sheepit-cli)** | [@Microck](https://github.com/Microck) | 💻 Unofficial client for the SheepIt render farm, to render Blender frames and submit projects. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/84) |
 | **[smrdotgg/bdiff](https://github.com/smrdotgg/bdiff)** | [@smrdotgg](https://github.com/smrdotgg) | 💻 Rewrite of GNU diff with the same options and output formats. | ✅ |
 | **[smrdotgg/bsed](https://github.com/smrdotgg/bsed)** | [@smrdotgg](https://github.com/smrdotgg) | 💻 Rewrite of GNU sed 4.9 with the same options and output. | ✅ |
@@ -301,7 +301,7 @@ The status shows the latest result:
 | **[first-blood](https://github.com/southpolesteve/first-blood)** | [@southpolesteve](https://github.com/southpolesteve) | 💻 Example of Blood compiled to WebAssembly and running on Cloudflare Workers, with a live demo. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/25) |
 | **[hemocharts](https://github.com/fcaravaca/hemocharts)** | [@fcaravaca](https://github.com/fcaravaca) | 📦 Experimental zero-dependency charting library with 28 chart types, spatial hit-testing, themes, SVG output and a WebAssembly playground. | ✅ |
 | **[mandelblood](https://github.com/fbehrens/mandelblood)** | [@fbehrens](https://github.com/fbehrens) | 💻 Deep-zoom Mandelbrot explorer for the browser, with arbitrary-precision math in WebAssembly. | ✅ |
-| **[php-blood](https://github.com/artisan-build/php-blood)** | [@artisan-build](https://github.com/artisan-build) | 💻 Experiment that reproduces the PHP 8.5 value model and runs a small subset of PHP. | ✅ |
+| **[php-blood](https://github.com/artisan-build/php-blood)** | [@artisan-build](https://github.com/artisan-build) | 💻 Experiment that reproduces the PHP 8.5 value model and runs a small subset of PHP. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/119) |
 
 ### 🎨 Desktop apps
 
@@ -371,7 +371,7 @@ The status shows the latest result:
 | **[bloody](https://github.com/devteapot/bloody)** | [@devteapot](https://github.com/devteapot) | 💻 Game engine for 2D, 3D, servers and the web, built on an entity component system. | ➖ |
 | **[boom](https://github.com/pank-su/boom)** | [@pank-su](https://github.com/pank-su) | 💻 Alpha port of DOOM that runs the Freedoom campaigns, natively and in the browser. | ✅ |
 | **[corpuscle](https://github.com/DECRUX9812/corpuscle)** | [@DECRUX9812](https://github.com/DECRUX9812) | 💻 3D action game in a capillary, and the blood drop toy that it comes from. | ✅ |
-| **[gdblood](https://github.com/Den1zzDev/gdblood)** | [@Den1zzDev](https://github.com/Den1zzDev) | 📦 Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/85) |
+| **[gdblood](https://github.com/Den1zzDev/gdblood)** | [@Den1zzDev](https://github.com/Den1zzDev) | 📦 Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8. | ✅ |
 | **[hell-house](https://github.com/nearbycoder/hell-house)** | [@nearbycoder](https://github.com/nearbycoder) | 💻 First-person horror game for the browser, with flashing lights and loud noises. | ✅ |
 | **[marrow](https://github.com/MarrowMC/marrow)** | [@MarrowMC](https://github.com/MarrowMC) | 💻 Minecraft mod loader that attaches to the unmodified game and runs sandboxed mods. | ➖ |
 | **[only-blood](https://github.com/nearbycoder/only-blood)** | [@nearbycoder](https://github.com/nearbycoder) | 💻 Climbing game in a generated body that fills with blood, for the browser. | ✅ |
@@ -398,7 +398,7 @@ The status shows the latest result:
 | **[blood-lychee](https://github.com/yuseferi/blood-lychee)** | [@yuseferi](https://github.com/yuseferi) | 💻 Finds broken links between files and headings in Markdown, without using the network. | ✅ |
 | **[bloody-mrkdwn](https://github.com/Mvrxel/bloody-mrkdwn)** | [@Mvrxel](https://github.com/Mvrxel) | 💻 CommonMark to HTML renderer that passes all the CommonMark 0.31.2 examples. | ✅ |
 | **[muninn-vault-lint](https://github.com/raythurman2386/muninn-vault-lint)** | [@raythurman2386](https://github.com/raythurman2386) | 💻 Read-only linter that finds broken wikilinks, headings and block references in a Markdown vault. | ✅ |
-| **[wikilink](https://github.com/raythurman2386/blood-wikilink)** | [@raythurman2386](https://github.com/raythurman2386) | 📦 Parses Obsidian-style wikilinks, headings and block references in Markdown. | ✅ |
+| **[wikilink](https://github.com/raythurman2386/blood-wikilink)** | [@raythurman2386](https://github.com/raythurman2386) | 📦 Parses Obsidian-style wikilinks, headings and block references in Markdown. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/120) |
 
 ### 🔬 Science and geometry
 
@@ -430,7 +430,7 @@ The status shows the latest result:
 
 | Project | Author | What it does | Status |
 |---|---|---|:---:|
-| **[artery](https://github.com/DavideCarvalho/artery)** | [@DavideCarvalho](https://github.com/DavideCarvalho) | 📦 Web framework with an ORM, sessions, permissions, payments, workflows and a CMS. | [⚠️](https://github.com/rbobillot/awesome-blood/issues/87) |
+| **[artery](https://github.com/DavideCarvalho/artery)** | [@DavideCarvalho](https://github.com/DavideCarvalho) | 📦 Web framework with an ORM, sessions, permissions, payments, workflows and a CMS. | ✅ |
 | **[blood-feed](https://github.com/jamesward/blood-feed)** | [@jamesward](https://github.com/jamesward) | 📦 Reads RSS and Atom feeds into items with plain-text fields and parsed dates. | ✅ |
 | **[blood-html](https://github.com/jamesward/blood-html)** | [@jamesward](https://github.com/jamesward) | 📦 Turns HTML into the text a reader sees, decodes character references and reads start tags. | ✅ |
 | **[blood-shop](https://github.com/mattstyles333/blood-shop)** | [@mattstyles333](https://github.com/mattstyles333) | 💻 Beta headless ecommerce server on Postgres, with test payments only. | ✅ |

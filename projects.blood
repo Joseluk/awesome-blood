@@ -1048,7 +1048,7 @@ pub fn topics() -> Vec<Topic> {
                     name: "bgpu"
                     url: "https://github.com/Joseluk/bgpu"
                     kind: .Package
-                    about: "Port of the wgpu graphics API, drawing with Vulkan, Direct3D 12, Metal and OpenGL."
+                    about: "Port of the wgpu graphics API, with a `webgpu.h` interface for other languages, drawing with Vulkan, Direct3D 12, Metal and OpenGL."
                     skip: .Some("Needs std.Unsafe, which Blood does not give to fetched packages.")
                 },
                 Project {
